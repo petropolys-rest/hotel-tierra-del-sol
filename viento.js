@@ -43,7 +43,7 @@
     document.body.appendChild(probe);
 
     var N = W < 700 ? 22 : 36,
-      cols = ["#ffffff", "#ffffff", "#fff4c9", "#ffd54a", "#ffb02e", "#ffffff", "#ff9a3c", "#ffffff"],
+      cols = ["#ffffff", "#ffffff", "#bfe6ff", "#5db4ee", "#2f8fe0", "#ffffff", "#103558", "#8fd0f7"],
       rib = [],
       end = 0,
       i;
