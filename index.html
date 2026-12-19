@@ -273,7 +273,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
       <p class="ld" style="--d:.65s">Alberca, estacionamiento y recepción las 24 horas, a 200 metros de la terminal de ADO.</p>
       <a class="pill big ld" style="--d:.85s" href="#reservar">Reservar mi estancia →</a>
     </div>
-    <div class="arch" id="arch"><img src="assets/portada-foto.webp" alt="Foto de ejemplo de una fachada en el centro de Mérida" width="1600" height="766"></div>
+    <div class="arch" id="arch"><picture><source media="(max-width:760px)" srcset="assets/portada-foto-movil.webp"><img src="assets/portada-foto.webp" alt="Foto de ejemplo de una fachada en el centro de Mérida" width="1600" height="766"></picture></div>
     <div class="mist"></div>
     <div class="cue" id="cue">DESLIZA<i></i></div>
   </div>
@@ -397,16 +397,16 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   var ease3=function(a){return a<.5?4*a*a*a:1-Math.pow(-2*a+2,3)/2};
   var seg=function(p,a,b){return cl((p-a)/(b-a),0,1)};
   var AW=0,AH=0;
-  function size(){var W=innerWidth,m=W<760;AW=m?W*.94:Math.min(W*.8,1160);AH=m?AW*.78:AW*ratio;
+  var tyEnd=0;function size(){var W=innerWidth,m=W<760;AW=m?W*.94:Math.min(W*.8,1160);AH=m?Math.min(AW*1.2,innerHeight*.62):AW*ratio;
     arch.style.width=AW+"px";arch.style.height=AH+"px";arch.style.bottom=(-3)+"vh";
-    arch.style.setProperty("--s0",m?.92:Math.min(W*.42,560)/AW);arch.style.setProperty("--ty",(-(m?22:24))+"vh")}
+    arch.style.setProperty("--s0",m?.92:Math.min(W*.42,560)/AW);var ty=m?(innerHeight*.55+AH/2-innerHeight*1.03):-innerHeight*.24;arch.style.setProperty("--ty",ty+"px");tyEnd=ty}
   function scene(p){
     var vh=innerHeight,W=innerWidth,m=W<760;
     // Escena 1 -> 2: el texto se despide y la foto crece (solo transform y opacidad: va por la tarjeta gráfica)
     var e=ease3(seg(p,0,.7));
     var s0=m?.92:Math.min(W*.42,560)/AW;
     var sc=(s0+(1-s0)*e);
-    var ty=(8-(m?30:32)*e)*vh/100;
+    var ty=8*vh/100*(1-e)+tyEnd*e;
     arch.style.transform="translate3d(-50%,"+ty.toFixed(1)+"px,0) scale("+sc.toFixed(4)+")";
     sun.style.transform="translate3d(-50%,"+(-10-p*45)+"%,0) scale("+(1+p*.45).toFixed(3)+")";
     var th=ease3(seg(p,0,.35));
