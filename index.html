@@ -400,7 +400,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   var AW=0,AH=0;
   var tyEnd=0;function size(){var W=innerWidth,m=W<760;AW=m?W*.94:Math.min(W*.8,1160);AH=m?Math.min(AW*1.2,innerHeight*.62):AW*ratio;
     arch.style.width=AW+"px";arch.style.height=AH+"px";arch.style.bottom=(-3)+"vh";
-    arch.style.setProperty("--s0",m?.92:Math.min(W*.42,560)/AW);var ty=m?(innerHeight*.55+AH/2-innerHeight*1.03):-innerHeight*.24;arch.style.setProperty("--ty",ty+"px");tyEnd=ty}
+    arch.style.setProperty("--s0",m?.92:Math.min(W*.42,560)/AW);var ty=innerHeight*(m?.55:.53)+AH/2-innerHeight*1.03;arch.style.setProperty("--ty",ty+"px");tyEnd=ty}
   function scene(p){
     var vh=innerHeight,W=innerWidth,m=W<760;
     // Escena 1 -> 2: el texto se despide y la foto crece (solo transform y opacidad: va por la tarjeta gráfica)
