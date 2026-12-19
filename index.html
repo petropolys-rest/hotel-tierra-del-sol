@@ -221,15 +221,14 @@ html.sd .progress{animation:k-prog linear both;animation-timeline:scroll(root bl
 
 
 /* Solecito que asoma detrás de la foto */
-.sundisc{position:absolute;left:50%;top:0;width:clamp(86px,10.5vw,190px);aspect-ratio:1;transform:translate(-50%,-60%);z-index:-1;pointer-events:none}
+.sundisc{position:absolute;left:50%;top:0;width:clamp(86px,10.5vw,190px);aspect-ratio:1;z-index:-1;pointer-events:none}
 .sundisc .orb{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff6c2 0,#ffd54a 42%,#ffb02e 78%,#ff9a1f 100%);box-shadow:0 0 0 clamp(5px,.7vw,12px) #ffd54a40,0 0 clamp(26px,4vw,70px) #ffc21acc}
 .sundisc .rays{position:absolute;inset:-52%;border-radius:50%;background:repeating-conic-gradient(from 0deg,#ffc21aa6 0 5deg,#ffc21a00 5deg 22.5deg);-webkit-mask:radial-gradient(circle,#0000 0 31%,#000 33% 44%,#0000 70%);mask:radial-gradient(circle,#0000 0 31%,#000 33% 44%,#0000 70%)}
 @media (prefers-reduced-motion:no-preference){.sundisc .rays{animation:rays-spin 40s linear infinite}@keyframes rays-spin{to{transform:rotate(360deg)}}}
-/* La foto se queda quieta un momento y sale el solecito (solo con scroll-driven) */
-@supports (animation-timeline:scroll()){
-html.sd .sundisc{animation:k-rise linear both;animation-timeline:scroll(root block);animation-range:122vh 160vh}
-@keyframes k-rise{from{transform:translate(-50%,64%);animation-timing-function:cubic-bezier(.2,.9,.25,1)}to{transform:translate(-50%,-60%)}}
-}
+/* El sol sale solo (con tiempo, no con el scroll) cuando llegas a la foto */
+.sundisc{transform:translate(-50%,64%);transition:transform 1.5s cubic-bezier(.2,.9,.25,1.12)}
+.arch.up .sundisc{transform:translate(-50%,-60%)}
+@media (prefers-reduced-motion:reduce){.sundisc{transition:none}}
 /* Sol que sale desde abajo y nubes que se deslizan al cargar */
 @media (prefers-reduced-motion:no-preference){
 .sun{animation:sun-in 1.9s var(--ease) .1s backwards}
@@ -409,7 +408,9 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   var ease3=function(a){return a<.5?4*a*a*a:1-Math.pow(-2*a+2,3)/2};
   var seg=function(p,a,b){return cl((p-a)/(b-a),0,1)};
   var AW=0,AH=0;
-  var tyEnd=0;function size(){var W=innerWidth,m=W<760;AW=m?W*.94:Math.min(W*.8,1160);AH=m?Math.min(AW*1.2,innerHeight*.62):AW*ratio;
+  var tyEnd=0;
+  (function(){var on=false,tk=false;function chk(){tk=false;var v=scrollY>innerHeight*1.15&&scrollY<innerHeight*1.9;if(v!==on){on=v;arch.classList.toggle("up",v)}}
+    addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(chk)}},{passive:true});chk()})();function size(){var W=innerWidth,m=W<760;AW=m?W*.94:Math.min(W*.8,1160);AH=m?Math.min(AW*1.2,innerHeight*.62):AW*ratio;
     arch.style.width=AW+"px";arch.style.height=AH+"px";arch.style.bottom=(-3)+"vh";
     arch.style.setProperty("--s0",m?.92:Math.min(W*.42,560)/AW);var ty=innerHeight*(m?.55:.53)+AH/2-innerHeight*1.03;arch.style.setProperty("--ty",ty+"px");tyEnd=ty}
   function scene(p){
