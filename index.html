@@ -108,6 +108,7 @@ button{font:inherit}
 .room .meta b{display:block;font:800 clamp(18px,2vw,28px)/1 var(--sans);color:var(--yellow);margin-bottom:6px}
 .room .arr{flex:none;width:clamp(40px,5vw,64px);height:clamp(40px,5vw,64px);border:1.5px solid #fff9ef66;border-radius:50%;display:grid;place-items:center;font-size:clamp(18px,2.2vw,28px);transition:background .4s,color .4s,transform .5s var(--ease),border-color .3s}
 .room .pic{position:absolute;right:calc(clamp(40px,5vw,64px) + clamp(14px,2.4vw,34px) + 240px + 28px);top:50%;width:clamp(170px,23vw,340px);aspect-ratio:4/3;border-radius:14px;opacity:0;transform:translateY(-50%) rotate(-5deg) scale(.8);transition:opacity .45s,transform .6s var(--ease);pointer-events:none;overflow:hidden;display:grid;place-items:center;color:#fff;text-align:center;box-shadow:0 30px 60px -20px #000a;z-index:-1}
+.room .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .room .pic svg{width:30%;height:auto;margin:0 auto;stroke:#fff;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
 .room .pic span{display:block;margin-top:8px;font:700 10px/1 var(--sans);letter-spacing:.16em;opacity:.85}
 .room:hover .pic{opacity:1;transform:translateY(-50%) rotate(-2deg) scale(1)}
@@ -292,7 +293,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
 <section class="dark-sec" id="hotel">
   <div class="kicker">EL HOTEL</div>
   <h2 class="h2 split"><span class="ln"><span>Todo lo que tiene</span></span><span class="ln"><span>tu <em>estancia.</em></span></span></h2>
-  <div class="room rv" style="transition-delay:0.00s" data-book="Habitación"><div class="pic p1"><div><svg viewBox="0 0 24 24"><use href="#i-bed"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="name">Habitaciones</div><div class="meta"><div><b>Consultar</b><p>Wifi gratis, TV por cable y aire acondicionado</p></div><div class="arr">→</div></div></div>
+  <div class="room rv" style="transition-delay:0.00s" data-book="Habitación"><div class="pic p1"><img src="assets/habitacion.webp" alt="Habitación con dos camas" loading="lazy"></div><div class="name">Habitaciones</div><div class="meta"><div><b>Consultar</b><p>Wifi gratis, TV por cable y aire acondicionado</p></div><div class="arr">→</div></div></div>
   <div class="room rv" style="transition-delay:0.10s" data-book="Suite"><div class="pic p2"><div><svg viewBox="0 0 24 24"><use href="#i-bed"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="name">Suites</div><div class="meta"><div><b>Consultar</b><p>Algunas con sala, área de estar y balcón</p></div><div class="arr">→</div></div></div>
   <div class="room rv" style="transition-delay:0.20s"><div class="pic p3"><div><svg viewBox="0 0 24 24"><use href="#i-pool"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="name">Alberca</div><div class="meta"><div><b>En el hotel</b><p>Para refrescarte después de recorrer Mérida</p></div><div class="arr">→</div></div></div>
   <div class="room rv" style="transition-delay:0.30s"><div class="pic p4"><div><svg viewBox="0 0 24 24"><use href="#i-food"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="name">Restaurante</div><div class="meta"><div><b>Petropolys</b><p>Cocina yucateca, con tarifas especiales para huéspedes</p></div><div class="arr">→</div></div></div>
