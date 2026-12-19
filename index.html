@@ -204,6 +204,18 @@ html.sd .progress{animation:k-prog linear both;animation-timeline:scroll(root bl
 @keyframes k-sun{0%{transform:translate3d(-50%,-10%,0) scale(1)}100%{transform:translate3d(-50%,-55%,0) scale(1.45)}}
 @keyframes k-cue{0%{opacity:.6}8%,100%{opacity:0}}
 }
+
+/* Entrada de la portada al cargar la página */
+@media (prefers-reduced-motion:no-preference){
+.ld{animation:ld-up 1s var(--ease) var(--d,0s) backwards}
+.h-copy h1 .ld{display:block}
+.h-copy p.ld,.h-copy .eyebrow.ld{animation-name:ld-up}
+.ld-top{animation:ld-down .9s var(--ease) .05s backwards}
+.arch img{animation:ld-img 1.3s var(--ease) .6s backwards}
+@keyframes ld-up{from{opacity:0;transform:translate3d(0,34px,0)}}
+@keyframes ld-down{from{opacity:0;transform:translate3d(0,-18px,0)}}
+@keyframes ld-img{from{opacity:0;transform:translate3d(0,7vh,0)}}
+}
 @media(prefers-reduced-motion:reduce){.rv,.split .ln>span{opacity:1;transform:none;transition:none}.logo i,.cue i{animation:none}.lead span{opacity:1}.bar .tr i{transform:none}}
 </style>
 </head>
@@ -227,7 +239,7 @@ html.sd .progress{animation:k-prog linear both;animation-timeline:scroll(root bl
 <div class="progress" id="prog"></div>
 <div class="demo">VISTA PREVIA · DATOS DE SITIOS DE VIAJES, POR CONFIRMAR</div>
 
-<header class="top" id="top">
+<header class="top ld-top" id="top">
   <a class="logo" href="#"><i></i>TIERRA DEL SOL</a>
   <nav class="nav"><a href="#hotel">El hotel</a><a href="#servicios">Servicios</a><a href="#cerca">Ubicación</a><a href="#faq">Preguntas</a></nav>
   <a class="pill" href="#reservar">Reservar</a>
@@ -238,10 +250,10 @@ html.sd .progress{animation:k-prog linear both;animation-timeline:scroll(root bl
     <div class="sun" id="sun"></div>
     <div class="clouds"></div>
     <div class="h-copy" id="hcopy">
-      <span class="eyebrow">CENTRO DE MÉRIDA · YUCATÁN</span>
-      <h1>Tu hotel en el<br><em>corazón</em><br>de Mérida</h1>
-      <p>Alberca, estacionamiento y recepción las 24 horas, a 200 metros de la terminal de ADO.</p>
-      <a class="pill big" href="#reservar">Reservar mi estancia →</a>
+      <span class="eyebrow ld" style="--d:.1s">CENTRO DE MÉRIDA · YUCATÁN</span>
+      <h1><span class="ld" style="--d:.2s">Tu hotel en el</span><span class="ld" style="--d:.34s"><em>corazón</em></span><span class="ld" style="--d:.48s">de Mérida</span></h1>
+      <p class="ld" style="--d:.65s">Alberca, estacionamiento y recepción las 24 horas, a 200 metros de la terminal de ADO.</p>
+      <a class="pill big ld" style="--d:.85s" href="#reservar">Reservar mi estancia →</a>
     </div>
     <div class="arch" id="arch"><img src="assets/portada-foto.webp" alt="Foto de ejemplo de una fachada en el centro de Mérida" width="1600" height="766"></div>
     <div class="mist"></div>
