@@ -474,14 +474,14 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   <p class="sub rv">Elige tus fechas y te respondemos por WhatsApp para confirmar tu habitación.</p>
   <form class="form rv" id="f">
     <input type="hidden" id="d1"><input type="hidden" id="d2"><input type="hidden" id="g" value="2"><input type="hidden" id="r" value="Habitación">
-    <div class="gc"><span class="gl">LLEGADA</span><div class="gv"><b id="v1">—</b><small id="s1">Desliza para elegir</small></div><input type="range" id="r1" min="0" max="60" value="0" aria-label="Día de llegada"><span class="gh"><i>Hoy</i><i>En 2 meses</i></span></div>
-    <div class="gc"><span class="gl">SALIDA</span><div class="gv"><b id="v2">—</b><small id="s2">Desliza para elegir</small></div><input type="range" id="r2" min="1" max="14" value="1" aria-label="Noches de estancia"><span class="gh"><i>1 noche</i><i>14 noches</i></span></div>
+    <div class="gc"><span class="gl">LLEGADA</span><div class="gv"><small id="s1">Desliza para elegir</small><b id="v1">—</b></div><input type="range" id="r1" min="0" max="60" value="0" aria-label="Día de llegada"><span class="gh"><i>Hoy</i><i>En 2 meses</i></span></div>
+    <div class="gc"><span class="gl">SALIDA</span><div class="gv"><small id="s2">Desliza para elegir</small><b id="v2">—</b></div><input type="range" id="r2" min="1" max="14" value="1" aria-label="Noches de estancia"><span class="gh"><i>1 noche</i><i>14 noches</i></span></div>
     <div class="gc"><span class="gl">HUÉSPEDES</span><div class="gv"><b id="v3">2</b><small id="s3">personas</small></div><input type="range" id="r3" min="1" max="5" value="2" aria-label="Huéspedes"><span class="gh"><i>1</i><i>5 o más</i></span></div>
     <div class="gc"><span class="gl">HABITACIÓN</span><button type="button" class="sw" id="sw" role="switch" aria-checked="false" aria-label="Tipo de habitación: Habitación o Suite"><span class="knob"></span><span class="o o1">Habitación</span><span class="o o2">Suite</span></button><span class="gh"><i>Toca para cambiar</i></span></div>
     <button type="submit" class="glint">Reservar por WhatsApp →</button>
   </form>
   <div class="resumen" id="res"></div>
-  <p class="nota">¿Quieres quedarte más de 14 noches? Escríbenos por WhatsApp y lo vemos.</p>
+  <p class="nota">¿Necesitas quedarte más de 14 noches? Contáctanos por WhatsApp.</p>
 </section>
 
 <footer id="ubicacion">
@@ -596,7 +596,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   function upd(k){rs.forEach(fill);
     var L=+rs[0].value,N=+rs[1].value;
     if(tc[0]){var a=plus(L);d1.value=iso(a);$("v1").textContent=a.getDate();$("s1").textContent=DIA[a.getDay()]+" · "+MES[a.getMonth()]}else{d1.value=""}
-    if(tc[1]){var b=plus((tc[0]?L:0)+N);d2.value=iso(b);$("v2").textContent=b.getDate();$("s2").textContent=MES[b.getMonth()]+" · "+N+(N===1?" noche":" noches")}else{d2.value=""}
+    if(tc[1]){var b=plus((tc[0]?L:0)+N);d2.value=iso(b);$("v2").textContent=b.getDate();$("s2").textContent=DIA[b.getDay()]+" · "+MES[b.getMonth()]+" · "+N+(N===1?" noche":" noches")}else{d2.value=""}
     var g=+rs[2].value;$("g").value=g===5?"5+":""+g;$("v3").textContent=g===5?"5+":g;$("s3").textContent=g===1?"persona":"personas";
     $("r").value=room?"Suite":"Habitación";sw.setAttribute("aria-checked",room?"true":"false");
     if(k!=null&&k<3)pop("v"+(k+1));sum()}
