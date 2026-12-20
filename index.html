@@ -250,6 +250,16 @@ html.sd .progress{animation:k-prog linear both;animation-timeline:scroll(root bl
 .stat b,.stat p,.ap,.room .name{font-family:var(--apple)}
 .ap em{font-style:normal;font-weight:inherit}
 .room .name{letter-spacing:-.045em}
+
+/* Destello de luz que recorre el borde de los botones de reservar y WhatsApp */
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@media (prefers-reduced-motion:no-preference){
+.glint{position:relative}
+.glint::before,.glint::after{content:"";position:absolute;inset:-2.5px;border-radius:inherit;pointer-events:none;background:conic-gradient(from var(--ang),#ff7a1a00 0deg,#ff7a1a 22deg,#ff3d8b 55deg,#7a5cff 88deg,#2fb7ff 120deg,#2fe3a0 146deg,#fff7c2 160deg,#fff7c200 178deg,#fff7c200 360deg);animation:glint-spin 3.4s linear infinite}
+.glint::before{padding:2.5px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.glint::after{inset:-14px;padding:14px;filter:blur(8px);opacity:.6;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@keyframes glint-spin{to{--ang:360deg}}
+}
 /* La pausa: la foto se ilumina, aparece la frase y pasan destellos y pájaros */
 .arch .dim,.arch .warm{position:absolute;inset:0;border-radius:24px;pointer-events:none;transition:opacity 1.8s ease}
 .arch .dim{background:linear-gradient(180deg,#0f2a4a66,#0f2a4a38);opacity:1}
@@ -318,7 +328,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
 <header class="top ld-top" id="top">
   <a class="logo" href="#"><i></i>TIERRA DEL SOL</a>
   <nav class="nav"><a href="#hotel">El hotel</a><a href="#servicios">Servicios</a><a href="#cerca">Ubicación</a><a href="#faq">Preguntas</a></nav>
-  <a class="pill" href="#reservar">Reservar</a>
+  <a class="pill glint" href="#reservar">Reservar</a>
 </header>
 
 <section class="hero" id="hero">
@@ -329,7 +339,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
       <span class="eyebrow ld" style="--d:.1s">CENTRO DE MÉRIDA · YUCATÁN</span>
       <h1 class="split"><span class="ln"><span>Tu hotel en el</span></span><span class="ln"><span><em>corazón</em></span></span><span class="ln"><span>de Mérida</span></span></h1>
       <p class="ld" style="--d:.65s">Alberca, estacionamiento y recepción las 24 horas, a 200 metros de la terminal de ADO.</p>
-      <a class="pill big ld" style="--d:.85s" href="#reservar">Reservar mi estancia →</a>
+      <a class="pill big glint ld" style="--d:.85s" href="#reservar">Reservar mi estancia →</a>
     </div>
     <div class="arch" id="arch"><div class="sundisc" aria-hidden="true"><i class="rays"></i><i class="orb"></i></div><picture><source media="(max-width:760px)" srcset="assets/portada-foto-movil.webp"><img src="assets/portada-foto.webp" alt="Fachada del Hotel Tierra del Sol en el centro de Mérida" width="1440" height="956"></picture><i class="dim"></i><i class="warm"></i>
       <p class="tag" aria-hidden="true"><span class="w"><span>Aquí</span></span> <span class="w"><span>amanece</span></span> <span class="w"><span>en</span></span> <span class="w"><span>el</span></span> <span class="w"><span>corazón</span></span> <span class="w"><span>de</span></span> <span class="w"><span>Mérida</span></span></p>
@@ -426,7 +436,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
     <label>SALIDA<input type="date" id="d2" required></label>
     <label>HUÉSPEDES<select id="g"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></label>
     <label>HABITACIÓN<select id="r"><option selected>Habitación</option><option>Suite</option></select></label>
-    <button type="submit">Reservar por WhatsApp →</button>
+    <button type="submit" class="glint">Reservar por WhatsApp →</button>
   </form>
   <div class="resumen" id="res"></div>
 </section>
@@ -443,7 +453,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
 
 <div class="fab" id="fab">
   <a class="tel" href="tel:+529999238554"><svg class="ico"><use href="#i-phone"/></svg><span>Llamar</span></a>
-  <a class="wa" href="https://wa.me/529999238554?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Hotel%20Tierra%20del%20Sol." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+  <a class="wa glint" href="https://wa.me/529999238554?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Hotel%20Tierra%20del%20Sol." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
 </div>
 
 <script src="viento.js"></script>
