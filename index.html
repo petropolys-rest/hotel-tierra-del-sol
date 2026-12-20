@@ -192,25 +192,35 @@ details p{margin-top:14px;max-width:560px;font:500 16px/1.6 var(--sans);opacity:
 .book .h2 em{color:transparent;-webkit-text-stroke:1.6px #cfe9ff;text-shadow:0 0 28px #5db4eeaa;font-style:italic}
 .book .sub{color:#dcebff;opacity:.8}
 .form{color-scheme:dark;background:linear-gradient(180deg,#ffffff1c,#ffffff08);border:1.5px solid #ffffffb3;box-shadow:0 0 0 6px #ffffff0d,0 0 38px #7cc3ff55,inset 0 0 30px #ffffff12;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:30px;padding:14px;gap:12px}
-.form{grid-template-columns:repeat(4,1fr);max-width:1020px;gap:14px}
-.form button{grid-column:1/-1;min-height:60px;font-size:15px}
+.form{grid-template-columns:1fr 1fr;max-width:940px;gap:22px 24px;padding:22px}
+.form button[type=submit]{grid-column:1/-1;min-height:72px;font-size:17px}
 .gc{display:flex;flex-direction:column;gap:12px;text-align:left}
-.gl{font:700 10px/1 var(--sans);letter-spacing:.16em;color:#bcdcff;padding-left:6px}
-.gv{position:relative;border-radius:22px;padding:14px 16px;min-height:112px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;color:#fff;border:1.5px solid #ffffffcc;background:radial-gradient(120% 120% at 100% 100%,#bfe0ff 0%,#6faee8 38%,#1d4f95 75%,#0b2a58 100%);box-shadow:0 0 0 4px #ffffff10,0 0 30px #7cc3ff77,inset 0 0 22px #ffffff33;overflow:hidden}
+.gl{font:800 13px/1 var(--sans);letter-spacing:.18em;color:#cfe6ff;padding-left:8px}
+.gv{position:relative;border-radius:26px;padding:18px 22px;min-height:158px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;color:#fff;border:1.5px solid #ffffffcc;background:radial-gradient(120% 120% at 100% 100%,#bfe0ff 0%,#6faee8 38%,#1d4f95 75%,#0b2a58 100%);box-shadow:0 0 0 4px #ffffff10,0 0 30px #7cc3ff77,inset 0 0 22px #ffffff33;overflow:hidden}
 .gv::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#ffffff55,#ffffff00 45%);pointer-events:none}
-.gv b{position:relative;font:800 clamp(40px,4.2vw,58px)/1 var(--apple);letter-spacing:-.04em;text-shadow:0 0 18px #ffffffaa;transition:transform .25s var(--ease)}
-.gv b.txt{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em;padding-bottom:6px}
-.gv small{position:relative;font:600 12px/1.2 var(--sans);color:#e6f3ff;opacity:.9}
+.gv b{position:relative;font:800 clamp(64px,7vw,92px)/1 var(--apple);letter-spacing:-.045em;text-shadow:0 0 20px #ffffffaa;transition:transform .25s var(--ease)}
+.gv small{position:relative;font:700 clamp(16px,1.5vw,20px)/1.2 var(--sans);color:#fff;opacity:.95}
 .gv small::first-letter{text-transform:uppercase}
 .gv b.pop{transform:scale(1.07)}
-.gc input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;margin:0;background:transparent;cursor:grab;--p:0%}
+.gh{display:flex;justify-content:space-between;gap:10px;font:600 13px/1.2 var(--sans);color:#a9cdf2;padding:0 8px}
+.gh i{font-style:normal}
+.gc input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;margin:0;background:transparent;cursor:grab;--p:0%}
 .gc input[type=range]:active{cursor:grabbing}
-.gc input[type=range]::-webkit-slider-runnable-track{height:26px;border-radius:99px;border:1.5px solid #ffffffb3;background:linear-gradient(90deg,#5db4ee66 var(--p),#ffffff10 var(--p));box-shadow:0 0 14px #7cc3ff55,inset 0 0 10px #ffffff22}
-.gc input[type=range]::-moz-range-track{height:23px;border-radius:99px;border:1.5px solid #ffffffb3;background:linear-gradient(90deg,#5db4ee66 var(--p),#ffffff10 var(--p));box-shadow:0 0 14px #7cc3ff55,inset 0 0 10px #ffffff22}
-.gc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-1.5px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#e3f4ff,#5db4ee 50%,#1d5fb0);box-shadow:0 0 14px #9fd8ffcc,0 2px 6px #00000066}
-.gc input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#e3f4ff,#5db4ee 50%,#1d5fb0);box-shadow:0 0 14px #9fd8ffcc,0 2px 6px #00000066}
-.gc input[type=range]:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:99px}
-@media(max-width:900px){.form{grid-template-columns:1fr 1fr}.gv{min-height:100px}}
+.gc input[type=range]::-webkit-slider-runnable-track{height:34px;border-radius:99px;border:1.5px solid #ffffffb3;background:linear-gradient(90deg,#5db4ee77 var(--p),#ffffff10 var(--p));box-shadow:0 0 14px #7cc3ff55,inset 0 0 10px #ffffff22}
+.gc input[type=range]::-moz-range-track{height:31px;border-radius:99px;border:1.5px solid #ffffffb3;background:linear-gradient(90deg,#5db4ee77 var(--p),#ffffff10 var(--p));box-shadow:0 0 14px #7cc3ff55,inset 0 0 10px #ffffff22}
+.gc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-1.5px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#e3f4ff,#5db4ee 50%,#1d5fb0);box-shadow:0 0 16px #9fd8ffcc,0 2px 6px #00000066}
+.gc input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#e3f4ff,#5db4ee 50%,#1d5fb0);box-shadow:0 0 16px #9fd8ffcc,0 2px 6px #00000066}
+.gc input[type=range]:focus-visible,.sw:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* Interruptor Habitación / Suite */
+.form .sw:hover{transform:none;background:linear-gradient(180deg,#07142e,#0b1f44)}
+.form .sw{position:relative;flex:1;min-height:204px;border-radius:99px;border:1.5px solid #ffffffcc;background:linear-gradient(180deg,#07142e,#0b1f44);box-shadow:0 0 0 4px #ffffff10,0 0 34px #5db4ee88,inset 0 0 26px #5db4ee33;cursor:pointer;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0;overflow:hidden;font:inherit;transition:box-shadow .5s}
+.form .sw .knob{position:absolute;top:8px;bottom:8px;left:8px;width:calc(50% - 8px);border-radius:99px;background:radial-gradient(120% 140% at 30% 0%,#ffffff,#bfe0ff 55%,#7cc3ff);box-shadow:0 0 30px #9fd8ffcc,0 8px 18px #00000066,inset 0 0 0 1px #fff;transition:transform .55s cubic-bezier(.5,1.4,.4,1)}
+.form .sw[aria-checked=true] .knob{transform:translateX(100%)}
+.form .sw[aria-checked=true]{box-shadow:0 0 0 4px #ffffff10,0 0 52px #7cc3ffcc,inset 0 0 30px #5db4ee55}
+.form .sw .o{position:relative;z-index:1;font:800 clamp(20px,2vw,28px)/1 var(--apple);letter-spacing:-.02em;text-align:center;color:#8fb6e4;transition:color .4s}
+.sw[aria-checked=false] .o1,.form .sw[aria-checked=true] .o2{color:#0a2540}
+.nota{margin-top:14px;font:600 14px/1.4 var(--sans);color:#a9cdf2}
+@media(max-width:700px){.form{grid-template-columns:1fr;padding:16px;gap:16px}.gv{min-height:104px;padding:14px 18px}.gv b{font-size:56px}.form .sw{min-height:84px}.gh{font-size:12px}.gc{gap:8px}}
 .form button{color:#0a2540;border-radius:18px;background:radial-gradient(120% 140% at 30% 0%,#ffffff,#bfe0ff 55%,#7cc3ff);box-shadow:0 0 28px #7cc3ff99,inset 0 0 0 1px #fff}
 .form button:hover{background:radial-gradient(120% 140% at 30% 0%,#fff,#e6f3ff 55%,#a9d6ff)}
 .book .resumen{color:#dcebff}
@@ -464,13 +474,14 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   <p class="sub rv">Elige tus fechas y te respondemos por WhatsApp para confirmar tu habitación.</p>
   <form class="form rv" id="f">
     <input type="hidden" id="d1"><input type="hidden" id="d2"><input type="hidden" id="g" value="2"><input type="hidden" id="r" value="Habitación">
-    <div class="gc"><span class="gl">LLEGADA</span><div class="gv"><b id="v1">—</b><small id="s1">Desliza para elegir</small></div><input type="range" id="r1" min="0" max="120" value="0" aria-label="Día de llegada"></div>
-    <div class="gc"><span class="gl">SALIDA</span><div class="gv"><b id="v2">—</b><small id="s2">Desliza para elegir</small></div><input type="range" id="r2" min="1" max="30" value="1" aria-label="Noches de estancia"></div>
-    <div class="gc"><span class="gl">HUÉSPEDES</span><div class="gv"><b id="v3">2</b><small id="s3">personas</small></div><input type="range" id="r3" min="1" max="5" value="2" aria-label="Huéspedes"></div>
-    <div class="gc"><span class="gl">HABITACIÓN</span><div class="gv"><b id="v4" class="txt">Habitación</b><small id="s4">Desliza para cambiar</small></div><input type="range" id="r4" min="0" max="1" value="0" aria-label="Tipo de habitación"></div>
+    <div class="gc"><span class="gl">LLEGADA</span><div class="gv"><b id="v1">—</b><small id="s1">Desliza para elegir</small></div><input type="range" id="r1" min="0" max="60" value="0" aria-label="Día de llegada"><span class="gh"><i>Hoy</i><i>En 2 meses</i></span></div>
+    <div class="gc"><span class="gl">SALIDA</span><div class="gv"><b id="v2">—</b><small id="s2">Desliza para elegir</small></div><input type="range" id="r2" min="1" max="14" value="1" aria-label="Noches de estancia"><span class="gh"><i>1 noche</i><i>14 noches</i></span></div>
+    <div class="gc"><span class="gl">HUÉSPEDES</span><div class="gv"><b id="v3">2</b><small id="s3">personas</small></div><input type="range" id="r3" min="1" max="5" value="2" aria-label="Huéspedes"><span class="gh"><i>1</i><i>5 o más</i></span></div>
+    <div class="gc"><span class="gl">HABITACIÓN</span><button type="button" class="sw" id="sw" role="switch" aria-checked="false" aria-label="Tipo de habitación: Habitación o Suite"><span class="knob"></span><span class="o o1">Habitación</span><span class="o o2">Suite</span></button><span class="gh"><i>Toca para cambiar</i></span></div>
     <button type="submit" class="glint">Reservar por WhatsApp →</button>
   </form>
   <div class="resumen" id="res"></div>
+  <p class="nota">¿Quieres quedarte más de 14 noches? Escríbenos por WhatsApp y lo vemos.</p>
 </section>
 
 <footer id="ubicacion">
@@ -572,7 +583,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
 
   // Formulario
   var d1=$("d1"),d2=$("d2"),res=$("res");
-  var rs=[$("r1"),$("r2"),$("r3"),$("r4")],tc=[false,false,false,false],MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],DIA=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  var rs=[$("r1"),$("r2"),$("r3")],tc=[false,false,false],room=0,sw=$("sw"),MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],DIA=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
   var hoy=new Date();hoy.setHours(12,0,0,0);
   var P=function(n){return n<10?"0"+n:""+n};
   var iso=function(d){return d.getFullYear()+"-"+P(d.getMonth()+1)+"-"+P(d.getDate())};
@@ -587,9 +598,10 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
     if(tc[0]){var a=plus(L);d1.value=iso(a);$("v1").textContent=a.getDate();$("s1").textContent=DIA[a.getDay()]+" · "+MES[a.getMonth()]}else{d1.value=""}
     if(tc[1]){var b=plus((tc[0]?L:0)+N);d2.value=iso(b);$("v2").textContent=b.getDate();$("s2").textContent=MES[b.getMonth()]+" · "+N+(N===1?" noche":" noches")}else{d2.value=""}
     var g=+rs[2].value;$("g").value=g===5?"5+":""+g;$("v3").textContent=g===5?"5+":g;$("s3").textContent=g===1?"persona":"personas";
-    var h=+rs[3].value;$("r").value=h?"Suite":"Habitación";$("v4").textContent=$("r").value;$("s4").textContent="Desliza para cambiar";
-    if(k!=null)pop("v"+(k+1));sum()}
-  function setRoom(v){rs[3].value=v==="Suite"?1:0;tc[3]=true;upd(3)}
+    $("r").value=room?"Suite":"Habitación";sw.setAttribute("aria-checked",room?"true":"false");
+    if(k!=null&&k<3)pop("v"+(k+1));sum()}
+  function setRoom(v){room=v==="Suite"?1:0;upd(3)}
+  sw.addEventListener("click",function(){room=room?0:1;upd(3)});
   rs.forEach(function(r,k){["pointerdown","keydown"].forEach(function(ev){r.addEventListener(ev,function(){if(!tc[k]){tc[k]=true;upd(k)}})});r.addEventListener("input",function(){tc[k]=true;upd(k)})});
   upd();
   $("f").addEventListener("submit",function(ev){ev.preventDefault();
