@@ -221,6 +221,11 @@ details p{margin-top:14px;max-width:560px;font:500 16px/1.6 var(--sans);opacity:
 .form .sw .o{position:relative;z-index:1;font:800 clamp(20px,2vw,28px)/1 var(--apple);letter-spacing:-.02em;text-align:center;color:#8fb6e4;transition:color .4s}
 .sw[aria-checked=false] .o1,.form .sw[aria-checked=true] .o2{color:#0a2540}
 .book .resumen{white-space:pre-line;line-height:1.7;font-size:16px}
+.gc.full{grid-column:1/-1}
+.gc.full .sw{min-height:120px}
+.auto{height:34px;border-radius:99px;border:1.5px dashed #ffffff88;display:flex;align-items:center;justify-content:center;font:600 13px/1 var(--sans);color:#cfe6ff;background:#ffffff0a}
+.nota a{color:#a9cdf2;text-decoration:none}
+.nota.hot a{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .nota{margin-top:14px;font:600 14px/1.4 var(--sans);color:#a9cdf2}
 @media(max-width:700px){.form{grid-template-columns:1fr;padding:16px;gap:16px}.gv{min-height:0;padding:14px 18px}.gv b{font-size:56px}.form .sw{min-height:84px}.gh{font-size:12px}.gc{gap:8px}}
 .form button{color:#0a2540;border-radius:18px;background:radial-gradient(120% 140% at 30% 0%,#ffffff,#bfe0ff 55%,#7cc3ff);box-shadow:0 0 28px #7cc3ff99,inset 0 0 0 1px #fff}
@@ -476,14 +481,15 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   <p class="sub rv">Elige tus fechas y te respondemos por WhatsApp para confirmar tu habitación.</p>
   <form class="form rv" id="f">
     <input type="hidden" id="d1"><input type="hidden" id="d2"><input type="hidden" id="g" value="2"><input type="hidden" id="r" value="Habitación">
-    <div class="gc"><span class="gl">LLEGADA</span><div class="gv"><small id="s1">Desliza para elegir</small><b id="v1">—</b><small id="t1"></small></div><input type="range" id="r1" min="0" max="60" value="0" aria-label="Día de llegada"><span class="gh"><i id="gl1">Hoy</i><i id="gr1">Hasta el último día</i></span></div>
-    <div class="gc"><span class="gl">SALIDA</span><div class="gv"><small id="s2">Desliza para elegir</small><b id="v2">—</b><small id="t2"></small></div><input type="range" id="r2" min="1" max="14" value="1" aria-label="Noches de estancia"><span class="gh"><i>1 noche</i><i>14 noches</i></span></div>
+    <div class="gc"><span class="gl">NOCHES DE ESTANCIA</span><div class="gv"><b id="vn">1</b><small id="tn">noche</small></div><input type="range" id="r2" min="1" max="14" value="1" aria-label="Noches de estancia"><span class="gh"><i>1 noche</i><i>14 noches</i></span></div>
     <div class="gc"><span class="gl">HUÉSPEDES</span><div class="gv"><b id="v3">2</b><small id="s3">personas</small></div><input type="range" id="r3" min="1" max="5" value="2" aria-label="Huéspedes"><span class="gh"><i>1</i><i>5 o más</i></span></div>
-    <div class="gc"><span class="gl">HABITACIÓN</span><button type="button" class="sw" id="sw" role="switch" aria-checked="false" aria-label="Tipo de habitación: Habitación o Suite"><span class="knob"></span><span class="o o1">Habitación</span><span class="o o2">Suite</span></button><span class="gh"><i>Toca para cambiar</i></span></div>
+    <div class="gc"><span class="gl">LLEGADA</span><div class="gv"><small id="s1">Desliza para elegir</small><b id="v1">—</b><small id="t1"></small></div><input type="range" id="r1" min="0" max="60" value="0" aria-label="Día de llegada"><span class="gh"><i id="gl1">Hoy</i><i id="gr1">Hasta el último día</i></span></div>
+    <div class="gc"><span class="gl">SALIDA</span><div class="gv"><small id="s2">Elige tu llegada</small><b id="v2">—</b><small id="t2"></small></div><div class="auto">Se calcula con tus noches</div><span class="gh"><i>&nbsp;</i></span></div>
+    <div class="gc full"><span class="gl">HABITACIÓN</span><button type="button" class="sw" id="sw" role="switch" aria-checked="false" aria-label="Tipo de habitación: Habitación o Suite"><span class="knob"></span><span class="o o1">Habitación</span><span class="o o2">Suite</span></button><span class="gh"><i>Toca para cambiar</i></span></div>
     <button type="submit" class="glint">Reservar por WhatsApp →</button>
   </form>
   <div class="resumen" id="res"></div>
-  <p class="nota">¿Necesitas quedarte más de 14 noches? Contáctanos por WhatsApp.</p>
+  <p class="nota" id="nota"><a href="https://wa.me/529999238554" target="_blank" rel="noopener">¿Necesitas quedarte más de 14 noches? Contáctanos por WhatsApp.</a></p>
 </section>
 
 <footer id="ubicacion">
@@ -585,7 +591,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
 
   // Formulario
   var d1=$("d1"),d2=$("d2"),res=$("res");
-  var rs=[$("r1"),$("r2"),$("r3")],tc=[false,false,false],room=0,sw=$("sw"),MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],DIA=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  var rs=[$("r1"),$("r2"),$("r3")],tc=[false,true,false],room=0,sw=$("sw"),MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],DIA=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
   var hoy=new Date();hoy.setHours(12,0,0,0);
   var P=function(n){return n<10?"0"+n:""+n};
   var iso=function(d){return d.getFullYear()+"-"+P(d.getMonth()+1)+"-"+P(d.getDate())};
@@ -596,20 +602,25 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   function fill(r){r.style.setProperty("--p",((r.value-r.min)/(r.max-r.min)*100)+"%")}
   function fecha(v){var d=new Date(v+"T12:00:00");var w=DIA[d.getDay()];return w.charAt(0).toUpperCase()+w.slice(1)+" "+d.getDate()+" de "+MES[d.getMonth()]}
   function sum(){var n=noches();
-    res.textContent=n>0?"Llegada: "+fecha(d1.value)+"\nSalida: "+fecha(d2.value)+"\n"+n+(n===1?" noche":" noches")+" · "+$("r").value+" · "+$("g").value+" huésped"+($("g").value==="1"?"":"es"):(tc[0]&&tc[1]?"La salida debe ser después de la llegada.":"")}
+    res.textContent=n>0?"Llegada: "+fecha(d1.value)+"\nSalida: "+fecha(d2.value)+"\n"+n+(n===1?" noche":" noches")+" · "+$("r").value+" · "+$("g").value+" huésped"+($("g").value==="1"?"":"es"):""}
   function upd(k){rs.forEach(fill);
-    var L=+rs[0].value,N=+rs[1].value;
-    if(tc[0]){var a=plus(L);d1.value=iso(a);$("v1").textContent=a.getDate();$("s1").textContent=MES[a.getMonth()];$("t1").textContent=DIA[a.getDay()]}else{d1.value=""}
-    if(tc[1]){var b=plus((tc[0]?L:0)+N);d2.value=iso(b);$("v2").textContent=b.getDate();$("s2").textContent=MES[b.getMonth()];$("t2").textContent=DIA[b.getDay()]+" · "+N+(N===1?" noche":" noches")}else{d2.value=""}
+    var L=+rs[0].value,N=+rs[1].value,nota=$("nota");
+    $("vn").textContent=N;$("tn").textContent=N===1?"noche":"noches";
+    if(tc[0]){var a=plus(L);d1.value=iso(a);$("v1").textContent=a.getDate();$("s1").textContent=MES[a.getMonth()];$("t1").textContent=DIA[a.getDay()];
+      var b=plus(L+N);d2.value=iso(b);$("v2").textContent=b.getDate();$("s2").textContent=MES[b.getMonth()];$("t2").textContent=DIA[b.getDay()]+" · "+N+(N===1?" noche":" noches")}
+    else{d1.value="";d2.value="";$("v2").textContent="—";$("s2").textContent="Elige tu llegada";$("t2").textContent=""}
     var g=+rs[2].value;$("g").value=g===5?"5+":""+g;$("v3").textContent=g===5?"5+":g;$("s3").textContent=g===1?"persona":"personas";
     $("r").value=room?"Suite":"Habitación";sw.setAttribute("aria-checked",room?"true":"false");
-    if(k!=null&&k<3)pop("v"+(k+1));sum()}
+    var topL=L===+rs[0].max,topN=N===+rs[1].max;
+    nota.firstChild.textContent=topL&&!topN?"¿Quieres reservar con más de 60 días de anticipación? Contáctanos por WhatsApp.":"¿Necesitas quedarte más de 14 noches? Contáctanos por WhatsApp.";
+    nota.classList.toggle("hot",topL||topN);
+    if(k!=null&&k<3)pop(["v1","vn","v3"][k]);sum()}
   function setRoom(v){room=v==="Suite"?1:0;upd(3)}
   sw.addEventListener("click",function(){room=room?0:1;upd(3)});
   rs.forEach(function(r,k){["pointerdown","keydown"].forEach(function(ev){r.addEventListener(ev,function(){if(!tc[k]){tc[k]=true;upd(k)}})});r.addEventListener("input",function(){tc[k]=true;upd(k)})});
   upd();
   $("f").addEventListener("submit",function(ev){ev.preventDefault();
-    if(noches()<1){res.textContent="Elige una salida posterior a la llegada.";return}
+    if(noches()<1){res.textContent="Elige tu fecha de llegada.";return}
     var f=function(i){return encodeURIComponent($(i).value)};
     var t="Hola, quiero reservar en el Hotel Tierra del Sol.%0AHabitación: "+f("r")+"%0ALlegada: "+f("d1")+"%0ASalida: "+f("d2")+"%0AHuéspedes: "+f("g");
     window.open("https://wa.me/529999238554?text="+t,"_blank","noopener")});
