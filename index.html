@@ -243,8 +243,8 @@ html.sd .progress{animation:k-prog linear both;animation-timeline:scroll(root bl
 .arch .tag{position:absolute;left:0;right:0;bottom:7%;z-index:3;margin:0;padding:0 4%;text-align:center;font:700 clamp(26px,4.3vw,78px)/1.05 "Caveat","Segoe Script",cursive;letter-spacing:0;color:var(--navy);pointer-events:none}
 .arch .tag .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.22em .3em .2em .12em;margin:-.22em -.3em -.2em -.12em}
 .arch .tag .w>span{display:inline-block;transform:translateY(115%);transition:transform .8s var(--ease)}
-.arch.up .tag .w>span{transform:none}
-.arch.up .tag .w:nth-child(1)>span{transition-delay:.3s}.arch.up .tag .w:nth-child(2)>span{transition-delay:.38s}.arch.up .tag .w:nth-child(3)>span{transition-delay:.46s}.arch.up .tag .w:nth-child(4)>span{transition-delay:.54s}.arch.up .tag .w:nth-child(5)>span{transition-delay:.62s}.arch.up .tag .w:nth-child(6)>span{transition-delay:.7s}.arch.up .tag .w:nth-child(7)>span{transition-delay:.78s}
+.arch.up2 .tag .w>span{transform:none}
+.arch.up2 .tag .w:nth-child(1)>span{transition-delay:.3s}.arch.up2 .tag .w:nth-child(2)>span{transition-delay:.38s}.arch.up2 .tag .w:nth-child(3)>span{transition-delay:.46s}.arch.up2 .tag .w:nth-child(4)>span{transition-delay:.54s}.arch.up2 .tag .w:nth-child(5)>span{transition-delay:.62s}.arch.up2 .tag .w:nth-child(6)>span{transition-delay:.7s}.arch.up2 .tag .w:nth-child(7)>span{transition-delay:.78s}
 .arch .fx{position:absolute;left:50%;top:0;width:0;height:0;pointer-events:none}
 .arch .sp{position:absolute;width:clamp(12px,1.5vw,26px);aspect-ratio:1;opacity:0;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 4px #ffd54a)}
 .arch .s1{left:-10vw;top:-6vw}.arch .s2{left:9vw;top:-7vw}.arch .s3{left:-5vw;top:-9vw;scale:.8}.arch .s4{left:5vw;top:-3.5vw}.arch .s5{left:-14vw;top:-3vw;scale:.8}.arch .s6{left:13vw;top:-8vw;scale:.8}
@@ -444,7 +444,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   var seg=function(p,a,b){return cl((p-a)/(b-a),0,1)};
   var AW=0,AH=0;
   var tyEnd=0;
-  (function(){var on=false,tk=false;function chk(){tk=false;var v=scrollY>innerHeight*1.08&&scrollY<innerHeight*1.9;if(v!==on){on=v;arch.classList.toggle("up",v)}}
+  (function(){var on=false,on2=false,tk=false;function chk(){tk=false;var v=scrollY>innerHeight*.28&&scrollY<innerHeight*1.9;if(v!==on){on=v;arch.classList.toggle("up",v)}var v2=scrollY>innerHeight*.8&&scrollY<innerHeight*1.9;if(v2!==on2){on2=v2;arch.classList.toggle("up2",v2)}}
     addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(chk)}},{passive:true});chk()})();function size(){var W=innerWidth,m=W<760;AW=m?W*.94:Math.min(W*.8,1160);AH=m?Math.min(AW*1.2,innerHeight*.62):AW*ratio;
     arch.style.width=AW+"px";arch.style.height=AH+"px";arch.style.bottom=(-3)+"vh";
     arch.style.setProperty("--s0",m?.92:Math.min(W*.42,560)/AW);var ty=innerHeight*(m?.55:.53)+AH/2-innerHeight*1.03;arch.style.setProperty("--ty",ty+"px");tyEnd=ty}
