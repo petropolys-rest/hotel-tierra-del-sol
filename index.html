@@ -221,13 +221,32 @@ details p{margin-top:14px;max-width:560px;font:500 16px/1.6 var(--sans);opacity:
 .form .sw .o{position:relative;z-index:1;font:800 clamp(20px,2vw,28px)/1 var(--apple);letter-spacing:-.02em;text-align:center;color:#8fb6e4;transition:color .4s}
 .sw[aria-checked=false] .o1,.form .sw[aria-checked=true] .o2{color:#0a2540}
 .book .resumen{white-space:pre-line;line-height:1.7;font-size:16px}
+.gv.tall,.gv.cal{min-height:250px}
+.gv.cal{flex-direction:row;align-items:center;gap:16px}
+.gt{display:flex;flex-direction:column;gap:4px;flex:1 1 0;min-width:0;position:relative}
+.gt small{position:relative}
+.mc{position:relative;flex:0 0 218px;background:#04132e66;border:1px solid #ffffff66;border-radius:18px;padding:10px;box-shadow:inset 0 0 14px #ffffff14}
+.mh{display:flex;justify-content:space-between;align-items:center;font:800 13px/1 var(--sans);margin-bottom:6px;color:#fff}
+.mh #mt{text-transform:capitalize}
+.nv{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:#ffffff26;font-size:18px;line-height:1;user-select:none;transition:background .2s}
+.nv:hover{background:#ffffff55}.nv.off{opacity:.25;pointer-events:none}
+.mw,.md{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.mw i{font:700 10px/1 var(--sans);color:#bcdcff;font-style:normal;padding:3px 0}
+.dd{height:26px;line-height:26px;font:700 12px/26px var(--sans);border-radius:50%;cursor:pointer;color:#fff;transition:background .2s;user-select:none}
+.dd:hover{background:#ffffff33}
+.dd.off{opacity:.28;pointer-events:none}
+.dd.pad{visibility:hidden}
+.dd.today{box-shadow:inset 0 0 0 1px #ffffffaa}
+.dd.in{background:#ffffff26;border-radius:6px}
+.dd.out{box-shadow:inset 0 0 0 1.5px #fff}
+.dd.sel{background:radial-gradient(circle at 35% 30%,#fff,#9fd8ff);color:#0a2540;box-shadow:0 0 12px #9fd8ffcc}
 .gc.wide{grid-column:1/-1}
 .gc.wide .gv{min-height:150px}
 .auto{height:34px;border-radius:99px;border:1.5px dashed #ffffff88;display:flex;align-items:center;justify-content:center;font:600 13px/1 var(--sans);color:#cfe6ff;background:#ffffff0a}
 .nota a{color:#a9cdf2;text-decoration:none}
 .nota.hot a{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .nota{margin-top:14px;font:600 14px/1.4 var(--sans);color:#a9cdf2}
-@media(max-width:700px){.form{grid-template-columns:1fr;padding:16px;gap:16px}.gv{min-height:0;padding:14px 18px}.gv b{font-size:56px}.form .sw{min-height:84px}.gh{font-size:12px}.gc{gap:8px}}
+@media(max-width:700px){.form{grid-template-columns:1fr;padding:16px;gap:16px}.gv{min-height:0;padding:14px 18px}.gv.cal{flex-direction:column;align-items:stretch}.mc{flex:none}.gv.tall{min-height:0}.gv b{font-size:56px}.form .sw{min-height:84px}.gh{font-size:12px}.gc{gap:8px}}
 .form button{color:#0a2540;border-radius:18px;background:radial-gradient(120% 140% at 30% 0%,#ffffff,#bfe0ff 55%,#7cc3ff);box-shadow:0 0 28px #7cc3ff99,inset 0 0 0 1px #fff}
 .form button:hover{background:radial-gradient(120% 140% at 30% 0%,#fff,#e6f3ff 55%,#a9d6ff)}
 .book .resumen{color:#dcebff}
@@ -482,8 +501,8 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   <form class="form rv" id="f">
     <input type="hidden" id="d1"><input type="hidden" id="d2"><input type="hidden" id="g" value="2"><input type="hidden" id="r" value="Habitación">
     <div class="gc wide"><span class="gl">NOCHES DE ESTANCIA</span><div class="gv"><b id="vn">1</b><small id="tn">noche</small></div><input type="range" id="r2" min="1" max="14" value="1" aria-label="Noches de estancia"><span class="gh"><i>1 noche</i><i>14 noches</i></span></div>
-    <div class="gc"><span class="gl">LLEGADA</span><div class="gv"><small id="s1">Desliza para elegir</small><b id="v1">—</b><small id="t1"></small></div><input type="range" id="r1" min="0" max="60" value="0" aria-label="Día de llegada"><span class="gh"><i id="gl1">Hoy</i><i id="gr1">Hasta el último día</i></span></div>
-    <div class="gc"><span class="gl">SALIDA</span><div class="gv"><small id="s2">Elige tu llegada</small><b id="v2">—</b><small id="t2"></small></div><div class="auto">Se calcula con tus noches</div><span class="gh"><i>&nbsp;</i></span></div>
+    <div class="gc"><span class="gl">LLEGADA</span><div class="gv cal"><div class="gt"><small id="s1">Elige tu día</small><b id="v1">—</b><small id="t1"></small></div><div class="mc" id="mc"><div class="mh"><span class="nv" id="mp" role="button" tabindex="0" aria-label="Mes anterior">‹</span><span id="mt"></span><span class="nv" id="mn" role="button" tabindex="0" aria-label="Mes siguiente">›</span></div><div class="mw"><i>L</i><i>M</i><i>M</i><i>J</i><i>V</i><i>S</i><i>D</i></div><div class="md" id="md"></div></div></div><input type="hidden" id="r1" min="0" max="60" value="0"><span class="gh"><i>Toca un día en el calendario</i></span></div>
+    <div class="gc"><span class="gl">SALIDA</span><div class="gv tall"><small id="s2">Elige tu llegada</small><b id="v2">—</b><small id="t2"></small></div><span class="gh"><i>Se calcula con tus noches</i></span></div>
     <div class="gc"><span class="gl">HUÉSPEDES</span><div class="gv"><b id="v3">2</b><small id="s3">personas</small></div><input type="range" id="r3" min="1" max="5" value="2" aria-label="Huéspedes"><span class="gh"><i>1</i><i>5 o más</i></span></div>
     <div class="gc"><span class="gl">HABITACIÓN</span><button type="button" class="sw" id="sw" role="switch" aria-checked="false" aria-label="Tipo de habitación: Habitación o Suite"><span class="knob"></span><span class="o o1">Habitación</span><span class="o o2">Suite</span></button><span class="gh"><i>Toca para cambiar</i></span></div>
     <button type="submit" class="glint">Reservar por WhatsApp →</button>
@@ -597,12 +616,27 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   var iso=function(d){return d.getFullYear()+"-"+P(d.getMonth()+1)+"-"+P(d.getDate())};
   var plus=function(n){var d=new Date(hoy);d.setDate(d.getDate()+n);return d};
   function noches(){if(!d1.value||!d2.value)return 0;return Math.round((new Date(d2.value)-new Date(d1.value))/864e5)}
-  (function(){var a=plus(0),z=plus(+rs[0].max);$("gl1").textContent="Hoy, "+a.getDate()+" de "+MES[a.getMonth()];$("gr1").textContent="Hasta el "+z.getDate()+" de "+MES[z.getMonth()]})();
   function pop(id){var e=$(id);e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop");setTimeout(function(){e.classList.remove("pop")},180)}
   function fill(r){r.style.setProperty("--p",((r.value-r.min)/(r.max-r.min)*100)+"%")}
   function fecha(v){var d=new Date(v+"T12:00:00");var w=DIA[d.getDay()];return w.charAt(0).toUpperCase()+w.slice(1)+" "+d.getDate()+" de "+MES[d.getMonth()]}
   function sum(){var n=noches();
     res.textContent=n>0?"Llegada: "+fecha(d1.value)+"\nSalida: "+fecha(d2.value)+"\n"+n+(n===1?" noche":" noches")+" · "+$("r").value+" · "+$("g").value+" huésped"+($("g").value==="1"?"":"es"):""}
+  var vm=new Date(hoy.getFullYear(),hoy.getMonth(),1);
+  function offs(d){return Math.round((d-hoy)/864e5)}
+  function renderCal(){var y=vm.getFullYear(),m=vm.getMonth(),max=+rs[0].max,L=+rs[0].value,N=+rs[1].value,h="",first=new Date(y,m,1),pad=(first.getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
+    $("mt").textContent=MES[m]+" "+y;
+    for(var i=0;i<pad;i++)h+='<span class="dd pad"></span>';
+    for(var d=1;d<=dim;d++){var c=new Date(y,m,d,12),o=offs(c),cl="dd";
+      if(o<0||o>max)cl+=" off";if(o===0)cl+=" today";
+      if(tc[0]){if(o===L)cl+=" sel";else if(o>L&&o<L+N)cl+=" in";else if(o===L+N)cl+=" out"}
+      h+='<span class="'+cl+'" role="button" tabindex="0" data-o="'+o+'">'+d+'</span>'}
+    $("md").innerHTML=h;
+    $("mp").classList.toggle("off",y===hoy.getFullYear()&&m===hoy.getMonth());
+    var lim=plus(max);$("mn").classList.toggle("off",y>lim.getFullYear()||(y===lim.getFullYear()&&m>=lim.getMonth()))}
+  function pick(el){if(!el)return;var o=el.getAttribute("data-o");if(o==null)return;rs[0].value=o;tc[0]=true;upd(0)}
+  $("md").addEventListener("click",function(e){pick(e.target.closest(".dd"))});
+  $("md").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e.target.closest(".dd"))}});
+  [["mp",-1],["mn",1]].forEach(function(p){var el=$(p[0]),go=function(){vm=new Date(vm.getFullYear(),vm.getMonth()+p[1],1);renderCal()};el.addEventListener("click",go);el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
   function upd(k){rs.forEach(fill);
     var L=+rs[0].value,N=+rs[1].value,nota=$("nota");
     $("vn").textContent=N;$("tn").textContent=N===1?"noche":"noches";
@@ -613,7 +647,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
     $("r").value=room?"Suite":"Habitación";sw.setAttribute("aria-checked",room?"true":"false");
     var topL=L===+rs[0].max,topN=N===+rs[1].max;
     nota.firstChild.textContent=topL&&!topN?"¿Quieres reservar con más de 60 días de anticipación? Contáctanos por WhatsApp.":"¿Necesitas quedarte más de 14 noches? Contáctanos por WhatsApp.";
-    nota.classList.toggle("hot",topL||topN);
+    nota.classList.toggle("hot",topL||topN);renderCal();
     if(k!=null&&k<3)pop(["v1","vn","v3"][k]);sum()}
   function setRoom(v){room=v==="Suite"?1:0;upd(3)}
   sw.addEventListener("click",function(){room=room?0:1;upd(3)});
