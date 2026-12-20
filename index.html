@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="assets/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement;d.classList.add("ldon");function f(){if(scrollY>40)d.classList.remove("ldon")}f();addEventListener("DOMContentLoaded",f);addEventListener("load",f);addEventListener("pageshow",f);addEventListener("scroll",f,{passive:true,once:true});setTimeout(f,150);setTimeout(f,500)})()</script>
+<link rel="preload" href="assets/portada-foto.webp" as="image" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" href="assets/portada-foto-movil.webp" as="image" media="(max-width:760px)" fetchpriority="high">
 <title>Hotel Tierra del Sol | Hotel en el centro de Mérida, Yucatán</title>
 <meta name="description" content="Hotel Tierra del Sol en el centro de Mérida, Yucatán: alberca, estacionamiento, wifi gratis y recepción 24 horas, a 200 metros de la terminal de ADO.">
 <meta property="og:title" content="Hotel Tierra del Sol | Mérida, Yucatán">
@@ -215,7 +217,7 @@ html.sd .progress{animation:k-prog linear both;animation-timeline:scroll(root bl
 .ld{animation:ld-up 1s var(--ease) var(--d,0s) backwards}
 .h-copy p.ld,.h-copy .eyebrow.ld{animation-name:ld-up}
 .ld-top{animation:ld-down .9s var(--ease) .05s backwards}
-html.ldon .arch img{animation:ld-img 1.3s var(--ease) .6s backwards}
+
 @keyframes ld-up{from{opacity:0;transform:translate3d(0,34px,0)}}
 @keyframes ld-down{from{opacity:0;transform:translate3d(0,-18px,0)}}
 @keyframes ld-img{from{opacity:0;transform:translate3d(0,7vh,0)}}
@@ -239,7 +241,7 @@ html.ldon .arch img{animation:ld-img 1.3s var(--ease) .6s backwards}
 .arch .warm{background:radial-gradient(ellipse 70% 55% at 50% 0%,#ffd54acc,#ffb02e55 45%,#ffb02e00 78%);opacity:0;mix-blend-mode:soft-light}
 .arch.up .dim{opacity:0}.arch.up .warm{opacity:1}
 .arch .tag{position:absolute;left:0;right:0;bottom:7%;z-index:3;margin:0;padding:0 4%;text-align:center;font:700 clamp(26px,4.3vw,78px)/1.05 "Caveat","Segoe Script",cursive;letter-spacing:0;color:var(--navy);pointer-events:none}
-.arch .tag .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .08em .1em 0;margin:0 -.08em -.1em 0}
+.arch .tag .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.22em .3em .2em .12em;margin:-.22em -.3em -.2em -.12em}
 .arch .tag .w>span{display:inline-block;transform:translateY(115%);transition:transform .8s var(--ease)}
 .arch.up .tag .w>span{transform:none}
 .arch.up .tag .w:nth-child(1)>span{transition-delay:.3s}.arch.up .tag .w:nth-child(2)>span{transition-delay:.38s}.arch.up .tag .w:nth-child(3)>span{transition-delay:.46s}.arch.up .tag .w:nth-child(4)>span{transition-delay:.54s}.arch.up .tag .w:nth-child(5)>span{transition-delay:.62s}.arch.up .tag .w:nth-child(6)>span{transition-delay:.7s}.arch.up .tag .w:nth-child(7)>span{transition-delay:.78s}
