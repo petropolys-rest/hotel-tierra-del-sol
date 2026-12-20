@@ -221,8 +221,8 @@ details p{margin-top:14px;max-width:560px;font:500 16px/1.6 var(--sans);opacity:
 .form .sw .o{position:relative;z-index:1;font:800 clamp(20px,2vw,28px)/1 var(--apple);letter-spacing:-.02em;text-align:center;color:#8fb6e4;transition:color .4s}
 .sw[aria-checked=false] .o1,.form .sw[aria-checked=true] .o2{color:#0a2540}
 .book .resumen{white-space:pre-line;line-height:1.7;font-size:16px}
-.gc.full{grid-column:1/-1}
-.gc.full .sw{min-height:120px}
+.gc.wide{grid-column:1/-1}
+.gc.wide .gv{min-height:150px}
 .auto{height:34px;border-radius:99px;border:1.5px dashed #ffffff88;display:flex;align-items:center;justify-content:center;font:600 13px/1 var(--sans);color:#cfe6ff;background:#ffffff0a}
 .nota a{color:#a9cdf2;text-decoration:none}
 .nota.hot a{color:#fff;text-decoration:underline;text-underline-offset:4px}
@@ -481,11 +481,11 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   <p class="sub rv">Elige tus fechas y te respondemos por WhatsApp para confirmar tu habitación.</p>
   <form class="form rv" id="f">
     <input type="hidden" id="d1"><input type="hidden" id="d2"><input type="hidden" id="g" value="2"><input type="hidden" id="r" value="Habitación">
-    <div class="gc"><span class="gl">NOCHES DE ESTANCIA</span><div class="gv"><b id="vn">1</b><small id="tn">noche</small></div><input type="range" id="r2" min="1" max="14" value="1" aria-label="Noches de estancia"><span class="gh"><i>1 noche</i><i>14 noches</i></span></div>
-    <div class="gc"><span class="gl">HUÉSPEDES</span><div class="gv"><b id="v3">2</b><small id="s3">personas</small></div><input type="range" id="r3" min="1" max="5" value="2" aria-label="Huéspedes"><span class="gh"><i>1</i><i>5 o más</i></span></div>
+    <div class="gc wide"><span class="gl">NOCHES DE ESTANCIA</span><div class="gv"><b id="vn">1</b><small id="tn">noche</small></div><input type="range" id="r2" min="1" max="14" value="1" aria-label="Noches de estancia"><span class="gh"><i>1 noche</i><i>14 noches</i></span></div>
     <div class="gc"><span class="gl">LLEGADA</span><div class="gv"><small id="s1">Desliza para elegir</small><b id="v1">—</b><small id="t1"></small></div><input type="range" id="r1" min="0" max="60" value="0" aria-label="Día de llegada"><span class="gh"><i id="gl1">Hoy</i><i id="gr1">Hasta el último día</i></span></div>
     <div class="gc"><span class="gl">SALIDA</span><div class="gv"><small id="s2">Elige tu llegada</small><b id="v2">—</b><small id="t2"></small></div><div class="auto">Se calcula con tus noches</div><span class="gh"><i>&nbsp;</i></span></div>
-    <div class="gc full"><span class="gl">HABITACIÓN</span><button type="button" class="sw" id="sw" role="switch" aria-checked="false" aria-label="Tipo de habitación: Habitación o Suite"><span class="knob"></span><span class="o o1">Habitación</span><span class="o o2">Suite</span></button><span class="gh"><i>Toca para cambiar</i></span></div>
+    <div class="gc"><span class="gl">HUÉSPEDES</span><div class="gv"><b id="v3">2</b><small id="s3">personas</small></div><input type="range" id="r3" min="1" max="5" value="2" aria-label="Huéspedes"><span class="gh"><i>1</i><i>5 o más</i></span></div>
+    <div class="gc"><span class="gl">HABITACIÓN</span><button type="button" class="sw" id="sw" role="switch" aria-checked="false" aria-label="Tipo de habitación: Habitación o Suite"><span class="knob"></span><span class="o o1">Habitación</span><span class="o o2">Suite</span></button><span class="gh"><i>Toca para cambiar</i></span></div>
     <button type="submit" class="glint">Reservar por WhatsApp →</button>
   </form>
   <div class="resumen" id="res"></div>
