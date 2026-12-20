@@ -16,6 +16,7 @@
 <meta name="theme-color" content="#0a2540">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"Hotel Tierra del Sol","address":{"@type":"PostalAddress","streetAddress":"Calle 69 No. 570-B entre 72 y 74, Col. Centro","addressLocality":"Mérida","addressRegion":"Yucatán","postalCode":"97000","addressCountry":"MX"},"telephone":"+52 999 923 8554","checkinTime":"15:00","checkoutTime":"12:00","petsAllowed":true,"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Alberca","value":true},{"@type":"LocationFeatureSpecification","name":"Wifi gratis","value":true},{"@type":"LocationFeatureSpecification","name":"Estacionamiento","value":true},{"@type":"LocationFeatureSpecification","name":"Recepción 24 horas","value":true}]}</script>
 <style>
+@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(assets/inter-latin-var.woff2) format("woff2")}
 @font-face{font-family:"Caveat";font-weight:700;font-display:swap;src:url(assets/caveat-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Fraunces";font-weight:600;font-display:swap;src:url(assets/fraunces-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Fraunces";font-weight:700;font-display:swap;src:url(assets/fraunces-latin-700-normal.woff2) format("woff2")}
@@ -235,6 +236,12 @@ html.sd .progress{animation:k-prog linear both;animation-timeline:scroll(root bl
 .arch.up .sundisc{transform:translate(-50%,-60%)}
 @media (prefers-reduced-motion:reduce){.sundisc{transition:none}}
 
+
+/* Tipografía estilo Apple (SF en iPhone/Mac, Inter en el resto) solo en: números, Servicios y lista de habitaciones */
+:root{--apple:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,"Segoe UI",sans-serif}
+.stat b,.stat p,.ap,.room .name{font-family:var(--apple)}
+.ap em{font-style:normal;font-weight:inherit}
+.room .name{letter-spacing:-.045em}
 /* La pausa: la foto se ilumina, aparece la frase y pasan destellos y pájaros */
 .arch .dim,.arch .warm{position:absolute;inset:0;border-radius:24px;pointer-events:none;transition:opacity 1.8s ease}
 .arch .dim{background:linear-gradient(180deg,#0f2a4a66,#0f2a4a38);opacity:1}
@@ -345,8 +352,8 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
 </section>
 
 <section class="amen" id="servicios">
-  <div class="kicker">SERVICIOS</div>
-  <h2 class="h2 split"><span class="ln"><span>Llegas, te instalas</span></span><span class="ln"><span>y <em>listo.</em></span></span></h2>
+  <div class="kicker ap">SERVICIOS</div>
+  <h2 class="h2 ap split"><span class="ln"><span>Llegas, te instalas</span></span><span class="ln"><span>y <em>listo.</em></span></span></h2>
   <div class="chips">
     <div class="chip rv"><svg class="ico"><use href="#i-bell"/></svg><div><h3>Recepción 24 horas</h3><p>Llega a la hora que llegues.</p></div></div>
     <div class="chip rv"><svg class="ico"><use href="#i-wifi"/></svg><div><h3>Wifi gratis</h3><p>En todo el hotel.</p></div></div>
