@@ -255,9 +255,9 @@ html.sd .progress{animation:k-prog linear both;animation-timeline:scroll(root bl
 @property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
 @media (prefers-reduced-motion:no-preference){
 .glint{position:relative}
-.glint::before,.glint::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;pointer-events:none;background:conic-gradient(from var(--ang),#ffffff 0deg,#fff1b8 16deg,#ffa63d 38deg,#ff4d3a 62deg,#3a6bff 88deg,#25c8ff 112deg,#ffe14a 134deg,#7f9ab88c 160deg,#7f9ab88c 360deg);animation:glint-spin 3.4s linear infinite}
-.glint::before{padding:1.5px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.glint::after{inset:-5px;padding:5px;filter:blur(4px);opacity:.5;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.glint::before,.glint::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;pointer-events:none;background:conic-gradient(from var(--ang),#7f9ab88c 0deg,#3a6bff 40deg,#25c8ff 90deg,#ffe14a 140deg,#ffa63d 185deg,#ff3d3d 230deg,#ff3dc8 262deg,#ffffff 285deg,#7f9ab88c 300deg,#7f9ab88c 360deg);animation:glint-spin 3.4s linear infinite}
+.glint::before{padding:2px;inset:-2px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.glint::after{inset:-5px;padding:5px;filter:blur(4px);opacity:.75;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 @keyframes glint-spin{to{--ang:360deg}}
 }
 /* La pausa: la foto se ilumina, aparece la frase y pasan destellos y pájaros */
