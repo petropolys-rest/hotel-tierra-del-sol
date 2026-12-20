@@ -433,7 +433,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   <div class="room rv" style="transition-delay:0.00s" data-book="Habitación"><div class="pic p1"><img src="assets/habitacion.webp" alt="Habitación con dos camas" loading="lazy"></div><div class="name">Habitaciones</div><div class="meta"><div><b>Consultar</b><p>Wifi gratis, TV por cable y aire acondicionado</p></div><div class="arr">→</div></div></div>
   <div class="room rv" style="transition-delay:0.10s" data-book="Suite"><div class="pic p2"><div><svg viewBox="0 0 24 24"><use href="#i-bed"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="name">Suites</div><div class="meta"><div><b>Consultar</b><p>Algunas con sala, área de estar y balcón</p></div><div class="arr">→</div></div></div>
   <div class="room rv" style="transition-delay:0.20s"><div class="pic p3"><div><svg viewBox="0 0 24 24"><use href="#i-pool"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="name">Alberca</div><div class="meta"><div><b>En el hotel</b><p>Para refrescarte después de recorrer Mérida</p></div><div class="arr">→</div></div></div>
-  <div class="room rv" style="transition-delay:0.30s"><div class="pic p4"><div><svg viewBox="0 0 24 24"><use href="#i-food"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="name">Restaurante</div><div class="meta"><div><b>Petropolys</b><p>Cocina yucateca, con tarifas especiales para huéspedes</p></div><div class="arr">→</div></div></div>
+  <div class="room rv" style="transition-delay:0.30s" data-href="https://cafepetropolys.com" role="link" tabindex="0" aria-label="Restaurante Petropolys: abrir su sitio"><div class="pic p4"><div><svg viewBox="0 0 24 24"><use href="#i-food"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="name">Restaurante</div><div class="meta"><div><b>Petropolys</b><p>Cocina yucateca, con tarifas especiales para huéspedes</p></div><div class="arr">→</div></div></div>
 </section>
 
 <section class="amen" id="servicios">
@@ -607,6 +607,8 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
 
   // Habitaciones: clic lleva a reservar con la opción elegida
   document.querySelectorAll(".room[data-book]").forEach(function(r){r.addEventListener("click",function(){setRoom(r.getAttribute("data-book"));$("reservar").scrollIntoView({behavior:rm?"auto":"smooth"})})});
+
+  document.querySelectorAll(".room[data-href]").forEach(function(r){var go=function(){window.open(r.getAttribute("data-href"),"_blank","noopener")};r.style.cursor="pointer";r.addEventListener("click",go);r.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
 
   // Formulario
   var d1=$("d1"),d2=$("d2"),res=$("res");
