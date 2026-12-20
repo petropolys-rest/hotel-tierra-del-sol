@@ -192,10 +192,25 @@ details p{margin-top:14px;max-width:560px;font:500 16px/1.6 var(--sans);opacity:
 .book .h2 em{color:transparent;-webkit-text-stroke:1.6px #cfe9ff;text-shadow:0 0 28px #5db4eeaa;font-style:italic}
 .book .sub{color:#dcebff;opacity:.8}
 .form{color-scheme:dark;background:linear-gradient(180deg,#ffffff1c,#ffffff08);border:1.5px solid #ffffffb3;box-shadow:0 0 0 6px #ffffff0d,0 0 38px #7cc3ff55,inset 0 0 30px #ffffff12;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:30px;padding:14px;gap:12px}
-.form label{color:#bcdcff;background:linear-gradient(160deg,#ffffff24,#ffffff0a);border:1px solid #ffffff40;border-radius:18px;box-shadow:inset 0 0 18px #ffffff10}
-.form label:focus-within{background:linear-gradient(160deg,#ffffff3a,#8fd0f726);border-color:#fff;box-shadow:0 0 22px #7cc3ff88,inset 0 0 18px #ffffff22}
-.form input,.form select{color:#fff}
-.form select option{color:#0a2540;background:#fff}
+.form{grid-template-columns:repeat(4,1fr);max-width:1020px;gap:14px}
+.form button{grid-column:1/-1;min-height:60px;font-size:15px}
+.gc{display:flex;flex-direction:column;gap:12px;text-align:left}
+.gl{font:700 10px/1 var(--sans);letter-spacing:.16em;color:#bcdcff;padding-left:6px}
+.gv{position:relative;border-radius:22px;padding:14px 16px;min-height:112px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;color:#fff;border:1.5px solid #ffffffcc;background:radial-gradient(120% 120% at 100% 100%,#bfe0ff 0%,#6faee8 38%,#1d4f95 75%,#0b2a58 100%);box-shadow:0 0 0 4px #ffffff10,0 0 30px #7cc3ff77,inset 0 0 22px #ffffff33;overflow:hidden}
+.gv::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#ffffff55,#ffffff00 45%);pointer-events:none}
+.gv b{position:relative;font:800 clamp(40px,4.2vw,58px)/1 var(--apple);letter-spacing:-.04em;text-shadow:0 0 18px #ffffffaa;transition:transform .25s var(--ease)}
+.gv b.txt{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em;padding-bottom:6px}
+.gv small{position:relative;font:600 12px/1.2 var(--sans);color:#e6f3ff;opacity:.9}
+.gv small::first-letter{text-transform:uppercase}
+.gv b.pop{transform:scale(1.07)}
+.gc input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;margin:0;background:transparent;cursor:grab;--p:0%}
+.gc input[type=range]:active{cursor:grabbing}
+.gc input[type=range]::-webkit-slider-runnable-track{height:26px;border-radius:99px;border:1.5px solid #ffffffb3;background:linear-gradient(90deg,#5db4ee66 var(--p),#ffffff10 var(--p));box-shadow:0 0 14px #7cc3ff55,inset 0 0 10px #ffffff22}
+.gc input[type=range]::-moz-range-track{height:23px;border-radius:99px;border:1.5px solid #ffffffb3;background:linear-gradient(90deg,#5db4ee66 var(--p),#ffffff10 var(--p));box-shadow:0 0 14px #7cc3ff55,inset 0 0 10px #ffffff22}
+.gc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-1.5px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#e3f4ff,#5db4ee 50%,#1d5fb0);box-shadow:0 0 14px #9fd8ffcc,0 2px 6px #00000066}
+.gc input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#e3f4ff,#5db4ee 50%,#1d5fb0);box-shadow:0 0 14px #9fd8ffcc,0 2px 6px #00000066}
+.gc input[type=range]:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:99px}
+@media(max-width:900px){.form{grid-template-columns:1fr 1fr}.gv{min-height:100px}}
 .form button{color:#0a2540;border-radius:18px;background:radial-gradient(120% 140% at 30% 0%,#ffffff,#bfe0ff 55%,#7cc3ff);box-shadow:0 0 28px #7cc3ff99,inset 0 0 0 1px #fff}
 .form button:hover{background:radial-gradient(120% 140% at 30% 0%,#fff,#e6f3ff 55%,#a9d6ff)}
 .book .resumen{color:#dcebff}
@@ -448,10 +463,11 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   <h2 class="h2 split"><span class="ln"><span>Reserva tu</span></span><span class="ln"><span><em>estancia.</em></span></span></h2>
   <p class="sub rv">Elige tus fechas y te respondemos por WhatsApp para confirmar tu habitación.</p>
   <form class="form rv" id="f">
-    <label>LLEGADA<input type="date" id="d1" required></label>
-    <label>SALIDA<input type="date" id="d2" required></label>
-    <label>HUÉSPEDES<select id="g"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></label>
-    <label>HABITACIÓN<select id="r"><option selected>Habitación</option><option>Suite</option></select></label>
+    <input type="hidden" id="d1"><input type="hidden" id="d2"><input type="hidden" id="g" value="2"><input type="hidden" id="r" value="Habitación">
+    <div class="gc"><span class="gl">LLEGADA</span><div class="gv"><b id="v1">—</b><small id="s1">Desliza para elegir</small></div><input type="range" id="r1" min="0" max="120" value="0" aria-label="Día de llegada"></div>
+    <div class="gc"><span class="gl">SALIDA</span><div class="gv"><b id="v2">—</b><small id="s2">Desliza para elegir</small></div><input type="range" id="r2" min="1" max="30" value="1" aria-label="Noches de estancia"></div>
+    <div class="gc"><span class="gl">HUÉSPEDES</span><div class="gv"><b id="v3">2</b><small id="s3">personas</small></div><input type="range" id="r3" min="1" max="5" value="2" aria-label="Huéspedes"></div>
+    <div class="gc"><span class="gl">HABITACIÓN</span><div class="gv"><b id="v4" class="txt">Habitación</b><small id="s4">Desliza para cambiar</small></div><input type="range" id="r4" min="0" max="1" value="0" aria-label="Tipo de habitación"></div>
     <button type="submit" class="glint">Reservar por WhatsApp →</button>
   </form>
   <div class="resumen" id="res"></div>
@@ -552,16 +568,30 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   if(rm)document.querySelectorAll("b[data-n]").forEach(function(b){b.innerHTML=b.getAttribute("data-n")+b.querySelector("small").outerHTML});
 
   // Habitaciones: clic lleva a reservar con la opción elegida
-  document.querySelectorAll(".room[data-book]").forEach(function(r){r.addEventListener("click",function(){$("r").value=r.getAttribute("data-book");$("reservar").scrollIntoView({behavior:rm?"auto":"smooth"})})});
+  document.querySelectorAll(".room[data-book]").forEach(function(r){r.addEventListener("click",function(){setRoom(r.getAttribute("data-book"));$("reservar").scrollIntoView({behavior:rm?"auto":"smooth"})})});
 
   // Formulario
   var d1=$("d1"),d2=$("d2"),res=$("res");
-  var iso=function(d){return d.toISOString().slice(0,10)};
-  var hoy=new Date();d1.min=iso(hoy);d2.min=iso(hoy);
+  var rs=[$("r1"),$("r2"),$("r3"),$("r4")],tc=[false,false,false,false],MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],DIA=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  var hoy=new Date();hoy.setHours(12,0,0,0);
+  var P=function(n){return n<10?"0"+n:""+n};
+  var iso=function(d){return d.getFullYear()+"-"+P(d.getMonth()+1)+"-"+P(d.getDate())};
+  var plus=function(n){var d=new Date(hoy);d.setDate(d.getDate()+n);return d};
   function noches(){if(!d1.value||!d2.value)return 0;return Math.round((new Date(d2.value)-new Date(d1.value))/864e5)}
-  function sum(){var n=noches();if(d1.value)d2.min=d1.value;
-    res.textContent=n>0?n+(n===1?" noche":" noches")+" · "+$("r").value+" · "+$("g").value+" huésped"+($("g").value==="1"?"":"es"):(d1.value&&d2.value?"La salida debe ser después de la llegada.":"")}
-  [d1,d2,$("g"),$("r")].forEach(function(el){el.addEventListener("change",sum)});
+  function pop(id){var e=$(id);e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop");setTimeout(function(){e.classList.remove("pop")},180)}
+  function fill(r){r.style.setProperty("--p",((r.value-r.min)/(r.max-r.min)*100)+"%")}
+  function sum(){var n=noches();
+    res.textContent=n>0?n+(n===1?" noche":" noches")+" · "+$("r").value+" · "+$("g").value+" huésped"+($("g").value==="1"?"":"es"):(tc[0]&&tc[1]?"La salida debe ser después de la llegada.":"")}
+  function upd(k){rs.forEach(fill);
+    var L=+rs[0].value,N=+rs[1].value;
+    if(tc[0]){var a=plus(L);d1.value=iso(a);$("v1").textContent=a.getDate();$("s1").textContent=DIA[a.getDay()]+" · "+MES[a.getMonth()]}else{d1.value=""}
+    if(tc[1]){var b=plus((tc[0]?L:0)+N);d2.value=iso(b);$("v2").textContent=b.getDate();$("s2").textContent=MES[b.getMonth()]+" · "+N+(N===1?" noche":" noches")}else{d2.value=""}
+    var g=+rs[2].value;$("g").value=g===5?"5+":""+g;$("v3").textContent=g===5?"5+":g;$("s3").textContent=g===1?"persona":"personas";
+    var h=+rs[3].value;$("r").value=h?"Suite":"Habitación";$("v4").textContent=$("r").value;$("s4").textContent="Desliza para cambiar";
+    if(k!=null)pop("v"+(k+1));sum()}
+  function setRoom(v){rs[3].value=v==="Suite"?1:0;tc[3]=true;upd(3)}
+  rs.forEach(function(r,k){["pointerdown","keydown"].forEach(function(ev){r.addEventListener(ev,function(){if(!tc[k]){tc[k]=true;upd(k)}})});r.addEventListener("input",function(){tc[k]=true;upd(k)})});
+  upd();
   $("f").addEventListener("submit",function(ev){ev.preventDefault();
     if(noches()<1){res.textContent="Elige una salida posterior a la llegada.";return}
     var f=function(i){return encodeURIComponent($(i).value)};
