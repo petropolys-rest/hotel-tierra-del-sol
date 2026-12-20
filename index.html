@@ -184,21 +184,13 @@ details p{margin-top:14px;max-width:560px;font:500 16px/1.6 var(--sans);opacity:
 .form button:hover{transform:translateY(-2px);background:var(--yellow)}
 .resumen{margin-top:18px;font:700 14px/1.4 var(--sans);color:#a63f08;min-height:20px}
 @media(max-width:900px){.form{grid-template-columns:1fr 1fr}.form button{grid-column:1/-1}}
-/* Reservar con estilo vidrio luminoso sobre azul noche */
-.book{position:relative;overflow:hidden;color:#fff;background:radial-gradient(60% 55% at 50% 38%,#1b4f9a 0%,#0c2a5a 45%,#050f24 100%)}
-.book::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 30% at 82% 78%,#2f8fe055,transparent 70%),radial-gradient(30% 25% at 12% 20%,#5db4ee33,transparent 70%);pointer-events:none}
-.book>*{position:relative}
-.book .h2{color:#fff;text-shadow:0 0 40px #5db4ee66}
-.book .h2 em{color:transparent;-webkit-text-stroke:1.6px #cfe9ff;text-shadow:0 0 28px #5db4eeaa;font-style:italic}
-.book .sub{color:#dcebff;opacity:.8}
-.form{color-scheme:dark;background:linear-gradient(180deg,#ffffff1c,#ffffff08);border:1.5px solid #ffffffb3;box-shadow:0 0 0 6px #ffffff0d,0 0 38px #7cc3ff55,inset 0 0 30px #ffffff12;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:30px;padding:14px;gap:12px}
-.form label{color:#bcdcff;background:linear-gradient(160deg,#ffffff24,#ffffff0a);border:1px solid #ffffff40;border-radius:18px;box-shadow:inset 0 0 18px #ffffff10}
-.form label:focus-within{background:linear-gradient(160deg,#ffffff3a,#8fd0f726);border-color:#fff;box-shadow:0 0 22px #7cc3ff88,inset 0 0 18px #ffffff22}
-.form input,.form select{color:#fff}
-.form select option{color:#0a2540;background:#fff}
-.form button{color:#0a2540;border-radius:18px;background:radial-gradient(120% 140% at 30% 0%,#ffffff,#bfe0ff 55%,#7cc3ff);box-shadow:0 0 28px #7cc3ff99,inset 0 0 0 1px #fff}
-.form button:hover{background:radial-gradient(120% 140% at 30% 0%,#fff,#e6f3ff 55%,#a9d6ff)}
-.book .resumen{color:#dcebff}
+/* Reservar: campos y botón estilo vidrio luminoso, con los colores del sitio */
+.form{background:linear-gradient(180deg,#ffffffd9,#ffffff99);border:1.5px solid #fff;box-shadow:0 0 0 6px #ffffff66,0 30px 70px -28px #2f8fe088,0 0 40px #8fd0f766,inset 0 0 24px #ffffffcc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:30px;padding:14px;gap:12px}
+.form label{background:linear-gradient(160deg,#ffffff,#e9f4ff);border:1px solid #ffffff;border-radius:18px;box-shadow:inset 0 0 0 1px #9fd0f433,0 6px 16px -10px #2f8fe066;color:#2f6fa8;transition:box-shadow .3s,transform .3s,background .3s}
+.form label:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px #5db4ee88,0 0 22px #8fd0f7aa}
+.form label:focus-within{background:linear-gradient(160deg,#fff,#dff0ff);box-shadow:inset 0 0 0 1.5px #2f8fe0,0 0 26px #5db4eeaa}
+.form button{border-radius:18px;background:linear-gradient(180deg,#ffa23a,var(--orange));box-shadow:0 0 28px #ff8a1f77,inset 0 1px 0 #ffffffaa,inset 0 0 0 1px #ffffff55}
+.form button:hover{background:linear-gradient(180deg,#ffd35a,#ffb02e)}
 
 
 /* PIE */
