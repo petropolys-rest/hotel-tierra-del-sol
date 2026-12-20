@@ -655,8 +655,9 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   upd();
   $("f").addEventListener("submit",function(ev){ev.preventDefault();
     if(noches()<1){res.textContent="Elige tu fecha de llegada.";return}
-    var f=function(i){return encodeURIComponent($(i).value)};
-    var t="Hola, quiero reservar en el Hotel Tierra del Sol.%0AHabitación: "+f("r")+"%0ALlegada: "+f("d1")+"%0ASalida: "+f("d2")+"%0AHuéspedes: "+f("g");
+    var n=noches(),g=$("g").value,sui=$("r").value==="Suite";
+    var txt="Hola, quiero reservar en el Hotel Tierra del Sol.\n\nLlegada: "+fecha(d1.value)+" de "+d1.value.slice(0,4)+"\nSalida: "+fecha(d2.value)+" de "+d2.value.slice(0,4)+"\nNoches: "+n+"\nHuéspedes: "+g+"\nMe interesa: "+(sui?"una suite":"una habitación")+"\n\n¿Tienen disponibilidad? Gracias.";
+    var t=encodeURIComponent(txt);
     window.open("https://wa.me/529999238554?text="+t,"_blank","noopener")});
 })();
 </script>
