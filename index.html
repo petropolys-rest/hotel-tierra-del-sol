@@ -475,7 +475,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   <p class="sub rv">Elige tus fechas y te respondemos por WhatsApp para confirmar tu habitación.</p>
   <form class="form rv" id="f">
     <input type="hidden" id="d1"><input type="hidden" id="d2"><input type="hidden" id="g" value="2"><input type="hidden" id="r" value="Habitación">
-    <div class="gc"><span class="gl">LLEGADA</span><div class="gv"><small id="s1">Desliza para elegir</small><b id="v1">—</b></div><input type="range" id="r1" min="0" max="60" value="0" aria-label="Día de llegada"><span class="gh"><i>Hoy</i><i>En 2 meses</i></span></div>
+    <div class="gc"><span class="gl">LLEGADA</span><div class="gv"><small id="s1">Desliza para elegir</small><b id="v1">—</b></div><input type="range" id="r1" min="0" max="60" value="0" aria-label="Día de llegada"><span class="gh"><i id="gl1">Hoy</i><i id="gr1">Hasta el último día</i></span></div>
     <div class="gc"><span class="gl">SALIDA</span><div class="gv"><small id="s2">Desliza para elegir</small><b id="v2">—</b></div><input type="range" id="r2" min="1" max="14" value="1" aria-label="Noches de estancia"><span class="gh"><i>1 noche</i><i>14 noches</i></span></div>
     <div class="gc"><span class="gl">HUÉSPEDES</span><div class="gv"><b id="v3">2</b><small id="s3">personas</small></div><input type="range" id="r3" min="1" max="5" value="2" aria-label="Huéspedes"><span class="gh"><i>1</i><i>5 o más</i></span></div>
     <div class="gc"><span class="gl">HABITACIÓN</span><button type="button" class="sw" id="sw" role="switch" aria-checked="false" aria-label="Tipo de habitación: Habitación o Suite"><span class="knob"></span><span class="o o1">Habitación</span><span class="o o2">Suite</span></button><span class="gh"><i>Toca para cambiar</i></span></div>
@@ -590,6 +590,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   var iso=function(d){return d.getFullYear()+"-"+P(d.getMonth()+1)+"-"+P(d.getDate())};
   var plus=function(n){var d=new Date(hoy);d.setDate(d.getDate()+n);return d};
   function noches(){if(!d1.value||!d2.value)return 0;return Math.round((new Date(d2.value)-new Date(d1.value))/864e5)}
+  (function(){var a=plus(0),z=plus(+rs[0].max);$("gl1").textContent="Hoy, "+a.getDate()+" de "+MES[a.getMonth()];$("gr1").textContent="Hasta el "+z.getDate()+" de "+MES[z.getMonth()]})();
   function pop(id){var e=$(id);e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop");setTimeout(function(){e.classList.remove("pop")},180)}
   function fill(r){r.style.setProperty("--p",((r.value-r.min)/(r.max-r.min)*100)+"%")}
   function fecha(v){var d=new Date(v+"T12:00:00");var w=DIA[d.getDay()];return w.charAt(0).toUpperCase()+w.slice(1)+" "+d.getDate()+" de "+MES[d.getMonth()]}
