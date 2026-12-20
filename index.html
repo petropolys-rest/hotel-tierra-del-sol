@@ -592,7 +592,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   function noches(){if(!d1.value||!d2.value)return 0;return Math.round((new Date(d2.value)-new Date(d1.value))/864e5)}
   function pop(id){var e=$(id);e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop");setTimeout(function(){e.classList.remove("pop")},180)}
   function fill(r){r.style.setProperty("--p",((r.value-r.min)/(r.max-r.min)*100)+"%")}
-  function fecha(v){var d=new Date(v+"T12:00:00");return DIA[d.getDay()]+" "+d.getDate()+" de "+MES[d.getMonth()]}
+  function fecha(v){var d=new Date(v+"T12:00:00");var w=DIA[d.getDay()];return w.charAt(0).toUpperCase()+w.slice(1)+" "+d.getDate()+" de "+MES[d.getMonth()]}
   function sum(){var n=noches();
     res.textContent=n>0?"Llegada: "+fecha(d1.value)+"\nSalida: "+fecha(d2.value)+"\n"+n+(n===1?" noche":" noches")+" · "+$("r").value+" · "+$("g").value+" huésped"+($("g").value==="1"?"":"es"):(tc[0]&&tc[1]?"La salida debe ser después de la llegada.":"")}
   function upd(k){rs.forEach(fill);
