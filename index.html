@@ -107,6 +107,30 @@ button{font:inherit}
 .stat b small{font-size:.4em;font-weight:600;margin-left:4px;color:#d9570f}
 .stat p{margin-top:10px;font:500 14px/1.45 var(--sans);opacity:.75;max-width:200px}
 @media(max-width:760px){.stats{grid-template-columns:1fr 1fr;row-gap:34px}}
+/* intro: frase con color y datos en tarjetas */
+.intro{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky2),#e8f5fd 60%,var(--sky2))}
+.intro::before,.intro::after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(40px)}
+.intro::before{width:46vw;height:46vw;right:-12vw;top:-10vw;background:radial-gradient(circle,#ffc21a66,#ffc21a00 68%)}
+.intro::after{width:50vw;height:50vw;left:-16vw;bottom:-18vw;background:radial-gradient(circle,#4aa8ff55,#4aa8ff00 68%)}
+.intro>*{position:relative;z-index:1}
+.lead .hl{font-style:normal;background:none;color:inherit}
+.lead .hl.o{font-style:italic}
+.lead .hl.o span{background:linear-gradient(100deg,#ff9a2a,#e8530f);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-right:.05em}
+.lead .hl.b span{background:linear-gradient(100deg,#1f6fe0,#25b6ff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.lead .hl.y{text-decoration:underline;text-decoration-color:#ffb81f;text-decoration-thickness:.07em;text-underline-offset:.14em;text-decoration-skip-ink:none}
+.stats{gap:clamp(14px,2vw,26px)}
+.stat{position:relative;overflow:hidden;border:1px solid #ffffffcc;border-top:1px solid #ffffffcc;padding:30px 26px 26px;border-radius:26px;background:linear-gradient(160deg,#ffffffe6,#ffffff8c);box-shadow:0 28px 54px -30px #0a254066,inset 0 1px 0 #fff;transition:transform .5s var(--ease),box-shadow .5s}
+.stat::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--a),var(--c))}
+.stat::after{content:"";position:absolute;width:140px;height:140px;right:-50px;bottom:-60px;border-radius:50%;background:radial-gradient(circle,var(--c),#0000 70%);opacity:.22;pointer-events:none}
+.stat:hover{transform:translateY(-6px);box-shadow:0 36px 60px -28px #0a254080,inset 0 1px 0 #fff}
+.stat b{background:linear-gradient(100deg,var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;width:max-content;max-width:100%}
+.stat b small{color:inherit}
+.stat p{opacity:.82;font-weight:600;color:#0a2540}
+.stat:nth-child(1){--a:#1f6fe0;--c:#25b6ff}
+.stat:nth-child(2){--a:#ff8a1f;--c:#e8530f}
+.stat:nth-child(3){--a:#0f9d8a;--c:#3ddc97}
+.stat:nth-child(4){--a:#0a2540;--c:#3a74c4}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr;row-gap:14px}.stat{padding:24px 18px 20px}}
 
 /* EL HOTEL (oscuro) */
 .dark-sec{background:var(--navy);color:var(--cream);padding:clamp(80px,10vw,150px) var(--pad)}
@@ -432,7 +456,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
 </section>
 
 <section class="intro">
-  <p class="lead rv" id="lead">Un hotel en el centro de Mérida, a pocos pasos de la terminal de ADO, con alberca, estacionamiento, wifi gratis y recepción las 24 horas.</p>
+  <p class="lead rv" id="lead">Un hotel en el <em class="hl o">centro de Mérida</em>, a pocos pasos de la <em class="hl b">terminal de ADO</em>, con <mark class="hl y">alberca, estacionamiento, wifi gratis</mark> y recepción las 24 horas.</p>
   <div class="stats">
     <div class="stat rv"><b data-n="200">0<small>m</small></b><p>a la terminal de ADO</p></div>
     <div class="stat rv"><b data-n="1">0<small>km</small></b><p>a la Plaza Grande</p></div>
@@ -557,8 +581,9 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   var SD=!rm&&window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()');
   if(SD)document.documentElement.classList.add('sd');
 
-  var words=lead.textContent.trim().split(/\s+/);
-  lead.innerHTML=words.map(function(w){return "<span>"+w+"</span>"}).join(" ");
+  (function wrap(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
+    if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(" "))}else{var sp=document.createElement("span");sp.textContent=w;f.appendChild(sp)}});c.parentNode.replaceChild(f,c)}
+    else if(c.nodeType===1)wrap(c)})})(lead);
   var spans=lead.querySelectorAll("span");
   var darks=document.querySelectorAll(".dark-sec,.near,footer");
 
