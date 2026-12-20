@@ -553,7 +553,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
     <button type="submit" class="glint">Reservar por WhatsApp →</button>
   </form>
   <div class="resumen" id="res"></div>
-  <p class="nota" id="nota"><a href="https://wa.me/529999238554" target="_blank" rel="noopener">¿Necesitas más noches o ayuda con tu reserva? Contáctanos por WhatsApp.</a></p>
+  <p class="nota" id="nota"><a href="https://wa.me/529999238554" target="_blank" rel="noopener">¿Necesitas ayuda con tu reserva? Contáctanos por WhatsApp.</a></p>
 </section>
 
 <footer id="ubicacion">
@@ -694,7 +694,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
     var g=+rs[2].value;$("g").value=g===5?"5+":""+g;$("v3").textContent=g===5?"5+":g;$("s3").textContent=g===1?"persona":"personas";
     $("r").value=room?"Suite":"Habitación";sw.setAttribute("aria-checked",room?"true":"false");
     var topL=L===+rs[0].max,topN=N===+rs[1].max;
-    nota.firstChild.textContent=topL&&!topN?"¿Quieres reservar con más de un año de anticipación? Contáctanos por WhatsApp.":"¿Necesitas más noches o ayuda con tu reserva? Contáctanos por WhatsApp.";
+    nota.firstChild.textContent=topL&&!topN?"¿Quieres reservar con más de un año de anticipación? Contáctanos por WhatsApp.":"¿Necesitas ayuda con tu reserva? Contáctanos por WhatsApp.";
     nota.classList.toggle("hot",topL||topN);renderCal();
     if(k!=null&&k<3)pop(["v1","vn","v3"][k]);sum()}
   function setRoom(v){room=v==="Suite"?1:0;upd(3)}
