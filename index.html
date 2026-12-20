@@ -355,6 +355,7 @@ html.sd .progress{animation:k-prog linear both;animation-timeline:scroll(root bl
 :root{--apple:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,"Segoe UI",sans-serif}
 .stat b,.stat p,.ap,.room .name{font-family:var(--apple)}
 .ap em{font-style:normal;font-weight:inherit}
+.room .name .h24{display:inline-block;vertical-align:middle;margin-left:.35em;padding:.42em .85em;border-radius:99px;font:800 clamp(12px,1.25vw,20px)/1 var(--sans);letter-spacing:.12em;color:var(--ink);background:linear-gradient(100deg,var(--yellow),var(--orange));box-shadow:0 0 0 4px #ffc21a33,0 10px 30px -8px #ff8a1fcc;transform:translateY(-.15em)}
 .room .name{letter-spacing:-.045em}
 
 /* Destello de luz que recorre el borde de los botones de reservar y WhatsApp */
@@ -472,7 +473,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   <div class="room rv" style="transition-delay:0.00s" data-book="Habitación"><div class="pic p1"><img src="assets/habitacion.webp" alt="Habitación con dos camas" loading="lazy"></div><div class="name">Habitaciones</div><div class="meta"><div><b>Consultar</b><p>Wifi gratis, TV por cable y aire acondicionado</p></div><div class="arr">→</div></div></div>
   <div class="room rv" style="transition-delay:0.10s" data-book="Suite"><div class="pic p2"><div><svg viewBox="0 0 24 24"><use href="#i-bed"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="name">Suites</div><div class="meta"><div><b>Consultar</b><p>Algunas con sala, área de estar y balcón</p></div><div class="arr">→</div></div></div>
   <div class="room rv" style="transition-delay:0.20s"><div class="pic p3"><div><svg viewBox="0 0 24 24"><use href="#i-pool"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="name">Alberca</div><div class="meta"><div><b>En el hotel</b><p>Para refrescarte después de recorrer Mérida</p></div><div class="arr">→</div></div></div>
-  <div class="room rv" style="transition-delay:0.30s" data-href="https://cafepetropolys.com" role="link" tabindex="0" aria-label="Restaurante Petropolys: abrir su sitio"><div class="pic p4"><img src="assets/restaurante.webp" alt="Fachada del Restaurante Petropolys" loading="lazy"></div><div class="name">Restaurante</div><div class="meta"><div><b>Petropolys</b><p>Cocina yucateca, con tarifas especiales para huéspedes</p></div><div class="arr">→</div></div></div>
+  <div class="room rv" style="transition-delay:0.30s" data-href="https://cafepetropolys.com" role="link" tabindex="0" aria-label="Restaurante Petropolys: abrir su sitio"><div class="pic p4"><img src="assets/restaurante.webp" alt="Fachada del Restaurante Petropolys" loading="lazy"></div><div class="name">Restaurante <span class="h24">24 HORAS</span></div><div class="meta"><div><b>Petropolys</b><p>Abierto las 24 horas. Cocina yucateca, con tarifas especiales para huéspedes</p></div><div class="arr">→</div></div></div>
 </section>
 
 <section class="amen" id="servicios">
@@ -533,7 +534,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
       <details class="rv"><summary>¿Tienen estacionamiento?</summary><p>Sí, el estacionamiento está enfrente del hotel y no tiene costo.</p></details>
       <details class="rv"><summary>¿Aceptan mascotas?</summary><p>Sí, se aceptan mascotas. Avísanos al reservar para dejarlo listo.</p></details>
       <details class="rv"><summary>¿Hay wifi y alberca?</summary><p>Sí. El wifi es gratis y el hotel cuenta con alberca.</p></details>
-      <details class="rv"><summary>¿Puedo comer en el hotel?</summary><p>El restaurante Petropolys sirve cocina yucateca y ofrece tarifas especiales para huéspedes. También hay servicio a la habitación.</p></details>
+      <details class="rv"><summary>¿Puedo comer en el hotel?</summary><p>El restaurante Petropolys abre las 24 horas, sirve cocina yucateca y ofrece tarifas especiales para huéspedes. También hay servicio a la habitación.</p></details>
       <details class="rv"><summary>¿Hay traslado al aeropuerto?</summary><p>Sí, hay servicio de traslado ida y vuelta con un costo adicional.</p></details>
     </div>
   </div>
