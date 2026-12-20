@@ -12,6 +12,7 @@
 <meta name="theme-color" content="#0a2540">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"Hotel Tierra del Sol","address":{"@type":"PostalAddress","streetAddress":"Calle 69 No. 570-B entre 72 y 74, Col. Centro","addressLocality":"Mérida","addressRegion":"Yucatán","postalCode":"97000","addressCountry":"MX"},"telephone":"+52 999 923 8554","checkinTime":"15:00","checkoutTime":"12:00","petsAllowed":true,"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Alberca","value":true},{"@type":"LocationFeatureSpecification","name":"Wifi gratis","value":true},{"@type":"LocationFeatureSpecification","name":"Estacionamiento","value":true},{"@type":"LocationFeatureSpecification","name":"Recepción 24 horas","value":true}]}</script>
 <style>
+@font-face{font-family:"Caveat";font-weight:700;font-display:swap;src:url(assets/caveat-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Fraunces";font-weight:600;font-display:swap;src:url(assets/fraunces-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Fraunces";font-weight:700;font-display:swap;src:url(assets/fraunces-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Montserrat";font-weight:500;font-display:swap;src:url(assets/montserrat-latin-500-normal.woff2) format("woff2")}
@@ -235,7 +236,7 @@ html.sd .progress{animation:k-prog linear both;animation-timeline:scroll(root bl
 .arch .dim{background:linear-gradient(180deg,#0f2a4a66,#0f2a4a38);opacity:1}
 .arch .warm{background:radial-gradient(ellipse 70% 55% at 50% 0%,#ffd54acc,#ffb02e55 45%,#ffb02e00 78%);opacity:0;mix-blend-mode:soft-light}
 .arch.up .dim{opacity:0}.arch.up .warm{opacity:1}
-.arch .tag{position:absolute;left:0;right:0;bottom:7%;z-index:3;margin:0;padding:0 4%;text-align:center;font:italic 600 clamp(18px,2.9vw,52px)/1.15 var(--serif);letter-spacing:-.02em;color:var(--navy);pointer-events:none}
+.arch .tag{position:absolute;left:0;right:0;bottom:7%;z-index:3;margin:0;padding:0 4%;text-align:center;font:700 clamp(26px,4.3vw,78px)/1.05 "Caveat","Segoe Script",cursive;letter-spacing:0;color:var(--navy);pointer-events:none}
 .arch .tag .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .08em .1em 0;margin:0 -.08em -.1em 0}
 .arch .tag .w>span{display:inline-block;transform:translateY(115%);transition:transform .9s var(--ease)}
 .arch.up .tag .w>span{transform:none}
@@ -255,7 +256,7 @@ html.sd .progress{animation:k-prog linear both;animation-timeline:scroll(root bl
 @keyframes flap{to{scale:1 .55}}
 }
 @media (prefers-reduced-motion:reduce){.arch .tag .w>span{transform:none}.arch .dim{opacity:0}.arch .warm{opacity:1}}
-@media(max-width:760px){.arch .tag{bottom:5%;font-size:clamp(16px,5vw,26px)}.arch .s1{left:-22vw}.arch .s2{left:20vw}.arch .s5{left:-30vw}.arch .s6{left:28vw}}
+@media(max-width:760px){.arch .tag{bottom:5%;font-size:clamp(24px,7.4vw,40px)}.arch .s1{left:-22vw}.arch .s2{left:20vw}.arch .s5{left:-30vw}.arch .s6{left:28vw}}
 /* Sol que sale desde abajo y nubes que se deslizan al cargar */
 @media (prefers-reduced-motion:no-preference){
 .sun{animation:sun-in 1.9s var(--ease) .1s backwards}
