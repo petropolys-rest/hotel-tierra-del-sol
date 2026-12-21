@@ -252,6 +252,18 @@ details p{margin-top:14px;max-width:560px;font:500 16px/1.6 var(--sans);opacity:
 .gc input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#e3f4ff,#5db4ee 50%,#1d5fb0);box-shadow:0 0 16px #9fd8ffcc,0 2px 6px #00000066}
 .gc input[type=range]:focus-visible,.sw:focus-visible{outline:2px solid #fff;outline-offset:3px}
 /* Interruptor Habitación / Suite */
+.rt{position:relative;flex:1;min-height:204px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;padding:8px;border-radius:44px;border:1.5px solid #ffffffcc;background:linear-gradient(180deg,#07142e,#0b1f44);box-shadow:0 0 0 4px #ffffff10,0 0 34px #5db4ee88,inset 0 0 26px #5db4ee33;overflow:hidden}
+.rt .knob{position:absolute;top:8px;left:8px;width:calc((100% - 16px)/2);height:calc((100% - 16px)/2);border-radius:99px;background:radial-gradient(120% 140% at 30% 0%,#ffffff,#bfe0ff 55%,#7cc3ff);box-shadow:0 0 30px #9fd8ffcc,0 8px 18px #00000066,inset 0 0 0 1px #fff;opacity:0;transition:transform .55s cubic-bezier(.5,1.4,.4,1),opacity .3s}
+.rt[data-s]:not([data-s="-1"]) .knob{opacity:1}
+.rt[data-s="1"] .knob{transform:translateX(100%)}
+.rt[data-s="2"] .knob{transform:translateY(100%)}
+.rt[data-s="3"] .knob{transform:translate(100%,100%)}
+.ro{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8fb6e4;cursor:pointer;text-align:center;transition:color .4s}
+.ro b{font:800 clamp(18px,1.7vw,24px)/1.1 var(--apple);letter-spacing:-.02em}
+.ro small{font:700 clamp(14px,1.2vw,17px)/1 var(--sans);color:#ffc21a;transition:color .4s}
+.ro:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:99px}
+.ro[aria-checked=true]{color:#0a2540}
+.ro[aria-checked=true] small{color:#0a2540}
 .form .sw:hover{transform:none;background:linear-gradient(180deg,#07142e,#0b1f44)}
 .form .sw{position:relative;flex:1;min-height:204px;border-radius:99px;border:1.5px solid #ffffffcc;background:linear-gradient(180deg,#07142e,#0b1f44);box-shadow:0 0 0 4px #ffffff10,0 0 34px #5db4ee88,inset 0 0 26px #5db4ee33;cursor:pointer;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0;overflow:hidden;font:inherit;transition:box-shadow .5s}
 .form .sw .knob{position:absolute;top:8px;bottom:8px;left:8px;width:calc(50% - 8px);border-radius:99px;background:radial-gradient(120% 140% at 30% 0%,#ffffff,#bfe0ff 55%,#7cc3ff);box-shadow:0 0 30px #9fd8ffcc,0 8px 18px #00000066,inset 0 0 0 1px #fff;transition:transform .55s cubic-bezier(.5,1.4,.4,1)}
@@ -285,7 +297,7 @@ details p{margin-top:14px;max-width:560px;font:500 16px/1.6 var(--sans);opacity:
 .nota a{color:#a9cdf2;text-decoration:underline;text-decoration-color:#a9cdf266;text-underline-offset:5px;transition:color .3s,text-decoration-color .3s}.nota a:hover{color:#fff;text-decoration-color:#fff}
 .nota.hot a{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .nota{margin-top:18px;font:600 16px/1.45 var(--sans);color:#a9cdf2}
-@media(max-width:700px){.form{grid-template-columns:1fr;padding:16px;gap:16px}.gv{min-height:0;padding:14px 18px}.gv.cal{flex-direction:column;align-items:stretch}.mc{flex:none}.gv.tall{min-height:0}.gv b{font-size:56px}.form .sw{min-height:84px}.gh{font-size:12px}.gc{gap:8px}}
+@media(max-width:700px){.form{grid-template-columns:1fr;padding:16px;gap:16px}.gv{min-height:0;padding:14px 18px}.gv.cal{flex-direction:column;align-items:stretch}.mc{flex:none}.gv.tall{min-height:0}.gv b{font-size:56px}.rt{min-height:176px;border-radius:30px}.gh{font-size:12px}.gc{gap:8px}}
 .form button{color:#0a2540;border-radius:18px;background:radial-gradient(120% 140% at 30% 0%,#ffffff,#bfe0ff 55%,#7cc3ff);box-shadow:0 0 28px #7cc3ff99,inset 0 0 0 1px #fff}
 .form button:hover{background:radial-gradient(120% 140% at 30% 0%,#fff,#e6f3ff 55%,#a9d6ff)}
 .book .resumen{color:#dcebff}
@@ -510,9 +522,9 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   <div class="kicker">TARIFAS</div>
   <h2 class="h2 split"><span class="ln"><span>Elige tu</span></span><span class="ln"><span><em>habitación.</em></span></span></h2>
   <div class="tgrid">
-    <div class="tcard rv" style="transition-delay:0.00s" data-book="Habitación" role="button" tabindex="0" aria-label="Habitación 1 cama: reservar"><div class="tpic"><div class="ph"><svg viewBox="0 0 24 24"><use href="#i-bed"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="tbody"><h3>Habitación 1 cama</h3><p>1 persona</p><div class="tprice"><b>$450</b><small>MXN</small></div><span class="tgo">Reservar <i>→</i></span></div></div>
-    <div class="tcard rv" style="transition-delay:0.08s" data-book="Habitación" role="button" tabindex="0" aria-label="Habitación King Size: reservar"><div class="tpic"><div class="ph"><svg viewBox="0 0 24 24"><use href="#i-bed"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="tbody"><h3>Habitación King Size</h3><div class="tprice"><b>$550</b><small>MXN</small></div><span class="tgo">Reservar <i>→</i></span></div></div>
-    <div class="tcard rv" style="transition-delay:0.16s" data-book="Habitación" role="button" tabindex="0" aria-label="Habitación 2 camas: reservar"><div class="tpic"><img src="assets/habitacion.webp" alt="Habitación 2 camas" loading="lazy"></div><div class="tbody"><h3>Habitación 2 camas</h3><p>2 personas</p><div class="tprice"><b>$600</b><small>MXN</small></div><span class="tgo">Reservar <i>→</i></span></div></div>
+    <div class="tcard rv" style="transition-delay:0.00s" data-book="Habitación 1 cama" role="button" tabindex="0" aria-label="Habitación 1 cama: reservar"><div class="tpic"><div class="ph"><svg viewBox="0 0 24 24"><use href="#i-bed"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="tbody"><h3>Habitación 1 cama</h3><p>1 persona</p><div class="tprice"><b>$450</b><small>MXN</small></div><span class="tgo">Reservar <i>→</i></span></div></div>
+    <div class="tcard rv" style="transition-delay:0.08s" data-book="Habitación King Size" role="button" tabindex="0" aria-label="Habitación King Size: reservar"><div class="tpic"><div class="ph"><svg viewBox="0 0 24 24"><use href="#i-bed"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="tbody"><h3>Habitación King Size</h3><div class="tprice"><b>$550</b><small>MXN</small></div><span class="tgo">Reservar <i>→</i></span></div></div>
+    <div class="tcard rv" style="transition-delay:0.16s" data-book="Habitación 2 camas" role="button" tabindex="0" aria-label="Habitación 2 camas: reservar"><div class="tpic"><img src="assets/habitacion.webp" alt="Habitación 2 camas" loading="lazy"></div><div class="tbody"><h3>Habitación 2 camas</h3><p>2 personas</p><div class="tprice"><b>$600</b><small>MXN</small></div><span class="tgo">Reservar <i>→</i></span></div></div>
     <div class="tcard rv" style="transition-delay:0.24s" data-book="Suite" role="button" tabindex="0" aria-label="Suite: reservar"><div class="tpic"><div class="ph"><svg viewBox="0 0 24 24"><use href="#i-bed"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="tbody"><h3>Suite</h3><div class="tprice"><b>$900</b><small>MXN</small></div><span class="tgo">Reservar <i>→</i></span></div></div>
   </div>
   <p class="tnote"><a href="https://wa.me/529999238554" target="_blank" rel="noopener">Precios en pesos mexicanos. ¿Necesitas ayuda con tu reserva? Contáctanos por WhatsApp.</a></p>
@@ -591,7 +603,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
     <div class="gc"><span class="gl">LLEGADA</span><div class="gv cal"><div class="gt"><small id="s1">Elige tu día</small><b id="v1">—</b><small id="t1"></small></div><div class="mc" id="mc"><div class="mh"><span class="nv" id="mp" role="button" tabindex="0" aria-label="Mes anterior">‹</span><span id="mt"></span><span class="nv" id="mn" role="button" tabindex="0" aria-label="Mes siguiente">›</span></div><div class="mw"><i>L</i><i>M</i><i>M</i><i>J</i><i>V</i><i>S</i><i>D</i></div><div class="md" id="md"></div></div></div><input type="hidden" id="r1" min="0" max="365" value="0"><span class="gh"><i>Toca un día en el calendario</i></span></div>
     <div class="gc"><span class="gl">SALIDA</span><div class="gv tall"><small id="s2">Elige tu llegada</small><b id="v2">—</b><small id="t2"></small></div><span class="gh"><i>Se calcula con tus noches</i></span></div>
     <div class="gc"><span class="gl">HUÉSPEDES</span><div class="gv"><b id="v3">2</b><small id="s3">personas</small></div><input type="range" id="r3" min="1" max="5" value="2" aria-label="Huéspedes"><span class="gh"><i>1</i><i>5 o más</i></span></div>
-    <div class="gc"><span class="gl">HABITACIÓN</span><button type="button" class="sw" id="sw" role="switch" aria-checked="false" aria-label="Tipo de habitación: Habitación o Suite"><span class="knob"></span><span class="o o1">Habitación</span><span class="o o2">Suite</span></button><span class="gh"><i>Toca para cambiar</i></span></div>
+    <div class="gc"><span class="gl">HABITACIÓN</span><div class="rt" id="rt" data-s="-1" role="radiogroup" aria-label="Tipo de habitación"><span class="knob"></span><span class="ro" role="radio" aria-checked="false" tabindex="0" data-i="0" aria-label="Habitación 1 cama, $450 pesos"><b>1 cama</b><small>$450</small></span><span class="ro" role="radio" aria-checked="false" tabindex="0" data-i="1" aria-label="Habitación King Size, $550 pesos"><b>King Size</b><small>$550</small></span><span class="ro" role="radio" aria-checked="false" tabindex="0" data-i="2" aria-label="Habitación 2 camas, $600 pesos"><b>2 camas</b><small>$600</small></span><span class="ro" role="radio" aria-checked="false" tabindex="0" data-i="3" aria-label="Suite, $900 pesos"><b>Suite</b><small>$900</small></span></div><span class="gh"><i id="rth">Elige una</i></span></div>
     <button type="submit" class="glint">Reservar por WhatsApp →</button>
   </form>
   <div class="resumen" id="res"></div>
@@ -701,7 +713,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
 
   // Formulario
   var d1=$("d1"),d2=$("d2"),res=$("res");
-  var rs=[$("r1"),$("r2"),$("r3")],tc=[false,true,false],room=0,sw=$("sw"),MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],DIA=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  var rs=[$("r1"),$("r2"),$("r3")],tc=[false,true,false],room=-1,NOM=["Habitación 1 cama","Habitación King Size","Habitación 2 camas","Suite"],INT=["una habitación de 1 cama (1 persona)","una habitación King Size","una habitación de 2 camas (2 personas)","una suite"],MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],DIA=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
   var hoy=new Date();hoy.setHours(12,0,0,0);
   var P=function(n){return n<10?"0"+n:""+n};
   var iso=function(d){return d.getFullYear()+"-"+P(d.getMonth()+1)+"-"+P(d.getDate())};
@@ -711,7 +723,7 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   function fill(r){r.style.setProperty("--p",((r.value-r.min)/(r.max-r.min)*100)+"%")}
   function fecha(v){var d=new Date(v+"T12:00:00");var w=DIA[d.getDay()];return w.charAt(0).toUpperCase()+w.slice(1)+" "+d.getDate()+" de "+MES[d.getMonth()]}
   function sum(){var n=noches();
-    res.textContent=n>0?"Llegada: "+fecha(d1.value)+"\nSalida: "+fecha(d2.value)+"\n"+n+(n===1?" noche":" noches")+" · "+$("r").value+" · "+$("g").value+" huésped"+($("g").value==="1"?"":"es"):""}
+    res.textContent=n>0?"Llegada: "+fecha(d1.value)+"\nSalida: "+fecha(d2.value)+"\n"+n+(n===1?" noche":" noches")+(room>=0?" · "+$("r").value:"")+" · "+$("g").value+" huésped"+($("g").value==="1"?"":"es"):""}
   var vm=new Date(hoy.getFullYear(),hoy.getMonth(),1);
   function offs(d){return Math.round((d-hoy)/864e5)}
   function renderCal(){var y=vm.getFullYear(),m=vm.getMonth(),max=+rs[0].max,L=+rs[0].value,N=+rs[1].value,h="",first=new Date(y,m,1),pad=(first.getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
@@ -735,19 +747,20 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
       var b=plus(L+N);d2.value=iso(b);$("v2").textContent=b.getDate();$("s2").textContent=MES[b.getMonth()];$("t2").textContent=DIA[b.getDay()]+" · "+N+(N===1?" noche":" noches")}
     else{d1.value="";d2.value="";$("v2").textContent="—";$("s2").textContent="Elige tu llegada";$("t2").textContent=""}
     var g=+rs[2].value;$("g").value=g===5?"5+":""+g;$("v3").textContent=g===5?"5+":g;$("s3").textContent=g===1?"persona":"personas";
-    $("r").value=room?"Suite":"Habitación";sw.setAttribute("aria-checked",room?"true":"false");
+    $("r").value=room>=0?NOM[room]:"";Array.prototype.forEach.call(document.querySelectorAll(".ro"),function(o){o.setAttribute("aria-checked",+o.getAttribute("data-i")===room?"true":"false")});$("rt").setAttribute("data-s",room);$("rth").textContent=room>=0?NOM[room]:"Elige una";
     var topL=L===+rs[0].max,topN=N===+rs[1].max;
     nota.firstChild.textContent=topL&&!topN?"¿Quieres reservar con más de un año de anticipación? Contáctanos por WhatsApp.":"¿Necesitas ayuda con tu reserva? Contáctanos por WhatsApp.";
     nota.classList.toggle("hot",topL||topN);renderCal();
     if(k!=null&&k<3)pop(["v1","vn","v3"][k]);sum()}
-  function setRoom(v){room=v==="Suite"?1:0;upd(3)}
-  sw.addEventListener("click",function(){room=room?0:1;upd(3)});
+  function setRoom(v){var i=NOM.indexOf(v);if(i>=0){room=i;upd(3)}}
+  Array.prototype.forEach.call(document.querySelectorAll(".ro"),function(o){var go=function(){room=+o.getAttribute("data-i");upd(3)};o.addEventListener("click",go);o.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
   rs.forEach(function(r,k){["pointerdown","keydown"].forEach(function(ev){r.addEventListener(ev,function(){if(!tc[k]){tc[k]=true;upd(k)}})});r.addEventListener("input",function(){tc[k]=true;upd(k)})});
   upd();
   $("f").addEventListener("submit",function(ev){ev.preventDefault();
     if(noches()<1){res.textContent="Elige tu fecha de llegada.";return}
-    var n=noches(),g=$("g").value,sui=$("r").value==="Suite";
-    var txt="Hola, quiero reservar en el Hotel Tierra del Sol.\n\nLlegada: "+fecha(d1.value)+" de "+d1.value.slice(0,4)+"\nSalida: "+fecha(d2.value)+" de "+d2.value.slice(0,4)+"\nNoches: "+n+"\nHuéspedes: "+g+"\nMe interesa: "+(sui?"una suite":"una habitación")+"\n\n¿Tienen disponibilidad? Gracias.";
+    if(room<0){res.textContent="Elige tu habitación.";return}
+    var n=noches(),g=$("g").value;
+    var txt="Hola, quiero reservar en el Hotel Tierra del Sol.\n\nLlegada: "+fecha(d1.value)+" de "+d1.value.slice(0,4)+"\nSalida: "+fecha(d2.value)+" de "+d2.value.slice(0,4)+"\nNoches: "+n+"\nHuéspedes: "+g+"\nMe interesa: "+INT[room]+"\n\n¿Tienen disponibilidad? Gracias.";
     var t=encodeURIComponent(txt);
     window.open("https://wa.me/529999238554?text="+t,"_blank","noopener")});
 })();
