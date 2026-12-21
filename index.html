@@ -358,6 +358,34 @@ html.sd .progress{animation:k-prog linear both;animation-timeline:scroll(root bl
 .room .name .h24{display:inline-block;vertical-align:middle;margin-left:.35em;padding:.42em .85em;border-radius:99px;font:800 clamp(12px,1.25vw,20px)/1 var(--sans);letter-spacing:.12em;color:var(--ink);background:linear-gradient(100deg,var(--yellow),var(--orange));box-shadow:0 0 0 4px #ffc21a33,0 10px 30px -8px #ff8a1fcc;transform:translateY(-.15em)}
 .room .meta .tp{display:block;margin:0 0 8px;font:700 14px/1.55 var(--sans);color:#fff9ef;letter-spacing:.01em}
 .room .meta p{max-width:300px}
+/* tarifas: tarjetas de habitaciones */
+.tarifas{padding-top:0}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,24px)}
+.tcard{position:relative;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;cursor:pointer;border:1.5px solid #ffffff55;background:linear-gradient(160deg,#ffffff1f,#ffffff08);box-shadow:0 0 22px #5db4ee33,inset 0 0 18px #ffffff10;transition:transform .5s var(--ease),box-shadow .5s,border-color .4s}
+.tcard:hover{transform:translateY(-8px);border-color:#ffffffbb;box-shadow:0 0 34px #7cc3ff66,0 30px 50px -30px #000a,inset 0 0 18px #ffffff18}
+.tcard:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.tpic{aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#34b5d8,#0f5476)}
+.tpic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.tcard:hover .tpic img{transform:scale(1.06)}
+.tpic .ph{height:100%;display:grid;place-content:center;justify-items:center;text-align:center;background:linear-gradient(135deg,#ffb300,#7a3a1a)}
+.tcard:nth-child(2) .ph{background:linear-gradient(135deg,#34b5d8,#0f5476)}
+.tcard:nth-child(4) .ph{background:linear-gradient(135deg,#ff8a5c,#8a2a3c)}
+.tpic .ph svg{width:44px;height:44px;stroke:#fff;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.tpic .ph span{margin-top:10px;font:700 10px/1 var(--sans);letter-spacing:.16em;opacity:.85}
+.tbody{display:flex;flex-direction:column;gap:6px;padding:22px 22px 24px;flex:1}
+.tbody h3{font:800 clamp(20px,1.7vw,26px)/1.15 var(--apple);letter-spacing:-.02em}
+.tbody p{font:500 15px/1.4 var(--sans);opacity:.75}
+.tprice{margin-top:auto;padding-top:16px;display:flex;align-items:baseline;gap:8px}
+.tprice b{font:800 clamp(34px,3.2vw,48px)/1 var(--apple);letter-spacing:-.03em;color:var(--yellow)}
+.tprice small{font:700 13px/1 var(--sans);letter-spacing:.12em;opacity:.75}
+.tgo{margin-top:10px;font:700 15px/1 var(--sans);color:#fff9ef;display:inline-flex;align-items:center;gap:8px}
+.tgo i{font-style:normal;display:inline-block;transition:transform .4s var(--ease)}
+.tcard:hover .tgo i{transform:translateX(6px)}
+.tnote{margin-top:22px;font:600 16px/1.45 var(--sans);color:#a9cdf2}
+.tnote a{color:#a9cdf2;text-decoration:underline;text-decoration-color:#a9cdf266;text-underline-offset:5px;transition:color .3s}
+.tnote a:hover{color:#fff}
+@media(max-width:1100px){.tgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.tgrid{grid-template-columns:1fr}.tnote{text-align:center}}
 .room .name{letter-spacing:-.045em}
 
 /* Destello de luz que recorre el borde de los botones de reservar y WhatsApp */
@@ -476,6 +504,18 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   <div class="room rv" style="transition-delay:0.10s" data-book="Suite"><div class="pic p2"><div><svg viewBox="0 0 24 24"><use href="#i-bed"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="name">Suites</div><div class="meta"><div><b>$900 MXN</b><p>Algunas con sala, área de estar y balcón</p></div><div class="arr">→</div></div></div>
   <div class="room rv" style="transition-delay:0.20s"><div class="pic p3"><div><svg viewBox="0 0 24 24"><use href="#i-pool"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="name">Alberca</div><div class="meta"><div><b>En el hotel</b><p>Para refrescarte después de recorrer Mérida</p></div><div class="arr">→</div></div></div>
   <div class="room rv" style="transition-delay:0.30s" data-href="https://cafepetropolys.com" role="link" tabindex="0" aria-label="Restaurante Petropolys: abrir su sitio"><div class="pic p4"><img src="assets/restaurante.webp" alt="Fachada del Restaurante Petropolys" loading="lazy"></div><div class="name">Restaurante <span class="h24">24 HORAS</span></div><div class="meta"><div><b>Petropolys</b><p>Abierto las 24 horas. Cocina yucateca, con tarifas especiales para huéspedes</p></div><div class="arr">→</div></div></div>
+</section>
+
+<section class="dark-sec tarifas" id="tarifas">
+  <div class="kicker">TARIFAS</div>
+  <h2 class="h2 split"><span class="ln"><span>Elige tu</span></span><span class="ln"><span><em>habitación.</em></span></span></h2>
+  <div class="tgrid">
+    <div class="tcard rv" style="transition-delay:0.00s" data-book="Habitación" role="button" tabindex="0" aria-label="Habitación 1 cama: reservar"><div class="tpic"><div class="ph"><svg viewBox="0 0 24 24"><use href="#i-bed"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="tbody"><h3>Habitación 1 cama</h3><p>1 persona</p><div class="tprice"><b>$450</b><small>MXN</small></div><span class="tgo">Reservar <i>→</i></span></div></div>
+    <div class="tcard rv" style="transition-delay:0.08s" data-book="Habitación" role="button" tabindex="0" aria-label="Habitación King Size: reservar"><div class="tpic"><div class="ph"><svg viewBox="0 0 24 24"><use href="#i-bed"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="tbody"><h3>Habitación King Size</h3><div class="tprice"><b>$550</b><small>MXN</small></div><span class="tgo">Reservar <i>→</i></span></div></div>
+    <div class="tcard rv" style="transition-delay:0.16s" data-book="Habitación" role="button" tabindex="0" aria-label="Habitación 2 camas: reservar"><div class="tpic"><img src="assets/habitacion.webp" alt="Habitación 2 camas" loading="lazy"></div><div class="tbody"><h3>Habitación 2 camas</h3><p>2 personas</p><div class="tprice"><b>$600</b><small>MXN</small></div><span class="tgo">Reservar <i>→</i></span></div></div>
+    <div class="tcard rv" style="transition-delay:0.24s" data-book="Suite" role="button" tabindex="0" aria-label="Suite: reservar"><div class="tpic"><div class="ph"><svg viewBox="0 0 24 24"><use href="#i-bed"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="tbody"><h3>Suite</h3><div class="tprice"><b>$900</b><small>MXN</small></div><span class="tgo">Reservar <i>→</i></span></div></div>
+  </div>
+  <p class="tnote"><a href="https://wa.me/529999238554" target="_blank" rel="noopener">Precios en pesos mexicanos. ¿Necesitas ayuda con tu reserva? Contáctanos por WhatsApp.</a></p>
 </section>
 
 <section class="amen" id="servicios">
@@ -654,7 +694,8 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   if(rm)document.querySelectorAll("b[data-n]").forEach(function(b){b.innerHTML=b.getAttribute("data-n")+b.querySelector("small").outerHTML});
 
   // Habitaciones: clic lleva a reservar con la opción elegida
-  document.querySelectorAll(".room[data-book]").forEach(function(r){r.addEventListener("click",function(){setRoom(r.getAttribute("data-book"));$("reservar").scrollIntoView({behavior:rm?"auto":"smooth"})})});
+  document.querySelectorAll(".room[data-book],.tcard[data-book]").forEach(function(r){r.addEventListener("click",function(){setRoom(r.getAttribute("data-book"));$("reservar").scrollIntoView({behavior:rm?"auto":"smooth"})})});
+  document.querySelectorAll(".tcard").forEach(function(r){r.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();r.click()}})});
 
   document.querySelectorAll(".room[data-href]").forEach(function(r){var go=function(){window.open(r.getAttribute("data-href"),"_blank","noopener")};r.style.cursor="pointer";r.addEventListener("click",go);r.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
 
