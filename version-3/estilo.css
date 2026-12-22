@@ -72,8 +72,8 @@ main,footer{position:relative;z-index:1}
 @media(max-width:760px){.js .paradas span{font-size:15px}.js .paradas li.sube span{--y:-38px}.js .paradas li.baja span{--y:38px}.lejos .ir{bottom:38px}.lejos .ir .dir{display:none}}
 
 /* Habitaciones */
-.cuartos{background:#bfe9f7;color:var(--tinta)}.js .cuartos{height:400svh}
-.cuartos .escena{padding:var(--aire) var(--pad)}.js .cuartos .escena{position:sticky;top:0;height:100svh;overflow:hidden;padding:0}
+.cuartos{background:#bfe9f7;color:var(--tinta)}.js .cuartos{height:100svh;min-height:600px}
+.cuartos .escena{padding:var(--aire) var(--pad)}.js .cuartos .escena{position:relative;height:100%;overflow:hidden;padding:0}
 .cuartos canvas{display:none}.con3d .cuartos canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .cuartos .t{font-size:clamp(20px,1.8vw,32px);letter-spacing:-.02em;font-weight:450;line-height:1.2}
 .js .cuartos .t{position:absolute;left:var(--pad);top:clamp(100px,13.5vh,150px)}
