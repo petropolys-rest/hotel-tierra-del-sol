@@ -1,0 +1,200 @@
+/* Alberca de la portada: agua simulada en la tarjeta gráfica, con el logo pintado en el fondo.
+   Uso: Agua.iniciar(canvas, {letras, sol}) y luego Agua.dibuja(dt, opciones) en cada cuadro. */
+window.Agua = (function () {
+  var gl, lienzo, progSim, progVer, texLogo, texPalma, sim = [], simW, simH, acum = 0, tiempo = 0, gotas = [], listo = false;
+  var calidad = 1, W = 1, H = 1, L = 1, C0y = 0, Zmax = 60;
+  // Punto del sol que es naranja sólido: ahí nos clavamos (en unidades del ancho del logo)
+  var SOL = [400 / 545 - 0.5, -(210.33 - 147.5) / 545], RADIO = 9.4 / 545;
+
+  var VERT = '#version 300 es\nin vec2 p;out vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+
+  var SIM = `#version 300 es
+precision highp float;
+in vec2 uv;out vec4 o;
+uniform sampler2D uSim;uniform vec2 uPx;uniform vec4 uGota;uniform float uAsp;uniform float uPaso;
+void main(){
+  vec4 c=texture(uSim,uv);
+  if(uPaso>.5){
+    float m=(texture(uSim,uv+vec2(uPx.x,0.)).r+texture(uSim,uv-vec2(uPx.x,0.)).r+texture(uSim,uv+vec2(0.,uPx.y)).r+texture(uSim,uv-vec2(0.,uPx.y)).r)*.25;
+    c.g+=(m-c.r)*1.7;c.g*=.984;c.r+=c.g;c.r*=.997;
+  }
+  vec2 d=(uv-uGota.xy)*vec2(uAsp,1.);
+  c.r+=uGota.w*exp(-dot(d,d)/(uGota.z*uGota.z));
+  o=c;
+}`;
+
+  var VER = `#version 300 es
+precision highp float;
+in vec2 uv;out vec4 o;
+uniform sampler2D uSim,uLogo,uPalma;
+uniform vec2 uRes,uC,uPx;uniform float uT,uL,uZ,uPlano,uNoche,uLetras;
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+vec2 h2(vec2 p){uvec2 v=uvec2(ivec2(p)+32768);v=v*1664525u+1013904223u;v.x+=v.y*1664525u;v.y+=v.x*1664525u;v=v^(v>>16u);v.x+=v.y*1664525u;v.y+=v.x*1664525u;v=v^(v>>16u);return vec2(v&65535u)/65535.;}
+// red de luz en el fondo: distancia a puntos que se mueven
+float red(vec2 p,float t){
+  vec2 i=floor(p),f=p-i;float d=4.;
+  for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++){
+    vec2 g=vec2(float(a),float(b));vec2 r=h2(i+g);
+    vec2 q=g+.5+.4*sin(t+6.283*r)-f;d=min(d,dot(q,q));}
+  return min(1.,sqrt(d));
+}
+vec2 olas(vec2 p,float t){
+  vec2 g=vec2(0.);
+  g+=vec2(.8,.6)*cos(dot(p,vec2(.8,.6))*7.+t*.9);
+  g+=vec2(-.5,.86)*cos(dot(p,vec2(-.5,.86))*10.+t*1.2+sin(p.x*4.+t*.4));
+  g+=vec2(.2,-.98)*cos(dot(p,vec2(.2,-.98))*15.+t*1.5+sin(p.y*6.-t*.3))*.7;
+  g+=vec2(-.94,-.34)*cos(dot(p,vec2(-.94,-.34))*21.+t*1.8)*.45;
+  return g;
+}
+void main(){
+  vec2 x=(uv-.5)*uRes/uL;
+  float a=texture(uSim,uv+vec2(uPx.x,0.)).r-texture(uSim,uv-vec2(uPx.x,0.)).r;
+  float b=texture(uSim,uv+vec2(0.,uPx.y)).r-texture(uSim,uv-vec2(0.,uPx.y)).r;
+  vec2 n=vec2(a,b)*.55+olas(x,uT)*.0052;
+  vec2 q=uC+(x-n*1.15)/uZ;
+
+  // mosaico veneciano
+  float lado=.0205,ver=1.-smoothstep(2.5,8.,uZ);
+  vec2 k=q/lado,id=floor(k),fr=abs(fract(k)-.5);
+  float junta=smoothstep(.44,.485,max(fr.x,fr.y))*ver;
+  float tono=(h1(id)-.5)*ver;
+  vec3 alto=vec3(.10,.70,.86),bajo=vec3(.0,.40,.70);
+  vec3 col=mix(bajo,alto,smoothstep(-.42,.55,x.y*uL/uRes.y+.10*sin(x.x*2.+1.)));
+  col*=1.+tono*.17;col=mix(col,col*1.22+.03,junta*.55);
+
+  // logo pintado en el fondo
+  vec2 t=q/vec2(1.1,.65)+.5;
+  vec4 lg=(t.x>0.&&t.x<1.&&t.y>0.&&t.y<1.)?texture(uLogo,t)*(1.-uNoche):vec4(0.);
+  col=mix(col,vec3(.985,.995,1.)*(1.+tono*.05)-junta*.09,lg.r*uLetras);
+  vec3 nar=vec3(1.,.655,.149);
+  col=mix(col,nar*(1.+tono*.07)-junta*.05,lg.g);
+
+  // luz que baila en el fondo
+  vec2 pc=(uC*.0+x)*4.6-n*9.;
+  float c1=red(pc+olas(x*.6,uT*.5)*.06,uT*.75),c2=red(pc*1.55+7.,uT*.95+2.);
+  float luz=pow(c1,3.2)*1.35+pow(c2,3.4)*.8;
+  float claro=max(lg.r*uLetras,lg.g);
+  col=col*(mix(.86,.93,claro)+luz*mix(.5,.15,claro))+vec3(.5,.8,.85)*luz*luz*.10*(1.-claro);
+
+  // sombra de palmas
+  float som=texture(uPalma,uv+vec2(sin(uT*.5)*.009+sin(uT*.23)*.006,cos(uT*.41)*.007)+n*.5).r;
+  col*=1.-som*.42*(1.-uNoche);
+
+  // brillos del sol en la superficie
+  vec3 N=normalize(vec3(-n*13.,1.));
+  float br=pow(max(dot(N,normalize(vec3(.22,.34,1.))),0.),150.);
+  float br2=pow(max(dot(N,normalize(vec3(-.35,.12,1.))),0.),60.);
+  vec3 dia=col+vec3(1.,.98,.92)*(br*.32+br2*.05);
+
+  // de noche: luces dentro del agua
+  float l1=exp(-length((uv-vec2(.12,.86))*vec2(uRes.x/uRes.y,1.))*1.9),l2=exp(-length((uv-vec2(.9,.12))*vec2(uRes.x/uRes.y,1.))*1.9);
+  vec3 noc=col*vec3(.05,.15,.30)+vec3(.0,.42,.66)*(l1+l2)*(.45+luz*.75)+vec3(.5,.8,1.)*br*.10;
+  col=mix(dia,noc,uNoche);
+  col=mix(col,nar,uPlano);
+  o=vec4(col,1.);
+}`;
+
+  function prog(fs) {
+    var p = gl.createProgram();
+    [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, fs]].forEach(function (d) {
+      var s = gl.createShader(d[0]); gl.shaderSource(s, d[1]); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      gl.attachShader(p, s);
+    });
+    gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p);
+    var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (var i = 0; i < n; i++) { var a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); }
+    return { p: p, u: u };
+  }
+  function textura(cv, mip) {
+    var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv);
+    if (mip) gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); return t;
+  }
+  function dibujaLogo(d) {
+    var c = document.createElement('canvas'); c.width = 2048; c.height = Math.round(2048 * .65 / 1.1);
+    var x = c.getContext('2d'), e = c.width / 1.1 / 545; x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height);
+    x.translate(c.width / 2, c.height / 2); x.scale(e, e); x.translate(-272.5, -147.5); x.globalCompositeOperation = 'lighter';
+    x.fillStyle = '#f00'; x.fill(new Path2D(d.letras), 'evenodd'); x.fillStyle = '#0f0'; x.fill(new Path2D(d.sol), 'evenodd');
+    return c;
+  }
+  function dibujaPalmas() {
+    var c = document.createElement('canvas'); c.width = c.height = 1024; var x = c.getContext('2d');
+    x.fillStyle = '#000'; x.fillRect(0, 0, 1024, 1024);
+    x.shadowColor = '#f00'; x.shadowBlur = 9; x.shadowOffsetX = 3000; x.fillStyle = '#f00'; x.translate(-3000, 0);
+    function hoja(px, py, ang, largo) {
+      var n = 26, ex, ey, bx, by, an = [px, py];
+      for (var i = 1; i <= n; i++) {
+        var u = i / n, a = ang + u * u * .55; bx = an[0] + Math.cos(a) * largo / n; by = an[1] + Math.sin(a) * largo / n;
+        x.lineCap = 'round'; x.strokeStyle = '#f00'; x.lineWidth = 9 * (1 - u) + 2; x.beginPath(); x.moveTo(an[0], an[1]); x.lineTo(bx, by); x.stroke(); an = [bx, by];
+        if (i > 2) [-1, 1].forEach(function (l) {
+          var b = a + l * (1.05 - u * .6), t = largo * .34 * Math.pow(Math.sin(Math.PI * (u * .82 + .14)), .8), g = largo * .0085, mx = bx + Math.cos(b) * t * .45, my = by + Math.sin(b) * t * .45;
+          ex = bx + Math.cos(b + l * -.18) * t; ey = by + Math.sin(b + l * -.18) * t;
+          x.beginPath(); x.moveTo(bx, by); x.quadraticCurveTo(mx - Math.sin(b) * g * 2, my + Math.cos(b) * g * 2, ex, ey); x.quadraticCurveTo(mx + Math.sin(b) * g * 2, my - Math.cos(b) * g * 2, bx, by); x.fill();
+        });
+      }
+    }
+    [[-30, 90, .12, 520], [60, -60, .98, 500], [1060, 900, 3.45, 470], [940, 1070, 4.4, 480]].forEach(function (h) { hoja.apply(null, h); });
+    return c;
+  }
+  function crearSim() {
+    sim.forEach(function (s) { gl.deleteTexture(s.t); gl.deleteFramebuffer(s.f); }); sim = [];
+    simH = 240; simW = Math.max(120, Math.round(simH * W / H)); if (simW > 560) { simW = 560; simH = Math.round(560 * H / W); }
+    for (var i = 0; i < 2; i++) {
+      var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, simW, simH, 0, gl.RGBA, gl.HALF_FLOAT, null);
+      [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); });
+      var f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error('sin texturas flotantes');
+      gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); sim.push({ t: t, f: f });
+    }
+  }
+  function tam() {
+    var w = lienzo.clientWidth, h = lienzo.clientHeight; if (!w || !h) return;
+    if (w === W && Math.abs(h - H) < 2 && lienzo.width > 1) return;
+    W = w; H = h; var tope = w < 760 ? 1.5 : 1.25, d = Math.min(devicePixelRatio || 1, tope, 2300 / w) * calidad;
+    lienzo.width = Math.round(w * d); lienzo.height = Math.round(h * d);
+    var m = w < 760; L = m ? w * .88 : Math.min(w * .56, h * 1.08); C0y = -(m ? h * .11 : h * .075) / L;
+    Zmax = Math.max(40, Math.hypot(w, h) * .5 / L / RADIO * 1.08); crearSim();
+  }
+  function iniciar(cv, d) {
+    lienzo = cv; gl = cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' });
+    if (!gl || !gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) return false;
+    try {
+      progSim = prog(SIM); progVer = prog(VER);
+      var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      texLogo = textura(dibujaLogo(d), true); texPalma = textura(dibujaPalmas(), false); tam();
+    } catch (e) { console.warn('Agua:', e.message); return false; }
+    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); listo = false; });
+    listo = true; return true;
+  }
+  // x, y en píxeles de la ventana
+  function gota(x, y, radio, fuerza) { if (listo && gotas.length < 6) gotas.push([x / W, 1 - y / H, radio / H, fuerza]); }
+  function pasa(g, paso) {
+    var a = sim[0], b = sim[1], u = progSim.u; gl.bindFramebuffer(gl.FRAMEBUFFER, b.f); gl.viewport(0, 0, simW, simH);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, a.t); gl.uniform1i(u.uSim, 0); gl.uniform2f(u.uPx, 1 / simW, 1 / simH); gl.uniform1f(u.uAsp, W / H);
+    gl.uniform4f(u.uGota, g[0], g[1], g[2], g[3]); gl.uniform1f(u.uPaso, paso); gl.drawArrays(gl.TRIANGLES, 0, 3); sim = [b, a];
+  }
+  // o: {clavado: 0..1, noche: 0..1, letras: 0..1}
+  function dibuja(dt, o) {
+    if (!listo) return; tam(); tiempo += dt; acum = Math.min(acum + dt, 1 / 20);
+    gl.useProgram(progSim.p);
+    while (gotas.length) pasa(gotas.shift(), 0);
+    while (acum >= 1 / 60) { pasa([0, 0, 1, 0], 1); acum -= 1 / 60; }
+    var c = o.clavado, z = Math.exp(Math.log(Zmax) * c), j = Math.pow(z, -1.4), u = progVer.u;
+    gl.useProgram(progVer.p); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, lienzo.width, lienzo.height);
+    [sim[0].t, texLogo, texPalma].forEach(function (t, i) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
+    gl.uniform1i(u.uSim, 0); gl.uniform1i(u.uLogo, 1); gl.uniform1i(u.uPalma, 2);
+    gl.uniform2f(u.uRes, W, H); gl.uniform2f(u.uPx, 1 / simW, 1 / simH); gl.uniform1f(u.uT, tiempo); gl.uniform1f(u.uL, L); gl.uniform1f(u.uZ, z);
+    gl.uniform2f(u.uC, SOL[0] + (0 - SOL[0]) * j, SOL[1] + (C0y - SOL[1]) * j);
+    gl.uniform1f(u.uPlano, Math.max(0, Math.min(1, (c - .62) / .3))); gl.uniform1f(u.uNoche, o.noche); gl.uniform1f(u.uLetras, o.letras);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  // en equipos lentos baja la resolución en vez de trabarse
+  function aligera() { if (calidad > .7) { calidad *= .82; W = 0; } }
+  return { iniciar: iniciar, dibuja: dibuja, gota: gota, aligera: aligera };
+})();
