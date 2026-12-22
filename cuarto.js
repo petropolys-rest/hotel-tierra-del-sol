@@ -1,7 +1,8 @@
 /* Cuarto en 3D que se transforma: 1 cama, King Size, 2 camas y Suite.
-   Cuarto.iniciar(canvas) y Cuarto.dibuja(f, dt, mx, my) con f de 0 a 3. */
+   Cuarto.iniciar(canvas), Cuarto.ir(n) para elegir habitación (0 a 3)
+   y Cuarto.dibuja(avance, mx, my) en cada cuadro, con avance de 0 a 1. */
 window.Cuarto = (function () {
-  var T, esc, cam, ren, lienzo, W = 0, H = 0, piezas = {}, luces = {}, act = null, ult = '';
+  var T, esc, cam, ren, lienzo, W = 0, H = 0, piezas = {}, luces = {}, desde = null, hacia = null, act = null, ult = '';
   // Medidas de cada habitación (en metros aproximados; es una ilustración)
   var ESTADOS = [
     { an: 4.3, ax: 0, aw: 1.1, bx: 1.3, bw: 1.0, bs: 0, m1: 1.0, m2: -1.0, m2s: 0, sofa: 0, noche: 0, giro: -.62 },
@@ -113,17 +114,18 @@ window.Cuarto = (function () {
     [P.m1, P.m2].forEach(function (m) { m.luz.intensity = mez(.35, 2.6, n); m.pan.emissiveIntensity = mez(.45, 1.5, n); });
     P.vidrio.emissive.set('#8fd8f7').lerp(new T.Color('#0b2b57'), n); P.vidrio.color.set('#bfe8fa').lerp(new T.Color('#12345f'), n); P.tele.emissiveIntensity = mez(.35, 1.1, n); P.sombra.material.opacity = mez(.16, .4, n);
   }
-  function dibuja(f, dt, mx, my) {
+  // va directo de lo que se ve ahora a la habitación elegida, sin pasar por las otras
+  function ir(n) { desde = act || ESTADOS[n]; hacia = ESTADOS[n]; }
+  function dibuja(t, mx, my) {
     if (!ren) return; var w = lienzo.clientWidth, h = lienzo.clientHeight; if (!w || !h) return;
     if (w !== W || h !== H) { W = w; H = h; ren.setPixelRatio(Math.min(devicePixelRatio || 1, 1.6)); ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); ult = ''; }
-    var i = Math.max(0, Math.min(2, Math.floor(f))), t = Math.max(0, Math.min(1, f - i)), a = ESTADOS[i], b = ESTADOS[i + 1], e = {};
-    t = t * t * (3 - 2 * t); for (var k in a) e[k] = mez(a[k], b[k], t);
-    var firma = f.toFixed(4); ren.shadowMap.autoUpdate = false; if (firma !== ult) { acomoda(e); ren.shadowMap.needsUpdate = true; ult = firma; }
-    var g = -e.giro + mx * .2 + Math.sin(t * Math.PI) * .25, al = .47 - my * .08, asp = w / h, ancho = asp > 1.05;
+    if (!hacia) ir(0); var e = {}; for (var k in hacia) e[k] = mez(desde[k], hacia[k], t); act = e;
+    var firma = JSON.stringify(e); ren.shadowMap.autoUpdate = false; if (firma !== ult) { acomoda(e); ren.shadowMap.needsUpdate = true; ult = firma; }
+    var g = -e.giro + mx * .2 + (desde === hacia ? 0 : Math.sin(t * Math.PI) * .25), al = .47 - my * .08, asp = w / h, ancho = asp > 1.05;
     // encuadre: en pantallas anchas el cuarto se acomoda en los dos tercios de la derecha
     var libre = ancho ? .60 : .98, R = Math.hypot(e.an / 2, 2.35, 1.0), tv = Math.tan(cam.fov * Math.PI / 360), ang = Math.min(Math.atan(tv), Math.atan(tv * asp * libre));
     var dist = R / Math.sin(ang) * (ancho ? .93 : .9); if (ancho) cam.setViewOffset(w, h, -w * .185, 0, w, h); else cam.clearViewOffset();
     cam.position.set(Math.sin(g) * Math.cos(al) * dist, Math.sin(al) * dist + .9, Math.cos(g) * Math.cos(al) * dist); cam.lookAt(0, .9, -.1); ren.render(esc, cam);
   }
-  return { iniciar: iniciar, dibuja: dibuja };
+  return { iniciar: iniciar, ir: ir, dibuja: dibuja };
 })();
