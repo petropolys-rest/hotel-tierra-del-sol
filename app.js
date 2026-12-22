@@ -11,7 +11,48 @@
   // ---------- desplazamiento fluido
   var lenis = null;
   if (!quieto && window.Lenis) lenis = new Lenis({ lerp: .095, wheelMultiplier: 1, smoothWheel: true });
-  function irA(y, ya) { if (lenis) lenis.scrollTo(y, { duration: 1.5, easing: function (t) { return 1 - Math.pow(1 - t, 4); }, immediate: !!ya }); else scrollTo({ top: y, behavior: 'auto' }); }
+  function irA(y, dur) {
+    if (!lenis) { scrollTo({ top: y, behavior: 'auto' }); return; }
+    dur = dur || 1.5; pasos.meta = y; pasos.fin = performance.now() + dur * 1000; raiz.classList.add('viaja');
+    lenis.scrollTo(y, { duration: dur, force: true, easing: function (t) { return 1 - Math.pow(1 - t, dur === 1.5 ? 4 : 2.3); }, onComplete: function () { pasos.meta = null; pasos.fin = 0; raiz.classList.remove('viaja'); } });
+  }
+
+  // ---------- un giro de rueda = un paso (puntos de la calle y habitaciones)
+  var pasos = { meta: null, fin: 0, libre: 0, ult: 0, tam: 0, dir: 0, S: [] };
+  function paso(dir, t) { // devuelve true si aquí se avanza por pasos
+    var S = pasos.S, y = pasos.meta != null ? pasos.meta : scrollY, n = S.length - 1, i, k = -1; if (!n) return false;
+    if (dir > 0) { if (y < S[0] - vh * .55 || y > S[n] - 5) return false; for (i = 0; i <= n; i++) if (S[i] > y + 5) { k = i; break; } }
+    else { if (y < S[0] + 5 || y > S[n] + 5) return false; for (i = n; i >= 0; i--) if (S[i] < y - 5) { k = i; break; } }
+    if (k < 0) return false;
+    t = t || performance.now(); if (t >= pasos.libre) { var d = k === 1 && dir > 0 || k === 0 && dir < 0 ? 1.9 : k > 6 && k < 10 ? 1 : 1.15; pasos.libre = t + d * 520; irA(S[k], d); }
+    return true;
+  }
+  function asienta() { // si quedó a media sección, acomodarse en el paso más cercano
+    var S = pasos.S, y = scrollY, n = S.length - 1; if (pasos.meta != null || y < S[0] + 3 || y > S[n] - 3) return; var k = 0; S.forEach(function (v, i) { if (Math.abs(v - y) < Math.abs(S[k] - y)) k = i; }); frena(); irA(S[k], .5);
+  }
+  function frena() { raiz.style.overflow = 'hidden'; requestAnimationFrame(function () { requestAnimationFrame(function () { raiz.style.overflow = ''; }); }); } // corta el impulso del dedo
+  if (lenis) {
+    addEventListener('wheel', function (e) {
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY || $('menu').classList.contains('on')) return;
+      var t = e.timeStamp, d = Math.abs(e.deltaY) * (e.deltaMode ? 33 : 1), hueco = t - pasos.ult, dir = e.deltaY > 0 ? 1 : -1;
+      // la inercia de un touchpad no cuenta como otro paso; un giro nuevo de la rueda sí
+      var nuevo = hueco > 110 || dir !== pasos.dir || d > pasos.tam * 1.25 || (d === pasos.tam && d >= 50); pasos.ult = t; pasos.tam = d; pasos.dir = dir;
+      var y = pasos.meta != null ? pasos.meta : scrollY, S = pasos.S, n = S.length - 1, dentro = dir > 0 ? y >= S[0] - vh * .55 && y <= S[n] - 5 : y >= S[0] + 5 && y <= S[n] + 5;
+      if (!dentro) return; e.preventDefault(); e.stopImmediatePropagation(); if (nuevo) paso(dir, t);
+    }, { passive: false, capture: true });
+    // dedo: cada deslizada también es un paso
+    addEventListener('touchstart', function (e) { pasos.t0 = e.touches[0].clientY; pasos.x0 = e.touches[0].clientX; pasos.dedo = true; pasos.hecho = false; pasos.modo = 0; if (pasos.meta != null) e.stopImmediatePropagation(); }, { passive: true, capture: true });
+    addEventListener('touchmove', function (e) {
+      if (e.touches.length > 1 || $('menu').classList.contains('on')) return; var d = pasos.t0 - e.touches[0].clientY, dx = Math.abs(pasos.x0 - e.touches[0].clientX), S = pasos.S, n = S.length - 1, y = pasos.meta != null ? pasos.meta : scrollY;
+      if (!pasos.modo && Math.abs(d) + dx > 3) { var dir = d > 0 ? 1 : -1; pasos.modo = Math.abs(d) >= dx && (pasos.meta != null || (dir > 0 ? y >= S[0] - 8 && y <= S[n] - 5 : y >= S[0] + 5 && y <= S[n] + 5)) ? 2 : 1; }
+      pasos.ult = performance.now(); pasos.dir = d > 0 ? 1 : -1; if (pasos.modo !== 2) return; if (e.cancelable) e.preventDefault(); e.stopImmediatePropagation(); // para que nada más cancele el paso
+      if (!pasos.hecho && Math.abs(d) > 26) { pasos.hecho = true; paso(pasos.dir); }
+    }, { passive: false, capture: true });
+    ['touchend', 'touchcancel'].forEach(function (n) { addEventListener(n, function (e) { pasos.dedo = false; pasos.toque = pasos.ult = performance.now(); if (pasos.modo === 2 || pasos.meta != null) e.stopImmediatePropagation(); if (pasos.modo === 1) setTimeout(asienta, 0); }, { passive: true, capture: true }); });
+    addEventListener('keydown', function (e) {
+      var dir = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key]; if (!dir || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.target.id === 'tira') return; if (paso(dir)) e.preventDefault();
+    });
+  }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]'); if (!a) return; var d = $(a.getAttribute('href').slice(1)); if (!d) return; e.preventDefault(); menu(false);
     if (a.dataset.tipo != null) { $('tipo' + a.dataset.tipo).checked = true; R.tipo = +a.dataset.tipo; mensaje(); }
@@ -45,6 +86,7 @@
   function mide() {
     vh = innerHeight; vw = innerWidth;
     ['inicio', 'cerca', 'habitaciones', 'servicios', 'restaurante', 'fotos', 'preguntas', 'reservar', 'pies'].forEach(function (id) { var r = $(id).getBoundingClientRect(); sec[id] = { y: r.top + scrollY, h: r.height }; });
+    var c = sec.cerca, h = sec.habitaciones, S = [c.y]; for (var k = 1; k <= 5; k++) S.push(c.y + (c.h - vh) * (.4 + .6 * k / 5)); for (k = 0; k <= 3; k++) S.push(h.y + (h.h - vh) * k / 3); S.push(sec.servicios.y); pasos.S = S;
     lienzoCalle();
   }
   var avance = function (s, y) { return lim((y - s.y) / Math.max(1, s.h - vh)); };
@@ -59,10 +101,10 @@
   })();
   function lienzoCalle() { var w = cv.clientWidth, h = cv.clientHeight; if (!w || (w === CW && h === CH)) return; CW = w; CH = h; var d = Math.min(devicePixelRatio || 1, 2); cv.width = w * d; cv.height = h * d; cx.setTransform(d, 0, 0, d, 0, 0); }
   // recorrido con pausa en cada parada
-  function recorrido(q) { var n = M.length - 1, f = lim(q) * n, i = Math.min(n - 1, Math.floor(f)), t = f - i; return mez(M[i], M[i + 1], suave(t / .74)); }
+  function recorrido(q) { var n = M.length - 1, f = lim(q) * n, i = Math.min(n - 1, Math.floor(f)), t = f - i; return mez(M[i], M[i + 1], suave(t / .92)); }
   var PX = new Float32Array(N), PY = new Float32Array(N), ultM = '', ultL = '';
   function calle(p, dt, entrada) {
-    var mov = CW < 760, pad = parseFloat(getComputedStyle(cv.parentNode.querySelector('h2')).left) || 20, des = suave(p / .36), m = recorrido((p - .4) / .52), ancho = mov ? 13 : lim(CW * .014, 16, 30);
+    var mov = CW < 760, pad = parseFloat(getComputedStyle(cv.parentNode.querySelector('h2')).left) || 20, des = suave(p / .36), m = recorrido((p - .4) / .6), ancho = mov ? 13 : lim(CW * .014, 16, 30);
     var largo = mov ? CW * 2.5 : CW - pad * 2 - 20, yR = CH * (mov ? .5 : .555), g = 1 - des;
     var paso = largo / (N - 1), x = 0, y = 0, sx = 0, sy = 0, base = mov ? 1.02 : 1; // en celular la espiral se dibuja más chica
     var esc = mov ? mez(.44, 1, des) : mez(lim(CH * .62 / (largo * .29), .5, 1), 1, des), gir = (1 - des) * (1.1 + entrada * 1.6);
@@ -81,24 +123,24 @@
       var hx = PX[0] + u * largo; cx.globalAlpha = listo; cx.strokeStyle = '#0079c1'; cx.beginPath(); cx.moveTo(PX[0], yR); cx.lineTo(Math.max(PX[0] + .1, hx), yR); cx.stroke();
       paradas.forEach(function (l, k) { var px = PX[0] + M[k] / 1100 * largo, on = m >= M[k] - 2; cx.fillStyle = on ? '#00305c' : '#ffa726'; cx.beginPath(); cx.arc(px, yR, ancho * (on ? .74 : .24) * listo, 0, 7); cx.fill(); if (on) { cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(px, yR, ancho * .27, 0, 7); cx.fill(); } l.style.transform = 'translate(' + px.toFixed(1) + 'px,' + yR.toFixed(1) + 'px)'; l.classList.toggle('on', on && listo > .9); });
       // el sol del logo rueda por la calle
-      var e = (mov ? 60 : lim(CW * .05, 60, 104)) / 138; cx.save(); cx.translate(hx, yR); cx.rotate(u * largo / (48 * e)); cx.scale(e, e); cx.translate(-398, -211); cx.fillStyle = '#ffa726'; cx.beginPath(); cx.arc(398, 211, 46, 0, 7); cx.fill(); cx.fillStyle = '#00427a'; cx.fill(solP, 'evenodd'); cx.restore(); cx.globalAlpha = 1;
+      var e = (mov ? 60 : lim(CW * .05, 60, 104)) / 138; cx.save(); cx.translate(hx, yR); cx.rotate(u * largo / (48 * e)); cx.scale(e, e); cx.translate(-370, -210); cx.fillStyle = '#ffa726'; cx.beginPath(); cx.arc(370, 210, 42, 0, 7); cx.fill(); cx.fillStyle = '#00427a'; cx.fill(solP, 'evenodd'); cx.restore(); cx.globalAlpha = 1;
     } else paradas.forEach(function (l) { l.classList.remove('on'); });
     var r = Math.round(m / 5) * 5, tx = r >= 1000 ? (r / 1000).toFixed(1).replace('.0', '') + '<small>km</small>' : r + '<small>m</small>', k2 = 0; for (i = 0; i < M.length; i++) if (m >= M[i] - 2) k2 = i;
     var lu = k2 ? paradas[k2].dataset.n : 'Sales del hotel'; if (tx !== ultM) { $('metros').innerHTML = tx; ultM = tx; } if (lu !== ultL) { $('lugar').textContent = lu; ultL = lu; }
-    $('ir').classList.toggle('on', p > .93);
+    $('ir').classList.toggle('on', m > 1090);
   }
 
   // ---------- habitaciones
   var FONDOS = [[191, 233, 247], [255, 199, 107], [127, 214, 205], [4, 38, 74]], hab = $('habitaciones'), fichas = todos('.ficha'), pest = todos('.pestanas button'), fA = 0, fO = 0, cual = 0, con3d = false, pidio = false;
   function carga3d() { if (pidio) return; pidio = true; var s = document.createElement('script'); s.src = 'lib/three.min.js'; s.onload = function () { con3d = Cuarto.iniciar($('cuarto')); raiz.classList.toggle('con3d', !!con3d); }; document.body.appendChild(s); }
   function habitaciones(p, dt) {
-    var f = lim((p - .06) / .86) * 3, i = Math.min(2, Math.floor(f)), t = f - i; fO = i + suave((t - .26) / .48); fA = sigue(fA, fO, 9, dt); if (Math.abs(fA - fO) < .0004) fA = fO;
+    var f = lim(p) * 3, i = Math.min(2, Math.floor(f)), t = f - i; fO = i + suave((t - .08) / .84); fA = sigue(fA, fO, 13, dt); if (Math.abs(fA - fO) < .0004) fA = fO;
     var a = Math.min(2, Math.floor(fA)), q = fA - a, c = [0, 1, 2].map(function (k) { return Math.round(mez(FONDOS[a][k], FONDOS[a + 1][k], q)); }); hab.style.backgroundColor = 'rgb(' + c + ')';
     hab.classList.toggle('noche', fA > 2.5);
     var n = Math.round(fO); if (n !== cual) { fichas.forEach(function (x, k) { x.style.setProperty('--d', k < n ? -1 : 1); x.classList.toggle('on', k === n); }); pest.forEach(function (b, k) { b.setAttribute('aria-current', k === n); }); cual = n; }
     if (con3d) Cuarto.dibuja(fA, dt, raton.mx, raton.my);
   }
-  pest.forEach(function (b) { b.addEventListener('click', function () { var s = sec.habitaciones; irA(s.y + (s.h - vh) * (.06 + .86 * (+b.dataset.ir) / 3)); }); });
+  pest.forEach(function (b) { b.addEventListener('click', function () { var s = sec.habitaciones; irA(s.y + (s.h - vh) * (+b.dataset.ir) / 3, 1.1); }); });
 
   // ---------- borde líquido, reloj y fotos
   var olas = todos('.ola').map(function (o) { return { p: o.firstElementChild, s: o.parentNode.id, v: 0 }; }), vel = 0, sup = 0;
@@ -123,7 +165,7 @@
   var lento = 0, cuenta = 0, planoYa = false, aviso = document.querySelector('.aviso'), antes = 0, yA = scrollY, entra = quieto || scrollY > 60 ? 1 : 0, letras = entra, noche = 0, gotaEn = .6, aguaVisible = true, barra = $('barra'), flota = $('flota'), pie = $('pie'), barY = scrollY, soles = todos('.logo .s');
   function cuadro(ms) {
     requestAnimationFrame(cuadro); var real = ms - antes, dt = Math.min(.05, real / 1000 || .016); antes = ms; if (lenis) lenis.raf(ms);
-    var y = scrollY, dy = y - yA; yA = y; vel = sigue(vel, dy / dt, 10, dt); raton.mx = sigue(raton.mx, raton.x / vw * 2 - 1, 5, dt); raton.my = sigue(raton.my, raton.y / vh * 2 - 1, 5, dt);
+    var y = scrollY, dy = y - yA, PS = pasos.S, un = PS.length - 1; if (lenis && !pasos.dedo && pasos.meta == null && ms - pasos.ult < (pasos.toque ? 4000 : 1600)) { var ab = pasos.dir > 0 && yA < PS[0] - 3 && y >= PS[0] - 3, ar = pasos.dir < 0 && yA > PS[un] + 3 && y <= PS[un] + 3; if (ab || ar) { if (pasos.toque) frena(); irA(PS[ab ? 0 : un], ab ? .6 : .5); } } yA = y; vel = sigue(vel, dy / dt, 10, dt); raton.mx = sigue(raton.mx, raton.x / vw * 2 - 1, 5, dt); raton.my = sigue(raton.my, raton.y / vh * 2 - 1, 5, dt);
     // portada
     var pz = avance(sec.inicio, y), veI = seVe(sec.inicio, y), veR = seVe(sec.reservar, y, 200);
     if (entra < 1) { entra = lim(entra + dt / 2.3); if (entra > .62) raiz.classList.add('entro'); if (y > vh * .3) entra = 1; } else raiz.classList.add('entro');
