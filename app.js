@@ -24,7 +24,7 @@
     if (dir > 0) { if (y < S[0] - vh * .55 || y > S[n] - 5) return false; for (i = 0; i <= n; i++) if (S[i] > y + 5) { k = i; break; } }
     else { if (y < S[0] + 5 || y > S[n] + 5) return false; for (i = n; i >= 0; i--) if (S[i] < y - 5) { k = i; break; } }
     if (k < 0) return false;
-    t = t || performance.now(); if (t >= pasos.libre) { var d = k === 1 && dir > 0 || k === 0 && dir < 0 ? 1.9 : k > 6 && k < 10 ? 1 : 1.15; pasos.libre = t + d * 520; irA(S[k], d); }
+    t = t || performance.now(); if (t >= pasos.libre) { var abre = k === 1 && dir > 0 || k === 0 && dir < 0, d = abre ? 1.6 : k > 7 && k < 11 ? 1 : 1.15; pasos.libre = t + d * (abre ? 850 : 520); irA(S[k], d); }
     return true;
   }
   function asienta() { // si quedó a media sección, acomodarse en el paso más cercano
@@ -86,7 +86,7 @@
   function mide() {
     vh = innerHeight; vw = innerWidth;
     ['inicio', 'cerca', 'habitaciones', 'servicios', 'restaurante', 'fotos', 'preguntas', 'reservar', 'pies'].forEach(function (id) { var r = $(id).getBoundingClientRect(); sec[id] = { y: r.top + scrollY, h: r.height }; });
-    var c = sec.cerca, h = sec.habitaciones, S = [c.y]; for (var k = 1; k <= 5; k++) S.push(c.y + (c.h - vh) * (.4 + .6 * k / 5)); for (k = 0; k <= 3; k++) S.push(h.y + (h.h - vh) * k / 3); S.push(sec.servicios.y); pasos.S = S;
+    var c = sec.cerca, h = sec.habitaciones, S = [c.y]; for (var k = 0; k <= 5; k++) S.push(c.y + (c.h - vh) * (.4 + .6 * k / 5)); for (k = 0; k <= 3; k++) S.push(h.y + (h.h - vh) * k / 3); S.push(sec.servicios.y); pasos.S = S;
     lienzoCalle();
   }
   var avance = function (s, y) { return lim((y - s.y) / Math.max(1, s.h - vh)); };
