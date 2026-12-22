@@ -4,217 +4,192 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" href="assets/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>(function(){var d=document.documentElement;d.classList.add("ldon");function f(){if(scrollY>40)d.classList.remove("ldon")}f();addEventListener("DOMContentLoaded",f);addEventListener("load",f);addEventListener("pageshow",f);addEventListener("scroll",f,{passive:true,once:true});setTimeout(f,150);setTimeout(f,500)})()</script>
-<link rel="preload" href="assets/portada-foto.webp" as="image" media="(min-width:761px)" fetchpriority="high">
-<link rel="preload" href="assets/portada-foto-movil.webp" as="image" media="(max-width:760px)" fetchpriority="high">
 <title>Hotel Tierra del Sol | Hotel en el centro de Mérida, Yucatán</title>
+<meta name="claude:search" content="Versión mejorada de la página del Hotel Tierra del Sol en Mérida: portada con la fachada azul dibujada que cambia del día a la noche, habitaciones con precio, servicios, restaurante, fotos, ubicación y formulario para reservar por WhatsApp.">
 <meta name="description" content="Hotel Tierra del Sol en el centro de Mérida, Yucatán: alberca, estacionamiento, wifi gratis y recepción 24 horas, a 200 metros de la terminal de ADO.">
 <meta property="og:title" content="Hotel Tierra del Sol | Mérida, Yucatán">
 <meta property="og:description" content="Alberca, estacionamiento y recepción 24 horas a 200 m de la terminal de ADO.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#0a2540">
+<meta name="theme-color" content="#55b2ee">
+<link rel="preload" href="assets/caprasimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"Hotel Tierra del Sol","address":{"@type":"PostalAddress","streetAddress":"Calle 69 No. 570-B entre 72 y 74, Col. Centro","addressLocality":"Mérida","addressRegion":"Yucatán","postalCode":"97000","addressCountry":"MX"},"telephone":"+52 999 923 8554","checkinTime":"12:00","checkoutTime":"12:00","petsAllowed":true,"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Alberca","value":true},{"@type":"LocationFeatureSpecification","name":"Wifi gratis","value":true},{"@type":"LocationFeatureSpecification","name":"Estacionamiento","value":true},{"@type":"LocationFeatureSpecification","name":"Recepción 24 horas","value":true}]}</script>
 <style>
-@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(assets/inter-latin-var.woff2) format("woff2")}
-@font-face{font-family:"Caveat";font-weight:700;font-display:swap;src:url(assets/caveat-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Fraunces";font-weight:600;font-display:swap;src:url(assets/fraunces-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Fraunces";font-weight:700;font-display:swap;src:url(assets/fraunces-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Montserrat";font-weight:500;font-display:swap;src:url(assets/montserrat-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Montserrat";font-weight:700;font-display:swap;src:url(assets/montserrat-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Montserrat";font-weight:800;font-display:swap;src:url(assets/montserrat-latin-800-normal.woff2) format("woff2")}
-:root{--navy:#0a2540;--navy2:#103558;--navy3:#06182b;--cream:#fff9ef;--orange:#ff8a1f;--yellow:#ffc21a;--ink:#0a2540;
---sky1:#7cc7f2;--sky2:#d6eefb;--sky3:#fff1d6;--ease:cubic-bezier(.2,.8,.2,1);
---serif:"Fraunces",Georgia,serif;--sans:"Montserrat",system-ui,sans-serif;--pad:clamp(20px,6vw,96px)}
+@font-face{font-family:Caprasimo;font-display:swap;src:url(assets/caprasimo-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(assets/figtree-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(assets/inter-latin-var.woff2) format("woff2")}
+/* Colores tomados del hotel: pared azul, cal blanca, zócalo guinda, herrería amarilla */
+:root{--pared:#1f63cf;--pared2:#174fa9;--cielo:#8fd0f7;--cal:#fff;--guinda:#7b1f30;--sol:#ffc21a;--coral:#ff7d5c;--noche:#071a3d;
+--ink:#0a2347;--orange:#ff9d2e;--yellow:#ffc21a;--navy:#0a2540;--cream:#fff;--ease:cubic-bezier(.2,.8,.2,1);
+--rot:Caprasimo,Georgia,serif;--sans:Figtree,system-ui,sans-serif;--apple:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,"Segoe UI",sans-serif;
+--pad:clamp(20px,5vw,96px);--aire:clamp(72px,8vw,136px)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--ink);background:var(--sky2);overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-img,svg{display:block;max-width:100%}
-button{font:inherit}
-.ico{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:300;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--yellow),var(--orange))}
-.demo{position:fixed;z-index:200;left:14px;bottom:14px;background:#0a2540d9;color:var(--cream);font:700 10px/1 var(--sans);letter-spacing:.08em;padding:8px 12px;border-radius:99px;pointer-events:none}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:500 17px/1.55 var(--sans);color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img,svg{display:block;max-width:100%}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+.ico{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.in{max-width:1480px;margin-inline:auto;padding-inline:var(--pad)}
+h2{font:400 clamp(38px,5vw,84px)/1.02 var(--rot);letter-spacing:-.012em;text-wrap:balance}
+.bajada{font-size:clamp(17px,1.25vw,21px);max-width:56ch;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:99px;border:0;cursor:pointer;background:var(--navy);color:#fff;font:700 17px/1 var(--sans);transition:transform .3s var(--ease)}
+.btn:hover{transform:translateY(-2px)}.btn.claro{background:#fff;color:var(--ink)}
+.demo{position:fixed;z-index:200;left:14px;bottom:14px;background:#0a2347e6;color:#fff;font:600 12px/1 var(--sans);padding:9px 13px;border-radius:99px;pointer-events:none}
 @media(max-width:760px){.demo{display:none}}
 
 /* Encabezado */
-.top{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:20px var(--pad);color:var(--ink);transition:color .4s,background .4s,padding .4s}
-.top.solid{padding-top:12px;padding-bottom:12px;background:#d6eefbf2}
-.top.dark{color:var(--cream)}
-.top.dark.solid{background:#0a2540f2}
-.logo{display:flex;align-items:center;gap:10px;font:800 14px/1 var(--sans);letter-spacing:.2em}
-.logo i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,var(--yellow) 45%,var(--orange));box-shadow:0 0 0 4px #ffc21a33;animation:pulse 3.4s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px #ffc21a14}}
-.nav{display:flex;gap:clamp(16px,2.6vw,38px);font:700 13px/1 var(--sans);letter-spacing:.03em}
-.nav a{position:relative;padding:8px 0}
-.nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
-.nav a:hover::after{transform:none}
-.pill{display:inline-flex;align-items:center;gap:8px;background-color:var(--navy);background-image:linear-gradient(var(--orange),var(--orange));background-repeat:no-repeat;background-position:left center;background-size:0% 100%;color:var(--cream);padding:13px 22px;border-radius:99px;font:700 13px/1 var(--sans);letter-spacing:.03em;transform:translate(var(--mx,0px),var(--my,0px));transition:transform .4s var(--ease),background-size .55s var(--ease),color .3s,box-shadow .4s;border:0;cursor:pointer}
-.top.dark .pill{background:var(--cream);color:var(--ink)}
-.pill:hover{transform:translate(var(--mx,0px),calc(var(--my,0px) - 2px));background-size:100% 100%;color:var(--ink);box-shadow:0 14px 28px -12px #ff8a1f99}
-.pill.big{padding:17px 30px;font-size:14px}
-@media(max-width:820px){.nav{display:none}}
+.top{position:fixed;inset:0 0 auto;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);transition:background .35s,color .35s,padding .35s;color:var(--ink)}
+.noche .top{color:#fff}
+.top.solid{background:#fff;color:var(--ink);padding-block:10px;box-shadow:0 1px 0 #0a234722}
+.marca{display:inline-flex;align-items:center;font:400 23px/1 var(--rot)}
+.marca svg{width:.86em;height:.86em;margin:0 .03em;color:var(--orange)}
+.nav{display:flex;gap:clamp(18px,2.4vw,40px);font-weight:650;font-size:16px}
+.nav a{padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/0 2px no-repeat;transition:background-size .3s}
+.nav a:hover{background-size:100% 2px}
+.top .btn{min-height:46px;padding:0 24px;font-size:16px}
+@media(max-width:860px){.nav{display:none}}
 
-/* HERO */
-.hero{position:relative;height:232vh;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 52%,var(--sky3) 100%)}
-.stick{position:sticky;top:0;height:100vh;overflow:hidden}
-.sun{position:absolute;left:50%;top:50%;backface-visibility:hidden;width:min(78vw,980px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#fff8d2 0,#ffd54a 28%,#ffb02e70 56%,#ffb02e00 100%);transform:translate(-50%,-10%);will-change:transform,opacity;pointer-events:none}
-.clouds{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.cl{max-width:none;position:absolute;left:0;width:max(200vw,calc(var(--h) * 8));height:var(--h);will-change:transform;animation:cloud-drift var(--t) linear infinite}
-.cl.c1{--h:30vh;--t:190s;top:1vh}
-.cl.c2{--h:40vh;--t:120s;top:18vh;animation-delay:-45s}
-.cl.c3{--h:42vh;--t:80s;top:42vh;animation-delay:-25s}
+/* Portada: fachada dibujada, con la hora que elijas */
+.hero{position:relative;height:100svh;min-height:640px;max-height:1500px;overflow:hidden;--dia:1;--ocaso:0;--noc:0;--sx:70%;--sy:20%;background:linear-gradient(#55b2ee,#a9dcf8 58%,#e4f5fd)}
+.hero .capa{position:absolute;inset:0}
+.ocaso{background:linear-gradient(#4f86d6 0,#c58fc0 34%,#ff9f7a 58%,#ffd98a 80%);opacity:var(--ocaso)}
+.nochec{background:linear-gradient(#040d26,#0b2658 60%,#23468a);opacity:var(--noc)}
+.nochec i{position:absolute;width:var(--t);height:var(--t);border-radius:50%;background:#fff;opacity:var(--o)}
+.astro{position:absolute;left:var(--sx);top:var(--sy);width:clamp(96px,11vw,200px);aspect-ratio:1;translate:-50% -50%}
+.astro svg{width:100%;height:100%;overflow:visible}
+.rayos{transform-origin:50px 50px;animation:gira 90s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
+.halo{position:absolute;inset:-90%;background:radial-gradient(closest-side,#fff4c0cc,#ffdf7a55 40%,#ffdf7a00)}
+.luna{left:var(--lx);top:var(--ly);width:clamp(64px,6vw,110px)}
+.clouds{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:calc(1 - var(--noc)*.86)}
+.cl{max-width:none;position:absolute;left:0;width:max(200vw,calc(var(--h)*8));height:var(--h);animation:cloud-drift var(--t) linear infinite}
+.cl.c1{--h:26vh;--t:190s;top:1vh}.cl.c2{--h:34vh;--t:120s;top:14vh;animation-delay:-45s}.cl.c3{--h:34vh;--t:80s;top:34vh;animation-delay:-25s}
 @keyframes cloud-drift{to{transform:translate3d(-50%,0,0)}}
-@media (prefers-reduced-motion:reduce){.cl{animation:none}}
-@keyframes drift{to{transform:translateX(10vw)}}
-.h-copy{position:absolute;left:0;right:0;top:14vh;text-align:center;padding:0 3vw;will-change:transform,opacity}
-.h-copy .eyebrow{display:inline-block;font:700 clamp(11px,1vw,16px)/1 var(--sans);letter-spacing:.24em;margin-bottom:2.2vh;opacity:.7}
-.h-copy h1{font:700 clamp(38px,min(7.6vw,11vh),200px)/.98 var(--serif);letter-spacing:-.035em;word-spacing:-.01em}
-.h-copy h1 em{display:inline-block;padding:0 .14em .08em 0;margin-right:-.14em;font-style:italic;font-weight:600;background:linear-gradient(90deg,#ff9a1f,#e8541e);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.h-copy p{text-shadow:0 0 22px #ffffffcc,0 0 8px #ffffff99;margin:2.4vh auto 0;max-width:min(860px,90vw);font:500 clamp(15px,1.7vw,28px)/1.5 var(--sans);opacity:.78}
-.h-copy .pill{margin-top:28px}
-@media(max-width:760px){.h-copy{top:14vh}}
-.arch{position:absolute;left:50%;bottom:-3vh;width:min(80vw,1160px);transform:translate3d(-50%,0,0) scale(.5);transform-origin:50% 100%;will-change:transform,opacity;backface-visibility:hidden}
-.arch img{width:100%;height:100%;object-fit:cover;object-position:center 58%;border-radius:24px}
-.arch::before{content:"";position:absolute;left:6%;right:6%;bottom:-4%;height:16%;background:radial-gradient(closest-side,#0a254044,#0a254000);z-index:-1}
-.arch::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;border-radius:0 0 24px 24px;background:linear-gradient(0deg,#d6eefbf0,#d6eefb00)}
-.mist{position:absolute;left:-5vw;right:-5vw;bottom:-8vh;height:30vh;background:radial-gradient(60% 100% at 50% 100%,#fff 0,#fffffff2 38%,#fff0 74%);pointer-events:none}
-.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font:700 10px/1 var(--sans);letter-spacing:.22em;opacity:.6}
-.cue i{width:1.5px;height:30px;background:linear-gradient(var(--ink),#0000);animation:cue 1.8s ease-in-out infinite}
-@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media(max-width:760px){.h-copy{top:13vh}}
+.calle{position:absolute;left:50%;bottom:min(0px,55svh - 31.7vw);translate:-50% 0;width:max(100%,1500px);max-width:none;height:auto}
+.fach{filter:brightness(calc(1 - var(--noc)*.62 - var(--ocaso)*.12)) saturate(calc(1 - var(--noc)*.15))}
+.luces{opacity:var(--noc)}
+.dicho{position:absolute;left:0;right:0;top:clamp(88px,13svh,170px);color:var(--ink);transition:color .5s}
+.noche .dicho{color:#fff}
+.dicho h1{font:400 clamp(44px,min(6.2vw,11svh),128px)/.96 var(--rot);letter-spacing:-.018em;max-width:9.6em}
+.dicho p{font-size:clamp(17px,1.35vw,23px);font-weight:600;line-height:1.45;max-width:34em;margin:clamp(12px,2svh,24px) 0 clamp(16px,2.6svh,30px)}
+.dicho .fila{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.reloj{position:absolute;right:var(--pad);bottom:clamp(16px,2.6vw,34px);width:min(440px,calc(100% - 2*var(--pad)));background:#fff;color:var(--ink);border-radius:20px;padding:16px 20px 12px;box-shadow:0 18px 40px -18px #04122cb0}
+.reloj label{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-weight:650;line-height:1.3}
+.reloj output{font:800 24px/1 var(--apple);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.reloj input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;background:none;cursor:grab}
+.reloj input::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:linear-gradient(90deg,#0b2658 0 20%,#ff9f7a 25%,#7cc7f2 33% 68%,#ff9f7a 75%,#0b2658 80%)}
+.reloj input::-moz-range-track{height:12px;border-radius:9px;background:linear-gradient(90deg,#0b2658 0 20%,#ff9f7a 25%,#7cc7f2 33% 68%,#ff9f7a 75%,#0b2658 80%)}
+.reloj input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-10px;border-radius:50%;background:var(--sol);border:4px solid #fff;box-shadow:0 2px 8px #04122c80}
+.reloj input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--sol);border:4px solid #fff;box-shadow:0 2px 8px #04122c80}
 
-/* TÍTULOS Y TEXTOS */
-.kicker{font:700 12px/1 var(--sans);letter-spacing:.24em;color:var(--orange)}
-.h2{font:700 clamp(34px,5.2vw,78px)/1.02 var(--serif);letter-spacing:-.025em}
-.h2 em{font-style:italic;font-weight:600;color:#d9570f}
-.dark-sec .h2 em{color:var(--yellow)}
-.split .ln{display:block;overflow:hidden;padding:0 .16em .12em 0;margin:0 -.16em -.12em 0}
-.split .ln>span{display:block;transform:translateY(110%);transition:transform 1.1s var(--ease)}
-.split.in .ln>span{transform:none}
-.split .ln:nth-child(2)>span{transition-delay:.1s}.split .ln:nth-child(3)>span{transition-delay:.2s}
-.rv{opacity:0;transform:translateY(40px) scale(.97);transition:opacity .8s var(--ease),transform 1.1s cubic-bezier(.34,1.45,.55,1)}
-.rv.in{opacity:1;transform:none}
-.room.rv{transform:translateY(34px)}
+/* Zócalo guinda con los datos */
+.zocalo{background:var(--guinda);color:#fff}
+.zocalo dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:28px;padding-block:clamp(28px,3vw,48px)}
+.zocalo div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.zocalo dd{font:400 clamp(40px,4.4vw,74px)/1 var(--rot);color:var(--sol)}
+.zocalo dt{margin-top:8px;font-weight:600;line-height:1.35}
 
-/* INTRO */
-.intro{background:var(--sky2);padding:clamp(90px,14vw,210px) var(--pad) clamp(70px,9vw,130px)}
-.lead{max-width:1150px;font:600 clamp(28px,4.4vw,64px)/1.12 var(--serif);letter-spacing:-.02em}
-.lead span{opacity:1}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,28px);margin-top:clamp(50px,8vw,110px)}
-.stat{border-top:2px solid #0a254030;padding-top:20px}
-.stat b{display:block;font:700 clamp(40px,5.4vw,84px)/1 var(--serif);letter-spacing:-.03em}
-.stat b small{font-size:.4em;font-weight:600;margin-left:4px;color:#d9570f}
-.stat p{margin-top:10px;font:500 14px/1.45 var(--sans);opacity:.75;max-width:200px}
-@media(max-width:760px){.stats{grid-template-columns:1fr 1fr;row-gap:34px}}
-/* intro: frase con color y datos en tarjetas */
-.intro{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky2),#e8f5fd 60%,var(--sky2))}
-.intro::before,.intro::after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(40px)}
-.intro::before{width:46vw;height:46vw;right:-12vw;top:-10vw;background:radial-gradient(circle,#ffc21a66,#ffc21a00 68%)}
-.intro::after{width:50vw;height:50vw;left:-16vw;bottom:-18vw;background:radial-gradient(circle,#4aa8ff55,#4aa8ff00 68%)}
-.intro>*{position:relative;z-index:1}
-.lead .hl{font-style:normal;background:none;color:inherit}
-.lead .hl.o{font-style:italic}
-.lead .hl.o span{background:linear-gradient(100deg,#ff9a2a,#e8530f);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-right:.05em}
-.lead .hl.b span{background:linear-gradient(100deg,#1f6fe0,#25b6ff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.lead .hl.y{text-decoration:underline;text-decoration-color:#ffb81f;text-decoration-thickness:.07em;text-underline-offset:.14em;text-decoration-skip-ink:none}
-.stats{gap:clamp(14px,2vw,26px)}
-.stat{position:relative;overflow:hidden;border:1px solid #ffffffcc;border-top:1px solid #ffffffcc;padding:30px 26px 26px;border-radius:26px;background:linear-gradient(160deg,#ffffffe6,#ffffff8c);box-shadow:0 28px 54px -30px #0a254066,inset 0 1px 0 #fff;transition:transform .5s var(--ease),box-shadow .5s}
-.stat::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--a),var(--c))}
-.stat::after{content:"";position:absolute;width:140px;height:140px;right:-50px;bottom:-60px;border-radius:50%;background:radial-gradient(circle,var(--c),#0000 70%);opacity:.22;pointer-events:none}
-.stat:hover{transform:translateY(-6px);box-shadow:0 36px 60px -28px #0a254080,inset 0 1px 0 #fff}
-.stat b{background:linear-gradient(100deg,var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;width:max-content;max-width:100%}
-.stat b small{color:inherit}
-.stat p{opacity:.82;font-weight:600;color:#0a2540}
-.stat:nth-child(1){--a:#1f6fe0;--c:#25b6ff}
-.stat:nth-child(2){--a:#ff8a1f;--c:#e8530f}
-.stat:nth-child(3){--a:#0f9d8a;--c:#3ddc97}
-.stat:nth-child(4){--a:#0a2540;--c:#3a74c4}
-@media(max-width:760px){.stats{grid-template-columns:1fr 1fr;row-gap:14px}.stat{padding:24px 18px 20px}}
+/* Habitaciones: cuatro cuartos vistos desde arriba */
+.cuartos{padding-block:var(--aire) 0}
+.cabeza{display:grid;grid-template-columns:1.2fr 1fr;gap:20px 60px;align-items:end;margin-bottom:clamp(34px,4vw,64px)}
+.planta{display:grid;grid-template-columns:repeat(4,1fr)}
+.cuarto{display:flex;flex-direction:column;text-align:left;border:0;cursor:pointer;background:var(--f);color:var(--c);padding:clamp(20px,2.2vw,40px)}
+.cuarto svg{width:100%;height:auto;transition:transform .5s var(--ease)}
+.cuarto:hover svg{transform:scale(1.03)}
+.cuarto h3{font:400 clamp(26px,2.2vw,38px)/1.05 var(--rot);margin-top:clamp(20px,2vw,32px)}
+.cuarto p{margin-top:6px;min-height:3.1em;font-weight:550}
+.cuarto .precio{font:800 clamp(46px,4.4vw,76px)/1 var(--apple);letter-spacing:-.045em;margin:10px 0 20px}
+.cuarto .precio small{font:700 16px/1 var(--sans);letter-spacing:0;margin-left:6px}
+.cuarto .ir{align-self:stretch;display:grid;place-items:center;min-height:54px;border-radius:99px;background:var(--b);color:var(--bt);font-weight:700}
+.cuarto:focus-visible{outline-offset:-8px;outline-color:var(--c)}
 
-/* EL HOTEL (oscuro) */
-.dark-sec{background:var(--navy);color:var(--cream);padding:clamp(80px,10vw,150px) var(--pad)}
-.dark-sec .kicker{color:var(--yellow)}
-.dark-sec .h2{margin:18px 0 clamp(34px,5vw,70px);max-width:900px}
-.room{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;border-top:1.5px solid #fff9ef26;padding:clamp(18px,2.6vw,34px) 0;cursor:pointer}
-.room:last-child{border-bottom:1.5px solid #fff9ef26}
-.room .name{font:800 clamp(42px,9.2vw,150px)/.95 var(--sans);letter-spacing:-.05em;transition:transform .6s var(--ease),color .4s}
-.room .meta{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);text-align:right}
-.room .meta p{font:500 14px/1.5 var(--sans);opacity:.75;max-width:240px}
-.room .meta b{display:block;font:800 clamp(18px,2vw,28px)/1 var(--sans);color:var(--yellow);margin-bottom:6px}
-.room .arr{flex:none;width:clamp(40px,5vw,64px);height:clamp(40px,5vw,64px);border:1.5px solid #fff9ef66;border-radius:50%;display:grid;place-items:center;font-size:clamp(18px,2.2vw,28px);transition:background .4s,color .4s,transform .5s var(--ease),border-color .3s}
-.room .pic{position:absolute;right:calc(clamp(40px,5vw,64px) + clamp(14px,2.4vw,34px) + 300px + 28px);top:50%;width:clamp(170px,23vw,340px);aspect-ratio:4/3;border-radius:14px;opacity:0;transform:translateY(-50%) rotate(-5deg) scale(.8);transition:opacity .45s,transform .6s var(--ease);pointer-events:none;overflow:hidden;display:grid;place-items:center;color:#fff;text-align:center;box-shadow:0 30px 60px -20px #000a;z-index:-1}
-.room .pic img{width:100%;height:100%;object-fit:cover;display:block}
-.room .pic svg{width:30%;height:auto;margin:0 auto;stroke:#fff;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
-.room .pic span{display:block;margin-top:8px;font:700 10px/1 var(--sans);letter-spacing:.16em;opacity:.85}
-.room:hover .pic{opacity:1;transform:translateY(-50%) rotate(-2deg) scale(1)}
-.room:hover .name{transform:translateX(clamp(8px,1.4vw,24px));color:#fff;text-shadow:0 4px 30px #0007}
-.room:hover .arr{background:var(--orange);border-color:var(--orange);color:var(--ink);transform:rotate(-45deg)}
-.p1{background:linear-gradient(135deg,#ff9a3c,#a8442a)}.p2{background:linear-gradient(135deg,#ffb300,#7a3a1a)}.p3{background:linear-gradient(135deg,#34b5d8,#0f5476)}.p4{background:linear-gradient(135deg,#ff8a5c,#8a2a3c)}
-@media(max-width:760px){.room{grid-template-columns:1fr}.room .meta{justify-content:space-between;text-align:left}.room .pic{display:none}}
+/* Servicios */
+.serv{display:grid;grid-template-columns:.85fr 1fr;background:#fff}
+.serv .foto{position:relative;min-height:420px}
+.serv .foto img{object-position:50% 60%;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.serv .txt{padding:var(--aire) var(--pad) var(--aire) clamp(28px,5vw,90px)}
+.grupos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,3.6vw,60px) clamp(28px,4vw,70px);margin-top:clamp(34px,4vw,60px)}
+.grupos h3{font:400 25px/1.1 var(--rot);color:var(--pared);padding-bottom:14px;border-bottom:3px solid var(--pared)}
+.grupos li{list-style:none;display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #0a23471f;line-height:1.35}
+.grupos .ico{font-size:25px;color:var(--pared)}
+.grupos b{display:block;font-weight:750}.grupos .extra h3{color:var(--guinda);border-color:var(--guinda)}.grupos .extra .ico{color:var(--guinda)}
 
-/* COMODIDADES */
-.amen{background:var(--sky2);padding:clamp(80px,10vw,150px) var(--pad)}
-.amen .h2{margin:18px 0 clamp(34px,5vw,64px);max-width:900px}
-/* Galería */
-.gal{margin-top:clamp(70px,9vw,130px)}
-.gal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(12px,1.8vw,24px)}
-.gal-i{position:relative;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:#0a254014;box-shadow:0 24px 50px -28px #0a254080}
-.gal-i img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
-@media (hover:hover){.gal-i:hover img{transform:scale(1.06)}}
-.gal-i:nth-child(2){transition-delay:.1s}.gal-i:nth-child(3){transition-delay:.2s}.gal-i:nth-child(4){transition-delay:.3s}
-@media(max-width:760px){.gal-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 8px;scrollbar-width:none}.gal-grid::-webkit-scrollbar{display:none}.gal-i{flex:0 0 82%;scroll-snap-align:center}}
-.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,18px)}
-.chip{position:relative;background:#fffc;border:1px solid #0a254014;border-radius:18px;padding:24px 22px 22px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .6s var(--ease),box-shadow .6s var(--ease),background .4s}
-.chip::before{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(closest-side,#ffd54a99,#ffd54a00);opacity:0;transition:opacity .5s}
-.chip:hover{transform:translateY(-6px);box-shadow:0 28px 50px -26px #0a254070;background:#fff}
-.chip:hover::before{opacity:1}
-.chip .ico{font-size:30px;color:#d9570f}
-.chip h3{font:700 19px/1.15 var(--sans);letter-spacing:-.02em}
-.chip p{margin-top:6px;font:500 13px/1.45 var(--sans);opacity:.7}
-@media(max-width:980px){.chips{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.chips{grid-template-columns:1fr}}
+/* Restaurante, con los colores de su fachada */
+.resta{background:var(--sol);display:grid;grid-template-columns:1fr 1.1fr;align-items:stretch}
+.resta .txt{padding:var(--aire) clamp(28px,5vw,90px) var(--aire) max(var(--pad),calc((100vw - 1480px)/2 + var(--pad)))}
+.resta .h24{font:400 clamp(84px,11.5vw,210px)/.82 var(--rot);color:#c93a1e;letter-spacing:-.03em;margin-bottom:26px}
+.resta .h24 small{font-size:.36em;letter-spacing:-.01em;margin-left:.12em}
+.resta img{width:100%;height:100%;min-height:380px;object-fit:cover;object-position:60% 40%;filter:brightness(1.14) saturate(1.05)}
+.resta .btn{margin-top:30px}
 
-/* CERCA DE TODO */
-.near{background:var(--navy2);color:var(--cream);padding:clamp(80px,10vw,150px) var(--pad)}
-.near-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,80px);align-items:center}
-.map{position:relative;border-radius:32px;overflow:hidden;min-height:clamp(360px,36vw,520px);border:1.5px solid #ffffffb3;box-shadow:0 0 0 6px #ffffff10,0 0 50px #5db4ee66,0 40px 80px -30px #000a}
-.maplink{position:absolute;left:14px;bottom:14px;z-index:2;padding:10px 16px;border-radius:99px;background:#0b2545e6;color:#fff;font:700 13px/1 var(--sans);border:1px solid #ffffff80;backdrop-filter:blur(8px);text-decoration:none}
-.maplink:hover{background:#fff;color:#0a2540}
-.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-@media(max-width:900px){.near-grid{grid-template-columns:1fr}.map{min-height:340px}}
-.near .pill.big{padding:24px 44px;font-size:20px;min-height:68px}
-.near .addr{font:600 clamp(17px,1.5vw,21px)/1.5 var(--sans);opacity:.9}
-@media(max-width:760px){.lead{text-align:center;margin-inline:auto}.near-l>div:last-child{flex-direction:column!important;justify-content:center!important;align-items:center!important;text-align:center;gap:18px!important}}
-.near .kicker{color:var(--yellow)}
-.near .h2{margin:18px 0 clamp(30px,5vw,60px);max-width:860px}
-.near .h2 em{color:var(--yellow)}
-.bars{display:grid;gap:clamp(14px,2vw,22px);max-width:1000px}
-.bar{display:grid;grid-template-columns:minmax(150px,230px) 1fr auto;align-items:center;gap:18px;font:600 15px/1.2 var(--sans)}
-.bar .tr{height:10px;background:#fff9ef1a;border-radius:99px;overflow:hidden}
-.bar .tr i{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,var(--yellow),var(--orange));transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease)}
-.bars.in .tr i{transform:none}
-.bar:nth-child(2) .tr i{transition-delay:.1s}.bar:nth-child(3) .tr i{transition-delay:.2s}.bar:nth-child(4) .tr i{transition-delay:.3s}.bar:nth-child(5) .tr i{transition-delay:.4s}.bar:nth-child(6) .tr i{transition-delay:.5s}
-.bar b{font:700 15px/1 var(--sans);color:var(--yellow);min-width:70px;text-align:right}
-@media(max-width:620px){.bar{grid-template-columns:1fr auto}.bar .tr{grid-column:1/-1;order:3}}
+/* Fotos */
+.fotos{padding-block:var(--aire);background:#fff}
+.mosaico{display:grid;grid-template-columns:2.35fr 1fr;grid-template-rows:repeat(3,clamp(150px,15.5vw,270px));gap:10px;margin-top:clamp(30px,4vw,56px)}
+.mosaico button{border:0;padding:0;cursor:zoom-in;overflow:hidden;background:#cfe6f7;border-radius:4px}
+.mosaico button:first-child{grid-row:1/4}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.mosaico button:hover img{transform:scale(1.03)}
+.visor{border:0;margin:auto;background:none;max-width:min(94vw,1240px);width:100%;color:#fff}
+.visor::backdrop{background:#04102af2}
+.visor img{width:100%;max-height:78vh;object-fit:contain}
+.visor div{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:14px}
+.visor p{text-align:center;margin-top:12px;font-weight:600}
+.visor button{min-width:48px;min-height:48px;padding:0 18px;border-radius:99px;border:0;background:#fff;color:var(--ink);font-weight:700;cursor:pointer}
 
-/* PREGUNTAS */
-.faq{background:var(--sky2);padding:clamp(80px,10vw,150px) var(--pad)}
-.faq .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(30px,6vw,100px)}
-.faq .h2{margin-top:18px}
-details{border-top:1.5px solid #0a254026;padding:22px 0}
-details:last-child{border-bottom:1.5px solid #0a254026}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font:700 clamp(17px,1.6vw,22px)/1.25 var(--sans);letter-spacing:-.015em}
+/* Ubicación: la calle a escala */
+.donde{background:var(--cielo);padding-block:var(--aire)}
+.via{position:relative;height:300px;margin:clamp(40px,5vw,70px) 0 clamp(40px,5vw,70px)}
+.via::before{content:"";position:absolute;left:0;right:0;top:50%;height:26px;translate:0 -50%;border-radius:20px;background:repeating-linear-gradient(90deg,#fff 0 22px,#0000 22px 44px) 0 50%/100% 3px no-repeat,var(--noche)}
+.via li{list-style:none;position:absolute;left:calc(var(--k)*92%);top:50%;width:0}
+.via li::before{content:"";position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;background:var(--sol);border:6px solid #fff;box-shadow:0 0 0 3px var(--noche)}
+.via li span{position:absolute;left:-17px;bottom:40px;white-space:nowrap;font-weight:650;line-height:1.25}
+.via li b{display:block;font:400 30px/1.05 var(--rot)}
+.via li:nth-child(odd) span{bottom:auto;top:40px}
+.via li:nth-child(n+4) span{text-align:left}
+.via .aqui::before{background:var(--guinda)}
+.llegar{display:grid;grid-template-columns:1fr 1.5fr;background:#fff;min-height:440px}
+.llegar .txt{padding:clamp(28px,3.4vw,56px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px}
+.llegar address{font:400 clamp(25px,2.1vw,36px)/1.18 var(--rot)}
+.mapa{position:relative;min-height:340px;background:#dcebf5}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* Preguntas */
+.faq{padding-block:var(--aire);background:#fff}
+.faq .in{display:grid;grid-template-columns:1fr 1.5fr;gap:30px clamp(30px,6vw,110px)}
+details{border-bottom:2px solid var(--ink)}details:first-child{border-top:2px solid var(--ink)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-weight:700;font-size:clamp(18px,1.4vw,23px);line-height:1.25}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid #0a254055;display:grid;place-items:center;font-size:20px;line-height:1;transition:transform .4s var(--ease),background .3s}
-details[open] summary::after{transform:rotate(45deg);background:var(--yellow);border-color:var(--yellow)}
-details p{margin-top:14px;max-width:560px;font:500 16px/1.6 var(--sans);opacity:.78}
-@media(max-width:820px){.faq .wrap{grid-template-columns:1fr}}
+summary svg{width:26px;height:26px;transition:transform .3s var(--ease);color:var(--pared)}
+details[open] summary svg{transform:rotate(45deg)}
+details p{padding:0 40px 24px 0;max-width:62ch}
 
-/* RESERVA */
-.book{background:linear-gradient(180deg,var(--sky2),var(--sky3));padding:clamp(90px,12vw,190px) var(--pad);text-align:center}
-.book .h2{font-size:clamp(40px,7vw,112px);line-height:.96}
-.book .sub{margin:20px auto 0;font:500 clamp(15px,1.4vw,19px)/1.5 var(--sans);opacity:.72;max-width:520px}
+/* Reserva */
+.book{position:relative;overflow:hidden;color:#fff;padding:var(--aire) var(--pad);text-align:center;background:radial-gradient(60% 55% at 50% 38%,#1b4f9a 0%,#0c2a5a 45%,#050f24 100%)}
+.book h2{color:#fff}.book .bajada{margin-inline:auto;color:#dcebff}
+
+/* Pie */
+footer{background:#050f24;color:#dbe8fa;padding-top:clamp(40px,5vw,80px)}
+.pie{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px 60px}
+.pie h3{font:400 23px/1.1 var(--rot);color:#fff;margin-bottom:12px}
+.pie a{display:block;padding:6px 0}.pie a:hover{color:var(--sol)}
+.letrero{margin-top:clamp(40px,5vw,80px);background:var(--pared);border-bottom:clamp(18px,3vw,46px) solid var(--guinda);color:#fff;display:flex;justify-content:center;padding:clamp(26px,4vw,64px) 10px}
+.letrero .marca{font-size:clamp(38px,9.6vw,184px)}.letrero .marca svg{color:var(--sol)}
+
+.fab{position:fixed;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:150;display:flex;gap:10px;opacity:0;transform:translateY(20px);transition:opacity .4s,transform .4s var(--ease);pointer-events:none}
+.fab.on{opacity:1;transform:none;pointer-events:auto}
+.fab a{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 20px;border-radius:99px;font:700 15px/1 var(--sans);box-shadow:0 12px 26px -12px #04122ccc}
+.fab .wa{background:#ff9d2e;color:var(--ink)}.fab .tel{background:#fff;color:var(--ink)}.fab .ico{font-size:19px}
+
+@media(max-width:1100px){.planta{grid-template-columns:1fr 1fr}.serv,.resta{grid-template-columns:1fr}.serv .foto{min-height:52vw}.resta .txt,.serv .txt{padding-inline:var(--pad)}}
+@media(max-width:1100px){.via{height:auto;padding-left:0;display:grid;gap:26px}.via::before{left:4px;right:auto;top:0;bottom:0;height:auto;width:26px;translate:0;background:repeating-linear-gradient(#fff 0 16px,#0000 16px 32px) 50% 0/3px 100% no-repeat,var(--noche)}.via li{position:relative;left:0;top:0;width:auto;padding-left:62px;min-height:48px}.via li::before{left:0;top:5px}.via li span,.via li:nth-child(odd) span{position:static;white-space:normal;display:block}.llegar{grid-template-columns:1fr}}
+@media(max-width:760px){.cabeza,.faq .in,.grupos{grid-template-columns:1fr}
+.zocalo dl{grid-template-columns:1fr 1fr}.zocalo dt{font-size:15px}
+.planta{grid-template-columns:1fr}.cuarto{display:grid;grid-template-columns:42% 1fr;column-gap:20px;align-items:start}.cuarto svg{grid-row:1/4}.cuarto h3{margin-top:0}.cuarto p{min-height:0}.cuarto .precio{margin:8px 0 0}.cuarto .ir{grid-column:1/-1;margin-top:18px}
+.mosaico{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:44vw}.mosaico button:first-child,.mosaico button:last-child{grid-column:1/-1;grid-row:auto}.mosaico button:first-child{height:66vw}.mosaico{grid-auto-rows:auto}.mosaico button:nth-child(2),.mosaico button:nth-child(3){height:42vw}.mosaico button:last-child{height:56vw}.fab .tel{width:50px;padding:0;justify-content:center;font-size:0}
+.hero{min-height:680px}.calle{translate:-61% 0}.dicho{top:84px;text-align:center}.dicho .fila{justify-content:center}.dicho h1{margin-inline:auto}.dicho p{margin-inline:auto}.reloj{bottom:14px;padding:12px 16px 6px}.reloj output{font-size:20px}
+.pie{grid-template-columns:1fr 1fr}.pie>:first-child{grid-column:1/-1}.llegar .txt{align-items:center;text-align:center}footer{padding-bottom:0}}
+
+@media(max-width:350px){.top .marca{font-size:19px}.top .btn{padding:0 16px}}
+
+/* Formulario azul noche (igual al de la versión anterior) */
 .form{margin:clamp(34px,4vw,56px) auto 0;max-width:900px;display:grid;grid-template-columns:1fr 1fr .8fr 1.15fr auto;gap:10px;background:#fff;border-radius:20px;padding:12px;box-shadow:0 34px 70px -34px #0a254066;text-align:left}
 .form label{min-width:0;display:flex;flex-direction:column;gap:6px;padding:10px 14px;border-radius:12px;font:700 10px/1 var(--sans);letter-spacing:.14em;transition:background .3s}
 .form label:focus-within{background:#ffc21a26}
@@ -223,13 +198,6 @@ details p{margin-top:14px;max-width:560px;font:500 16px/1.6 var(--sans);opacity:
 .form button:hover{transform:translateY(-2px);background:var(--yellow)}
 .resumen{margin-top:18px;font:700 14px/1.4 var(--sans);color:#a63f08;min-height:20px}
 @media(max-width:900px){.form{grid-template-columns:1fr 1fr}.form button{grid-column:1/-1}}
-/* Reservar con estilo vidrio luminoso sobre azul noche */
-.book{position:relative;overflow:hidden;color:#fff;background:radial-gradient(60% 55% at 50% 38%,#1b4f9a 0%,#0c2a5a 45%,#050f24 100%)}
-.book::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 30% at 82% 78%,#2f8fe055,transparent 70%),radial-gradient(30% 25% at 12% 20%,#5db4ee33,transparent 70%);pointer-events:none}
-.book>*{position:relative}
-.book .h2{color:#fff;text-shadow:0 0 40px #5db4ee66}
-.book .h2 em{color:transparent;-webkit-text-stroke:1.6px #cfe9ff;text-shadow:0 0 28px #5db4eeaa;font-style:italic}
-.book .sub{color:#dcebff;opacity:.8}
 .form{color-scheme:dark;background:linear-gradient(180deg,#ffffff1c,#ffffff08);border:1.5px solid #ffffffb3;box-shadow:0 0 0 6px #ffffff0d,0 0 38px #7cc3ff55,inset 0 0 30px #ffffff12;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:30px;padding:14px;gap:12px}
 .form{grid-template-columns:1fr 1fr;max-width:940px;gap:22px 24px;padding:22px}
 .form button[type=submit]{grid-column:1/-1;min-height:72px;font-size:17px}
@@ -250,8 +218,7 @@ details p{margin-top:14px;max-width:560px;font:500 16px/1.6 var(--sans);opacity:
 .gc input[type=range]::-moz-range-track{height:31px;border-radius:99px;border:1.5px solid #ffffffb3;background:linear-gradient(90deg,#5db4ee77 var(--p),#ffffff10 var(--p));box-shadow:0 0 14px #7cc3ff55,inset 0 0 10px #ffffff22}
 .gc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-1.5px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#e3f4ff,#5db4ee 50%,#1d5fb0);box-shadow:0 0 16px #9fd8ffcc,0 2px 6px #00000066}
 .gc input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#e3f4ff,#5db4ee 50%,#1d5fb0);box-shadow:0 0 16px #9fd8ffcc,0 2px 6px #00000066}
-.gc input[type=range]:focus-visible,.sw:focus-visible{outline:2px solid #fff;outline-offset:3px}
-/* Interruptor Habitación / Suite */
+.gc input[type=range]:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .rt{flex:1;min-height:204px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
 .ro{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:26px;border:1.5px solid #ffffffaa;background:linear-gradient(180deg,#07142e,#0b1f44);box-shadow:0 0 18px #5db4ee44,inset 0 0 18px #5db4ee22;color:#8fb6e4;cursor:pointer;text-align:center;transition:background .4s,color .4s,box-shadow .4s,transform .3s var(--ease)}
 .ro b{font:800 clamp(18px,1.7vw,24px)/1.1 var(--apple);letter-spacing:-.02em}
@@ -260,14 +227,6 @@ details p{margin-top:14px;max-width:560px;font:500 16px/1.6 var(--sans);opacity:
 .ro:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .ro[aria-checked=true]{background:radial-gradient(120% 140% at 30% 0%,#fff,#bfe0ff 55%,#7cc3ff);color:#0a2540;border-color:#fff;box-shadow:0 0 30px #9fd8ffcc,0 8px 18px #00000055}
 .ro[aria-checked=true] small{color:#0a2540}
-.form .sw:hover{transform:none;background:linear-gradient(180deg,#07142e,#0b1f44)}
-.form .sw{position:relative;flex:1;min-height:204px;border-radius:99px;border:1.5px solid #ffffffcc;background:linear-gradient(180deg,#07142e,#0b1f44);box-shadow:0 0 0 4px #ffffff10,0 0 34px #5db4ee88,inset 0 0 26px #5db4ee33;cursor:pointer;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0;overflow:hidden;font:inherit;transition:box-shadow .5s}
-.form .sw .knob{position:absolute;top:8px;bottom:8px;left:8px;width:calc(50% - 8px);border-radius:99px;background:radial-gradient(120% 140% at 30% 0%,#ffffff,#bfe0ff 55%,#7cc3ff);box-shadow:0 0 30px #9fd8ffcc,0 8px 18px #00000066,inset 0 0 0 1px #fff;transition:transform .55s cubic-bezier(.5,1.4,.4,1)}
-.form .sw[aria-checked=true] .knob{transform:translateX(100%)}
-.form .sw[aria-checked=true]{box-shadow:0 0 0 4px #ffffff10,0 0 52px #7cc3ffcc,inset 0 0 30px #5db4ee55}
-.form .sw .o{position:relative;z-index:1;font:800 clamp(20px,2vw,28px)/1 var(--apple);letter-spacing:-.02em;text-align:center;color:#8fb6e4;transition:color .4s}
-.sw[aria-checked=false] .o1,.form .sw[aria-checked=true] .o2{color:#0a2540}
-.book .resumen{white-space:pre-line;line-height:1.7;font-size:16px}
 .gv.tall,.gv.cal{min-height:250px}
 .gv.cal{flex-direction:row;align-items:center;gap:16px}
 .gt{display:flex;flex-direction:column;gap:4px;flex:1 1 0;min-width:0;position:relative}
@@ -296,158 +255,14 @@ details p{margin-top:14px;max-width:560px;font:500 16px/1.6 var(--sans);opacity:
 @media(max-width:700px){.form{grid-template-columns:1fr;padding:16px;gap:16px}.gv{min-height:0;padding:14px 18px}.gv.cal{flex-direction:column;align-items:stretch}.mc{flex:none}.gv.tall{min-height:0}.gv b{font-size:56px}.rt{min-height:176px}.ro{border-radius:20px}.gh{font-size:12px}.gc{gap:8px}}
 .form button{color:#0a2540;border-radius:18px;background:radial-gradient(120% 140% at 30% 0%,#ffffff,#bfe0ff 55%,#7cc3ff);box-shadow:0 0 28px #7cc3ff99,inset 0 0 0 1px #fff}
 .form button:hover{background:radial-gradient(120% 140% at 30% 0%,#fff,#e6f3ff 55%,#a9d6ff)}
-.book .resumen{color:#dcebff}
-
-
-/* PIE */
-footer{background:var(--navy3);color:var(--cream);padding:clamp(56px,7vw,100px) var(--pad) 0;overflow:hidden}
-.fcols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px;font:500 14px/1.75 var(--sans)}
-.fcols h4{font:700 11px/1 var(--sans);letter-spacing:.2em;color:var(--yellow);margin-bottom:16px}
-.fcols a{display:block;opacity:.82;transition:opacity .3s,transform .3s}.fcols a:hover{opacity:1;transform:translateX(4px)}
-.giant{font:800 clamp(34px,11.4vw,240px)/.82 var(--sans);letter-spacing:-.065em;margin:clamp(40px,6vw,90px) 0 -.12em;white-space:nowrap;text-align:center;background:linear-gradient(180deg,#fff9ef 20%,#fff9ef22);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-@media(max-width:760px){.fcols{grid-template-columns:1fr 1fr}}
-
-/* Botones flotantes */
-.fab{position:fixed;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:150;display:flex;gap:10px;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .6s var(--ease);pointer-events:none}
-.fab.on{opacity:1;transform:none;pointer-events:auto}
-.fab a{display:inline-flex;align-items:center;gap:9px;padding:14px 20px;border-radius:99px;font:700 13px/1 var(--sans);box-shadow:0 16px 34px -14px #0a254099;transition:transform .4s var(--ease)}
-.fab a:hover{transform:translateY(-3px)}
-.fab .wa{background:var(--orange);color:var(--ink)}
-.fab .tel{background:var(--navy);color:var(--cream)}
-.fab .ico{font-size:17px}
-@media(max-width:560px){.fab .tel span{display:none}}
-
-/* Portada guiada por el scroll desde CSS: va por la tarjeta gráfica y no se traba */
-@supports (animation-timeline:scroll()){
-html.sd .h-copy,html.sd .arch,html.sd .sun,html.sd .cue{animation-fill-mode:both;animation-timing-function:linear;animation-timeline:scroll(root block);animation-range:0px 120vh}
-html.sd .h-copy{animation-name:k-copy}
-html.sd .arch{animation-name:k-arch}
-html.sd .sun{animation-name:k-sun}
-html.sd .cue{animation-name:k-cue}
-html.sd .progress{animation:k-prog linear both;animation-timeline:scroll(root block);will-change:transform}
-
-@keyframes k-prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes k-lit{from{opacity:.16}to{opacity:1}}
-@keyframes k-copy{0%{transform:translate3d(0,0,0);opacity:1;animation-timing-function:cubic-bezier(.65,0,.35,1)}35%,100%{transform:translate3d(0,-24vh,0);opacity:0}}
-@keyframes k-arch{0%{transform:translate3d(-50%,8vh,0) scale(var(--s0));animation-timing-function:cubic-bezier(.65,0,.35,1)}
-70%,100%{transform:translate3d(-50%,var(--ty),0) scale(1)}}
-@keyframes k-sun{0%{transform:translate3d(-50%,-10%,0) scale(1)}100%{transform:translate3d(-50%,-55%,0) scale(1.45)}}
-@keyframes k-cue{0%{opacity:.6}8%,100%{opacity:0}}
-}
-
-/* Entrada de la portada al cargar la página */
-@media (prefers-reduced-motion:no-preference){
-.ld{animation:ld-up 1s var(--ease) var(--d,0s) backwards}
-.h-copy p.ld,.h-copy .eyebrow.ld{animation-name:ld-up}
-.ld-top{animation:ld-down .9s var(--ease) .05s backwards}
-
-@keyframes ld-up{from{opacity:0;transform:translate3d(0,34px,0)}}
-@keyframes ld-down{from{opacity:0;transform:translate3d(0,-18px,0)}}
-@keyframes ld-img{from{opacity:0;transform:translate3d(0,7vh,0)}}
-}
-.h-copy .split .ln:nth-child(1)>span{transition-delay:.25s}.h-copy .split .ln:nth-child(2)>span{transition-delay:.4s}.h-copy .split .ln:nth-child(3)>span{transition-delay:.55s}
-
-
-/* Solecito que asoma detrás de la foto */
-.sundisc{position:absolute;left:50%;top:0;width:clamp(86px,10.5vw,190px);aspect-ratio:1;z-index:-1;pointer-events:none}
-.sundisc .orb{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff6c2 0,#ffd54a 42%,#ffb02e 78%,#ff9a1f 100%);box-shadow:0 0 0 clamp(5px,.7vw,12px) #ffd54a40,0 0 clamp(26px,4vw,70px) #ffc21acc}
-.sundisc .rays{position:absolute;inset:-52%;border-radius:50%;background:repeating-conic-gradient(from 0deg,#ffc21aa6 0 5deg,#ffc21a00 5deg 22.5deg);-webkit-mask:radial-gradient(circle,#0000 0 31%,#000 33% 44%,#0000 70%);mask:radial-gradient(circle,#0000 0 31%,#000 33% 44%,#0000 70%)}
-@media (prefers-reduced-motion:no-preference){.sundisc .rays{animation:rays-spin 40s linear infinite}@keyframes rays-spin{to{transform:rotate(360deg)}}}
-/* El sol sale solo (con tiempo, no con el scroll) cuando llegas a la foto */
-.sundisc{transform:translate(-50%,64%);transition:transform 1.5s cubic-bezier(.2,.9,.25,1.12)}
-.arch.up .sundisc{transform:translate(-50%,-60%)}
-@media (prefers-reduced-motion:reduce){.sundisc{transition:none}}
-
-
-/* Tipografía estilo Apple (SF en iPhone/Mac, Inter en el resto) solo en: números, Servicios y lista de habitaciones */
-:root{--apple:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,"Segoe UI",sans-serif}
-.stat b,.stat p,.ap,.room .name{font-family:var(--apple)}
-.ap em{font-style:normal;font-weight:inherit}
-.room .name .h24{display:inline-block;vertical-align:middle;margin-left:.35em;padding:.42em .85em;border-radius:99px;font:800 clamp(12px,1.25vw,20px)/1 var(--sans);letter-spacing:.12em;color:var(--ink);background:linear-gradient(100deg,var(--yellow),var(--orange));box-shadow:0 0 0 4px #ffc21a33,0 10px 30px -8px #ff8a1fcc;transform:translateY(-.15em)}
-.room .meta .tp{display:block;margin:0 0 8px;font:700 14px/1.55 var(--sans);color:#fff9ef;letter-spacing:.01em}
-.room .meta p{max-width:300px}
-/* tarifas: tarjetas de habitaciones */
-.tarifas{padding-top:0}
-.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,24px)}
-.tcard{position:relative;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;cursor:pointer;border:1.5px solid #ffffff55;background:linear-gradient(160deg,#ffffff1f,#ffffff08);box-shadow:0 0 22px #5db4ee33,inset 0 0 18px #ffffff10;transition:transform .5s var(--ease),box-shadow .5s,border-color .4s}
-.tcard:hover{transform:translateY(-8px);border-color:#ffffffbb;box-shadow:0 0 34px #7cc3ff66,0 30px 50px -30px #000a,inset 0 0 18px #ffffff18}
-.tcard:focus-visible{outline:2px solid #fff;outline-offset:4px}
-.tpic{aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#34b5d8,#0f5476)}
-.tpic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
-.tcard:hover .tpic img{transform:scale(1.06)}
-.tpic .ph{height:100%;display:grid;place-content:center;justify-items:center;text-align:center;background:linear-gradient(135deg,#ffb300,#7a3a1a)}
-.tcard:nth-child(2) .ph{background:linear-gradient(135deg,#34b5d8,#0f5476)}
-.tcard:nth-child(4) .ph{background:linear-gradient(135deg,#ff8a5c,#8a2a3c)}
-.tpic .ph svg{width:44px;height:44px;stroke:#fff;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
-.tpic .ph span{margin-top:10px;font:700 10px/1 var(--sans);letter-spacing:.16em;opacity:.85}
-.tbody{display:flex;flex-direction:column;gap:6px;padding:22px 22px 24px;flex:1}
-.tbody h3{font:800 clamp(20px,1.7vw,26px)/1.15 var(--apple);letter-spacing:-.02em}
-.tbody p{font:500 15px/1.4 var(--sans);opacity:.75}
-.tprice{margin-top:auto;padding-top:16px;display:flex;align-items:baseline;gap:8px}
-.tprice b{font:800 clamp(34px,3.2vw,48px)/1 var(--apple);letter-spacing:-.03em;color:var(--yellow)}
-.tprice small{font:700 13px/1 var(--sans);letter-spacing:.12em;opacity:.75}
-.tgo{margin-top:10px;font:700 15px/1 var(--sans);color:#fff9ef;display:inline-flex;align-items:center;gap:8px}
-.tgo i{font-style:normal;display:inline-block;transition:transform .4s var(--ease)}
-.tcard:hover .tgo i{transform:translateX(6px)}
-.tnote{margin-top:22px;font:600 16px/1.45 var(--sans);color:#a9cdf2}
-.tnote a{color:#a9cdf2;text-decoration:underline;text-decoration-color:#a9cdf266;text-underline-offset:5px;transition:color .3s}
-.tnote a:hover{color:#fff}
-@media(max-width:1100px){.tgrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.tgrid{grid-template-columns:1fr}.tnote{text-align:center}}
-.room .name{letter-spacing:-.045em}
-
-/* Destello de luz que recorre el borde de los botones de reservar y WhatsApp */
+.resumen{color:#dcebff;white-space:pre-line;line-height:1.7;font-size:16px}.resumen a{text-decoration:underline;font-weight:800}
 @property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
-@media (prefers-reduced-motion:no-preference){
 .glint{position:relative}
 .glint::before,.glint::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;pointer-events:none;background:conic-gradient(from var(--ang),#7f9ab88c 0deg,#3a6bff 40deg,#25c8ff 90deg,#ffe14a 140deg,#ffa63d 185deg,#ff3d3d 230deg,#ff3dc8 262deg,#ffffff 285deg,#7f9ab88c 300deg,#7f9ab88c 360deg);animation:glint-spin 3.4s linear infinite}
 .glint::before{padding:2px;inset:-2px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .glint::after{inset:-5px;padding:5px;filter:blur(4px);opacity:.75;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 @keyframes glint-spin{to{--ang:360deg}}
-}
-/* La pausa: la foto se ilumina, aparece la frase y pasan destellos y pájaros */
-.arch .dim,.arch .warm{position:absolute;inset:0;border-radius:24px;pointer-events:none;transition:opacity 1.8s ease}
-.arch .dim{background:linear-gradient(180deg,#0f2a4a66,#0f2a4a38);opacity:1}
-.arch .warm{background:radial-gradient(ellipse 70% 55% at 50% 0%,#ffd54acc,#ffb02e55 45%,#ffb02e00 78%);opacity:0;mix-blend-mode:soft-light}
-.arch.up .dim{opacity:0}.arch.up .warm{opacity:1}
-.arch .tag{position:absolute;left:0;right:0;bottom:7%;z-index:3;margin:0;padding:0 4%;text-align:center;font:700 clamp(26px,4.3vw,78px)/1.05 "Caveat","Segoe Script",cursive;letter-spacing:0;color:var(--navy);pointer-events:none}
-.arch .tag .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.22em .3em .2em .12em;margin:-.22em -.3em -.2em -.12em}
-.arch .tag .w>span{display:inline-block;transform:translateY(115%);transition:transform .8s var(--ease)}
-.arch.up2 .tag .w>span{transform:none}
-.arch.up2 .tag .w:nth-child(1)>span{transition-delay:.3s}.arch.up2 .tag .w:nth-child(2)>span{transition-delay:.38s}.arch.up2 .tag .w:nth-child(3)>span{transition-delay:.46s}.arch.up2 .tag .w:nth-child(4)>span{transition-delay:.54s}.arch.up2 .tag .w:nth-child(5)>span{transition-delay:.62s}.arch.up2 .tag .w:nth-child(6)>span{transition-delay:.7s}.arch.up2 .tag .w:nth-child(7)>span{transition-delay:.78s}
-.arch .fx{position:absolute;left:50%;top:0;width:0;height:0;pointer-events:none}
-.arch .sp{position:absolute;width:clamp(12px,1.5vw,26px);aspect-ratio:1;opacity:0;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 4px #ffd54a)}
-.arch .s1{left:-10vw;top:-6vw}.arch .s2{left:9vw;top:-7vw}.arch .s3{left:-5vw;top:-9vw;scale:.8}.arch .s4{left:5vw;top:-3.5vw}.arch .s5{left:-14vw;top:-3vw;scale:.8}.arch .s6{left:13vw;top:-8vw;scale:.8}
-.arch .bird{position:absolute;max-width:none;height:auto;left:0;top:-8.5vw;width:clamp(18px,2.2vw,38px);fill:none;stroke:var(--navy2);stroke-width:2;stroke-linecap:round;opacity:0}
-.arch .b2{top:-5.5vw;width:clamp(14px,1.7vw,30px)}.arch .b3{top:-10vw;width:clamp(12px,1.5vw,26px)}
-@media (prefers-reduced-motion:no-preference){
-.arch.up .sp{animation:tw 2.6s ease-in-out infinite}
-.arch .s2{animation-delay:.5s!important}.arch .s3{animation-delay:1s!important}.arch .s4{animation-delay:1.5s!important}.arch .s5{animation-delay:.8s!important}.arch .s6{animation-delay:1.8s!important}
-@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
-.arch.up .bird{animation:fly 9s linear 1s forwards,flap .5s ease-in-out infinite alternate}
-.arch.up .b2{animation-delay:1.8s,0s}.arch.up .b3{animation-delay:2.5s,.15s}
-@keyframes fly{0%{opacity:0;transform:translate3d(-62vw,6vw,0)}8%{opacity:1}92%{opacity:1}100%{opacity:0;transform:translate3d(62vw,-4vw,0)}}
-@keyframes flap{to{scale:1 .55}}
-}
-@media (prefers-reduced-motion:reduce){.arch .tag .w>span{transform:none}.arch .dim{opacity:0}.arch .warm{opacity:1}}
-@media(max-width:760px){.arch .tag{bottom:5%;font-size:clamp(24px,7.4vw,40px)}.arch .s1{left:-22vw}.arch .s2{left:20vw}.arch .s5{left:-30vw}.arch .s6{left:28vw}}
-/* Sol que sale desde abajo y nubes que se deslizan al cargar */
-@media (prefers-reduced-motion:no-preference){
-.sun{animation:sun-in 1.9s var(--ease) .1s backwards}
-.clouds{animation:cl-in 2.2s var(--ease) backwards}
-@supports (animation-timeline:scroll()){
-html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-timing-function:linear,var(--ease);animation-delay:0s,.1s;animation-fill-mode:both,backwards;animation-timeline:scroll(root block),auto;animation-range:0px 120vh,normal}
-}
-@keyframes sun-in{from{translate:0 26vh;opacity:0}}
-@keyframes cl-in{from{opacity:0;transform:translate3d(-6vw,0,0)}}
-}
-/* Viento de bienvenida (ver viento.js) */
-.viento,.vapor{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-.viento{z-index:150}
-.vapor{z-index:149;overflow:hidden}
-.vapor i{position:absolute;border-radius:50%;background:radial-gradient(circle,#2f8fe0a6,#2f8fe000 66%);opacity:0;will-change:transform,opacity;animation:vapor var(--t,5s) ease-out var(--w,.6s) both}
-@keyframes vapor{0%{opacity:0;transform:translate(0,0) scale(.5)}25%{opacity:var(--o,.3)}100%{opacity:0;transform:translate(var(--dx,60px),-62vh) scale(1.7)}}
-@media(prefers-reduced-motion:reduce){.rv,.split .ln>span{opacity:1;transform:none;transition:none}.logo i,.cue i{animation:none}.lead span{opacity:1}.bar .tr i{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -467,133 +282,58 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5l1.2-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .7c-1-.4-1.9-1.300-2.300-2.300l.7-1-1-2z"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
 </svg>
-<div class="progress" id="prog"></div>
-<div class="demo">VISTA PREVIA · DATOS DE SITIOS DE VIAJES, POR CONFIRMAR</div>
-
-<header class="top ld-top" id="top">
-  <a class="logo" href="#"><i></i>TIERRA DEL SOL</a>
-  <nav class="nav"><a href="#hotel">El hotel</a><a href="#servicios">Servicios</a><a href="#cerca">Ubicación</a><a href="#faq">Preguntas</a></nav>
-  <a class="pill glint" href="#reservar">Reservar</a>
+<div class="demo">Vista previa: datos por confirmar</div>
+<header class="top" id="top">
+  <a class="marca" href="#hero" aria-label="Hotel Tierra del Sol, inicio"><span aria-hidden="true">Tierra del S</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(0.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(30.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(60.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(90.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(120.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(150.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(180.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(210.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(240.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(270.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(300.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(330.0 50 50)"/><circle cx="50" cy="50" r="28" fill="currentColor"/></svg><span aria-hidden="true">l</span></a>
+  <nav class="nav" aria-label="Secciones"><a href="#habitaciones">Habitaciones</a><a href="#servicios">Servicios</a><a href="#fotos">Fotos</a><a href="#cerca">Ubicación</a><a href="#faq">Preguntas</a></nav>
+  <a class="btn glint" href="#reservar">Reservar</a>
 </header>
-
+<main>
 <section class="hero" id="hero">
-  <div class="stick">
-    <div class="sun" id="sun"></div>
-    <div class="clouds"><svg class="cl c1" viewBox="0 0 4000 460" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="lb" cx=".38" cy=".28" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fbfcfe"/><stop offset=".85" stop-color="#eef2f8"/><stop offset="1" stop-color="#e4ebf4"/></radialGradient><filter id="fc1" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="3.2"/></filter><g id="sc1"><ellipse cx="250" cy="300" rx="115" ry="10" fill="#c4d3e6" opacity=".3"/><ellipse cx="165" cy="265" rx="43" ry="38" fill="url(#lb)"/><ellipse cx="340" cy="268" rx="41" ry="36" fill="url(#lb)"/><ellipse cx="215" cy="230" rx="56" ry="51" fill="url(#lb)"/><ellipse cx="292" cy="218" rx="67" ry="60" fill="url(#lb)"/><ellipse cx="250" cy="262" rx="76" ry="56" fill="url(#lb)"/><ellipse cx="245" cy="275" rx="109" ry="31" fill="url(#lb)"/><ellipse cx="1000" cy="244" rx="101" ry="9" fill="#c4d3e6" opacity=".3"/><ellipse cx="925" cy="213" rx="36" ry="32" fill="url(#lb)"/><ellipse cx="1079" cy="215" rx="35" ry="31" fill="url(#lb)"/><ellipse cx="969" cy="182" rx="50" ry="46" fill="url(#lb)"/><ellipse cx="1037" cy="171" rx="58" ry="51" fill="url(#lb)"/><ellipse cx="1000" cy="211" rx="68" ry="50" fill="url(#lb)"/><ellipse cx="996" cy="222" rx="90" ry="26" fill="url(#lb)"/><ellipse cx="1750" cy="322" rx="120" ry="10" fill="#c4d3e6" opacity=".3"/><ellipse cx="1662" cy="286" rx="44" ry="39" fill="url(#lb)"/><ellipse cx="1844" cy="288" rx="41" ry="36" fill="url(#lb)"/><ellipse cx="1714" cy="249" rx="57" ry="52" fill="url(#lb)"/><ellipse cx="1794" cy="236" rx="68" ry="60" fill="url(#lb)"/><ellipse cx="1750" cy="283" rx="75" ry="55" fill="url(#lb)"/><ellipse cx="1745" cy="296" rx="107" ry="30" fill="url(#lb)"/></g></defs><g filter="url(#fc1)" opacity="0.92"><use href="#sc1"/><use href="#sc1" x="2000"/></g></svg><svg class="cl c2" viewBox="0 0 4000 460" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="lb" cx=".38" cy=".28" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fbfcfe"/><stop offset=".85" stop-color="#eef2f8"/><stop offset="1" stop-color="#e4ebf4"/></radialGradient><filter id="fc2" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="3.2"/></filter><g id="sc2"><ellipse cx="650" cy="360" rx="138" ry="12" fill="#c4d3e6" opacity=".3"/><ellipse cx="548" cy="318" rx="50" ry="44" fill="url(#lb)"/><ellipse cx="758" cy="321" rx="50" ry="44" fill="url(#lb)"/><ellipse cx="608" cy="276" rx="64" ry="58" fill="url(#lb)"/><ellipse cx="701" cy="261" rx="79" ry="70" fill="url(#lb)"/><ellipse cx="650" cy="315" rx="87" ry="64" fill="url(#lb)"/><ellipse cx="644" cy="330" rx="123" ry="35" fill="url(#lb)"/><ellipse cx="1500" cy="346" rx="129" ry="11" fill="#c4d3e6" opacity=".3"/><ellipse cx="1405" cy="307" rx="50" ry="44" fill="url(#lb)"/><ellipse cx="1601" cy="310" rx="44" ry="38" fill="url(#lb)"/><ellipse cx="1461" cy="268" rx="62" ry="57" fill="url(#lb)"/><ellipse cx="1548" cy="254" rx="73" ry="64" fill="url(#lb)"/><ellipse cx="1500" cy="304" rx="84" ry="61" fill="url(#lb)"/><ellipse cx="1494" cy="318" rx="118" ry="34" fill="url(#lb)"/></g></defs><g filter="url(#fc2)" opacity="0.96"><use href="#sc2"/><use href="#sc2" x="2000"/></g></svg><svg class="cl c3" viewBox="0 0 4000 460" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="lb" cx=".38" cy=".28" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fbfcfe"/><stop offset=".85" stop-color="#eef2f8"/><stop offset="1" stop-color="#e4ebf4"/></radialGradient><filter id="fc3" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="3.2"/></filter><g id="sc3"><ellipse cx="1100" cy="378" rx="156" ry="14" fill="#c4d3e6" opacity=".3"/><ellipse cx="984" cy="330" rx="57" ry="50" fill="url(#lb)"/><ellipse cx="1222" cy="334" rx="55" ry="48" fill="url(#lb)"/><ellipse cx="1052" cy="283" rx="76" ry="69" fill="url(#lb)"/><ellipse cx="1158" cy="266" rx="91" ry="80" fill="url(#lb)"/><ellipse cx="1100" cy="327" rx="99" ry="73" fill="url(#lb)"/><ellipse cx="1093" cy="344" rx="140" ry="40" fill="url(#lb)"/><ellipse cx="1900" cy="390" rx="138" ry="12" fill="#c4d3e6" opacity=".3"/><ellipse cx="1798" cy="348" rx="50" ry="44" fill="url(#lb)"/><ellipse cx="2008" cy="351" rx="47" ry="41" fill="url(#lb)"/><ellipse cx="1858" cy="306" rx="67" ry="61" fill="url(#lb)"/><ellipse cx="1951" cy="291" rx="76" ry="67" fill="url(#lb)"/><ellipse cx="1900" cy="345" rx="90" ry="66" fill="url(#lb)"/><ellipse cx="1894" cy="360" rx="123" ry="35" fill="url(#lb)"/></g></defs><g filter="url(#fc3)" opacity="1"><use href="#sc3"/><use href="#sc3" x="2000"/></g></svg></div>
-    <div class="h-copy" id="hcopy">
-      <span class="eyebrow ld" style="--d:.1s">CENTRO DE MÉRIDA · YUCATÁN</span>
-      <h1 class="split"><span class="ln"><span>Tu hotel en el</span></span><span class="ln"><span><em>corazón</em></span></span><span class="ln"><span>de Mérida</span></span></h1>
-      <p class="ld" style="--d:.65s">Alberca, estacionamiento y recepción las 24 horas, a 200 metros de la terminal de ADO.</p>
-      <a class="pill big glint ld" style="--d:.85s" href="#reservar">Reservar mi estancia →</a>
-    </div>
-    <div class="arch" id="arch"><div class="sundisc" aria-hidden="true"><i class="rays"></i><i class="orb"></i></div><picture><source media="(max-width:760px)" srcset="assets/portada-foto-movil.webp"><img src="assets/portada-foto.webp" alt="Fachada del Hotel Tierra del Sol en el centro de Mérida" width="1440" height="956"></picture><i class="dim"></i><i class="warm"></i>
-      <p class="tag" aria-hidden="true"><span class="w"><span>Aquí</span></span> <span class="w"><span>amanece</span></span> <span class="w"><span>en</span></span> <span class="w"><span>el</span></span> <span class="w"><span>corazón</span></span> <span class="w"><span>de</span></span> <span class="w"><span>Mérida</span></span></p>
-      <div class="fx" aria-hidden="true"><b class="sp s1"></b><b class="sp s2"></b><b class="sp s3"></b><b class="sp s4"></b><b class="sp s5"></b><b class="sp s6"></b>
-        <svg class="bird b1" viewBox="0 0 28 12"><path d="M1 9 Q7 0 14 8 Q21 0 27 9"/></svg><svg class="bird b2" viewBox="0 0 28 12"><path d="M1 9 Q7 0 14 8 Q21 0 27 9"/></svg><svg class="bird b3" viewBox="0 0 28 12"><path d="M1 9 Q7 0 14 8 Q21 0 27 9"/></svg></div></div>
-    <div class="mist"></div>
-    <div class="cue" id="cue">DESLIZA<i></i></div>
-  </div>
+  <div class="capa ocaso"></div><div class="capa nochec"><i style="left:24.1%;top:7.8%;--t:4px;--o:0.69"></i><i style="left:9.8%;top:3.1%;--t:3px;--o:0.88"></i><i style="left:76.0%;top:14.4%;--t:3px;--o:0.57"></i><i style="left:17.9%;top:7.9%;--t:2px;--o:0.97"></i><i style="left:3.5%;top:37.9%;--t:3px;--o:0.88"></i><i style="left:20.0%;top:19.4%;--t:3px;--o:0.45"></i><i style="left:60.4%;top:39.6%;--t:2px;--o:0.51"></i><i style="left:47.4%;top:7.0%;--t:3px;--o:0.40"></i><i style="left:29.6%;top:41.5%;--t:3px;--o:0.91"></i><i style="left:50.8%;top:25.2%;--t:3px;--o:0.66"></i><i style="left:16.8%;top:19.1%;--t:2px;--o:0.45"></i><i style="left:46.3%;top:57.9%;--t:4px;--o:0.82"></i><i style="left:15.2%;top:39.7%;--t:2px;--o:0.65"></i><i style="left:20.9%;top:37.4%;--t:3px;--o:0.51"></i><i style="left:43.7%;top:35.0%;--t:2px;--o:0.94"></i><i style="left:10.9%;top:5.5%;--t:2px;--o:0.57"></i><i style="left:58.1%;top:50.3%;--t:2px;--o:0.60"></i><i style="left:18.4%;top:27.7%;--t:2px;--o:0.61"></i><i style="left:9.1%;top:56.0%;--t:3px;--o:0.84"></i><i style="left:95.1%;top:3.0%;--t:3px;--o:0.59"></i><i style="left:16.0%;top:38.5%;--t:2px;--o:0.58"></i><i style="left:19.8%;top:26.9%;--t:2px;--o:0.55"></i><i style="left:59.7%;top:10.9%;--t:2px;--o:0.62"></i><i style="left:45.6%;top:22.5%;--t:3px;--o:1.00"></i><i style="left:57.0%;top:26.6%;--t:2px;--o:0.65"></i><i style="left:21.4%;top:5.3%;--t:2px;--o:0.84"></i><i style="left:59.4%;top:56.4%;--t:2px;--o:0.73"></i><i style="left:58.1%;top:20.0%;--t:2px;--o:0.47"></i><i style="left:52.9%;top:45.3%;--t:4px;--o:0.79"></i><i style="left:20.6%;top:13.3%;--t:4px;--o:0.65"></i><i style="left:4.6%;top:25.6%;--t:2px;--o:0.79"></i><i style="left:42.9%;top:14.1%;--t:2px;--o:0.42"></i><i style="left:25.9%;top:15.6%;--t:2px;--o:0.86"></i><i style="left:41.9%;top:16.7%;--t:3px;--o:0.43"></i><i style="left:91.9%;top:33.7%;--t:4px;--o:0.98"></i><i style="left:65.0%;top:50.8%;--t:2px;--o:0.70"></i><i style="left:10.1%;top:13.8%;--t:2px;--o:0.60"></i><i style="left:65.4%;top:46.8%;--t:3px;--o:0.89"></i><i style="left:52.7%;top:38.7%;--t:3px;--o:0.60"></i><i style="left:39.4%;top:29.8%;--t:3px;--o:0.98"></i><i style="left:66.5%;top:4.5%;--t:2px;--o:0.86"></i><i style="left:27.4%;top:50.0%;--t:2px;--o:0.81"></i><i style="left:46.5%;top:28.4%;--t:4px;--o:0.96"></i><i style="left:22.4%;top:2.2%;--t:2px;--o:0.41"></i><i style="left:86.9%;top:8.5%;--t:4px;--o:0.93"></i><i style="left:55.0%;top:51.2%;--t:2px;--o:0.50"></i><i style="left:60.6%;top:47.8%;--t:4px;--o:0.95"></i><i style="left:44.1%;top:6.4%;--t:2px;--o:0.69"></i><i style="left:85.7%;top:36.1%;--t:2px;--o:0.42"></i><i style="left:8.8%;top:51.2%;--t:2px;--o:0.58"></i><i style="left:35.0%;top:6.2%;--t:4px;--o:0.63"></i><i style="left:78.2%;top:19.4%;--t:2px;--o:0.86"></i><i style="left:84.8%;top:24.4%;--t:2px;--o:0.47"></i><i style="left:61.9%;top:51.6%;--t:4px;--o:0.65"></i><i style="left:70.7%;top:26.9%;--t:2px;--o:0.78"></i><i style="left:92.1%;top:28.8%;--t:2px;--o:0.88"></i><i style="left:17.4%;top:51.0%;--t:2px;--o:0.82"></i><i style="left:33.0%;top:50.1%;--t:3px;--o:0.73"></i><i style="left:89.6%;top:41.8%;--t:2px;--o:0.79"></i><i style="left:12.9%;top:8.2%;--t:4px;--o:0.72"></i><i style="left:52.0%;top:25.0%;--t:3px;--o:0.61"></i><i style="left:76.1%;top:57.2%;--t:2px;--o:0.81"></i><i style="left:60.7%;top:19.5%;--t:4px;--o:0.87"></i><i style="left:56.7%;top:54.5%;--t:4px;--o:0.77"></i><i style="left:44.3%;top:9.9%;--t:3px;--o:0.99"></i><i style="left:34.3%;top:26.3%;--t:2px;--o:0.81"></i><i style="left:62.0%;top:18.0%;--t:3px;--o:0.52"></i><i style="left:78.8%;top:39.8%;--t:2px;--o:0.45"></i><i style="left:64.3%;top:52.6%;--t:3px;--o:0.79"></i><i style="left:33.0%;top:18.8%;--t:2px;--o:0.76"></i><i style="left:52.3%;top:44.3%;--t:2px;--o:0.88"></i><i style="left:80.1%;top:55.4%;--t:2px;--o:0.51"></i><i style="left:97.7%;top:39.0%;--t:2px;--o:0.86"></i><i style="left:95.9%;top:8.5%;--t:4px;--o:0.81"></i><i style="left:74.0%;top:36.6%;--t:3px;--o:0.91"></i><i style="left:68.4%;top:51.3%;--t:2px;--o:0.94"></i><i style="left:70.0%;top:19.3%;--t:2px;--o:0.85"></i><i style="left:53.6%;top:31.7%;--t:4px;--o:0.94"></i><i style="left:40.2%;top:24.4%;--t:3px;--o:0.57"></i><i style="left:41.3%;top:2.7%;--t:2px;--o:0.94"></i><i style="left:45.9%;top:33.4%;--t:3px;--o:0.64"></i><i style="left:39.1%;top:3.6%;--t:2px;--o:0.67"></i><i style="left:95.6%;top:37.3%;--t:3px;--o:0.76"></i><i style="left:31.6%;top:7.1%;--t:3px;--o:0.69"></i><i style="left:63.7%;top:28.7%;--t:2px;--o:0.49"></i><i style="left:24.4%;top:18.8%;--t:2px;--o:0.50"></i><i style="left:78.5%;top:40.1%;--t:3px;--o:0.41"></i><i style="left:25.0%;top:44.1%;--t:2px;--o:0.42"></i><i style="left:32.0%;top:8.8%;--t:2px;--o:0.93"></i><i style="left:64.0%;top:36.1%;--t:2px;--o:0.84"></i></div>
+  <div class="astro" aria-hidden="true"><div class="halo"></div><svg viewBox="0 0 100 100"><g class="rayos"><path d="M45 17L50 0L55 17Z" fill="#ffb01f" transform="rotate(0.0 50 50)"/><path d="M45 17L50 0L55 17Z" fill="#ffb01f" transform="rotate(22.5 50 50)"/><path d="M45 17L50 0L55 17Z" fill="#ffb01f" transform="rotate(45.0 50 50)"/><path d="M45 17L50 0L55 17Z" fill="#ffb01f" transform="rotate(67.5 50 50)"/><path d="M45 17L50 0L55 17Z" fill="#ffb01f" transform="rotate(90.0 50 50)"/><path d="M45 17L50 0L55 17Z" fill="#ffb01f" transform="rotate(112.5 50 50)"/><path d="M45 17L50 0L55 17Z" fill="#ffb01f" transform="rotate(135.0 50 50)"/><path d="M45 17L50 0L55 17Z" fill="#ffb01f" transform="rotate(157.5 50 50)"/><path d="M45 17L50 0L55 17Z" fill="#ffb01f" transform="rotate(180.0 50 50)"/><path d="M45 17L50 0L55 17Z" fill="#ffb01f" transform="rotate(202.5 50 50)"/><path d="M45 17L50 0L55 17Z" fill="#ffb01f" transform="rotate(225.0 50 50)"/><path d="M45 17L50 0L55 17Z" fill="#ffb01f" transform="rotate(247.5 50 50)"/><path d="M45 17L50 0L55 17Z" fill="#ffb01f" transform="rotate(270.0 50 50)"/><path d="M45 17L50 0L55 17Z" fill="#ffb01f" transform="rotate(292.5 50 50)"/><path d="M45 17L50 0L55 17Z" fill="#ffb01f" transform="rotate(315.0 50 50)"/><path d="M45 17L50 0L55 17Z" fill="#ffb01f" transform="rotate(337.5 50 50)"/></g><circle cx="50" cy="50" r="31" fill="#ffc933"/><circle cx="43" cy="42" r="19" fill="#ffe07a" opacity=".55"/></svg></div>
+  <div class="astro luna" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#f6f1dc"/><circle cx="38" cy="40" r="8" fill="#e0d9bd"/><circle cx="62" cy="58" r="11" fill="#e0d9bd"/><circle cx="58" cy="30" r="5" fill="#e0d9bd"/></svg></div>
+  <div class="clouds"><svg class="cl c1" viewBox="0 0 4000 460" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="lb" cx=".38" cy=".28" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fbfcfe"/><stop offset=".85" stop-color="#eef2f8"/><stop offset="1" stop-color="#e4ebf4"/></radialGradient><filter id="fc1" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="3.2"/></filter><g id="sc1"><ellipse cx="250" cy="300" rx="115" ry="10" fill="#c4d3e6" opacity=".3"/><ellipse cx="165" cy="265" rx="43" ry="38" fill="url(#lb)"/><ellipse cx="340" cy="268" rx="41" ry="36" fill="url(#lb)"/><ellipse cx="215" cy="230" rx="56" ry="51" fill="url(#lb)"/><ellipse cx="292" cy="218" rx="67" ry="60" fill="url(#lb)"/><ellipse cx="250" cy="262" rx="76" ry="56" fill="url(#lb)"/><ellipse cx="245" cy="275" rx="109" ry="31" fill="url(#lb)"/><ellipse cx="1000" cy="244" rx="101" ry="9" fill="#c4d3e6" opacity=".3"/><ellipse cx="925" cy="213" rx="36" ry="32" fill="url(#lb)"/><ellipse cx="1079" cy="215" rx="35" ry="31" fill="url(#lb)"/><ellipse cx="969" cy="182" rx="50" ry="46" fill="url(#lb)"/><ellipse cx="1037" cy="171" rx="58" ry="51" fill="url(#lb)"/><ellipse cx="1000" cy="211" rx="68" ry="50" fill="url(#lb)"/><ellipse cx="996" cy="222" rx="90" ry="26" fill="url(#lb)"/><ellipse cx="1750" cy="322" rx="120" ry="10" fill="#c4d3e6" opacity=".3"/><ellipse cx="1662" cy="286" rx="44" ry="39" fill="url(#lb)"/><ellipse cx="1844" cy="288" rx="41" ry="36" fill="url(#lb)"/><ellipse cx="1714" cy="249" rx="57" ry="52" fill="url(#lb)"/><ellipse cx="1794" cy="236" rx="68" ry="60" fill="url(#lb)"/><ellipse cx="1750" cy="283" rx="75" ry="55" fill="url(#lb)"/><ellipse cx="1745" cy="296" rx="107" ry="30" fill="url(#lb)"/></g></defs><g filter="url(#fc1)" opacity="0.92"><use href="#sc1"/><use href="#sc1" x="2000"/></g></svg><svg class="cl c2" viewBox="0 0 4000 460" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="lb" cx=".38" cy=".28" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fbfcfe"/><stop offset=".85" stop-color="#eef2f8"/><stop offset="1" stop-color="#e4ebf4"/></radialGradient><filter id="fc2" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="3.2"/></filter><g id="sc2"><ellipse cx="650" cy="360" rx="138" ry="12" fill="#c4d3e6" opacity=".3"/><ellipse cx="548" cy="318" rx="50" ry="44" fill="url(#lb)"/><ellipse cx="758" cy="321" rx="50" ry="44" fill="url(#lb)"/><ellipse cx="608" cy="276" rx="64" ry="58" fill="url(#lb)"/><ellipse cx="701" cy="261" rx="79" ry="70" fill="url(#lb)"/><ellipse cx="650" cy="315" rx="87" ry="64" fill="url(#lb)"/><ellipse cx="644" cy="330" rx="123" ry="35" fill="url(#lb)"/><ellipse cx="1500" cy="346" rx="129" ry="11" fill="#c4d3e6" opacity=".3"/><ellipse cx="1405" cy="307" rx="50" ry="44" fill="url(#lb)"/><ellipse cx="1601" cy="310" rx="44" ry="38" fill="url(#lb)"/><ellipse cx="1461" cy="268" rx="62" ry="57" fill="url(#lb)"/><ellipse cx="1548" cy="254" rx="73" ry="64" fill="url(#lb)"/><ellipse cx="1500" cy="304" rx="84" ry="61" fill="url(#lb)"/><ellipse cx="1494" cy="318" rx="118" ry="34" fill="url(#lb)"/></g></defs><g filter="url(#fc2)" opacity="0.96"><use href="#sc2"/><use href="#sc2" x="2000"/></g></svg><svg class="cl c3" viewBox="0 0 4000 460" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="lb" cx=".38" cy=".28" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fbfcfe"/><stop offset=".85" stop-color="#eef2f8"/><stop offset="1" stop-color="#e4ebf4"/></radialGradient><filter id="fc3" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="3.2"/></filter><g id="sc3"><ellipse cx="1100" cy="378" rx="156" ry="14" fill="#c4d3e6" opacity=".3"/><ellipse cx="984" cy="330" rx="57" ry="50" fill="url(#lb)"/><ellipse cx="1222" cy="334" rx="55" ry="48" fill="url(#lb)"/><ellipse cx="1052" cy="283" rx="76" ry="69" fill="url(#lb)"/><ellipse cx="1158" cy="266" rx="91" ry="80" fill="url(#lb)"/><ellipse cx="1100" cy="327" rx="99" ry="73" fill="url(#lb)"/><ellipse cx="1093" cy="344" rx="140" ry="40" fill="url(#lb)"/><ellipse cx="1900" cy="390" rx="138" ry="12" fill="#c4d3e6" opacity=".3"/><ellipse cx="1798" cy="348" rx="50" ry="44" fill="url(#lb)"/><ellipse cx="2008" cy="351" rx="47" ry="41" fill="url(#lb)"/><ellipse cx="1858" cy="306" rx="67" ry="61" fill="url(#lb)"/><ellipse cx="1951" cy="291" rx="76" ry="67" fill="url(#lb)"/><ellipse cx="1900" cy="345" rx="90" ry="66" fill="url(#lb)"/><ellipse cx="1894" cy="360" rx="123" ry="35" fill="url(#lb)"/></g></defs><g filter="url(#fc3)" opacity="1"><use href="#sc3"/><use href="#sc3" x="2000"/></g></svg></div>
+  <svg class="calle fach" viewBox="0 0 2400 760" role="img" aria-label="Dibujo de la fachada azul del Hotel Tierra del Sol"><circle cx="60" cy="215" r="95" fill="#2f7a4d"/><circle cx="33.4" cy="186.5" r="57.0" fill="#43975f"/><circle cx="170" cy="180" r="110" fill="#2f7a4d"/><circle cx="139.2" cy="147.0" r="66.0" fill="#43975f"/><circle cx="300" cy="215" r="90" fill="#2f7a4d"/><circle cx="274.8" cy="188.0" r="54.0" fill="#43975f"/><circle cx="2080" cy="190" r="110" fill="#2f7a4d"/><circle cx="2049.2" cy="157.0" r="66.0" fill="#43975f"/><circle cx="2210" cy="150" r="130" fill="#2f7a4d"/><circle cx="2173.6" cy="111.0" r="78.0" fill="#43975f"/><circle cx="2340" cy="190" r="110" fill="#2f7a4d"/><circle cx="2309.2" cy="157.0" r="66.0" fill="#43975f"/><rect x="0" y="215" width="1190" height="345" fill="#2b74dc" /><rect x="0" y="205" width="1190" height="20" fill="#fff" /><rect x="0" y="225" width="1190" height="7" fill="#d9e4f2" /><rect x="0" y="492" width="1190" height="68" fill="#7b1f30" /><rect x="0" y="484" width="1190" height="9" fill="#fff" /><g font-family="Caprasimo,Georgia,serif" fill="#fff" stroke="#7b1f30" stroke-width="10" paint-order="stroke" stroke-linejoin="round"><text x="600" y="296" font-size="56" text-anchor="middle" letter-spacing="10">HOTEL</text><text x="826" y="376" font-size="84" text-anchor="end" letter-spacing="3">TIERRA DEL S</text><text x="900" y="376" font-size="84" letter-spacing="3">L</text></g><g transform="translate(829 311) scale(.7)" ><path d="M42 20L50 -2L58 20Z" fill="#ffc21a" transform="rotate(0.0 50 50)"/><path d="M42 20L50 -2L58 20Z" fill="#ffc21a" transform="rotate(30.0 50 50)"/><path d="M42 20L50 -2L58 20Z" fill="#ffc21a" transform="rotate(60.0 50 50)"/><path d="M42 20L50 -2L58 20Z" fill="#ffc21a" transform="rotate(90.0 50 50)"/><path d="M42 20L50 -2L58 20Z" fill="#ffc21a" transform="rotate(120.0 50 50)"/><path d="M42 20L50 -2L58 20Z" fill="#ffc21a" transform="rotate(150.0 50 50)"/><path d="M42 20L50 -2L58 20Z" fill="#ffc21a" transform="rotate(180.0 50 50)"/><path d="M42 20L50 -2L58 20Z" fill="#ffc21a" transform="rotate(210.0 50 50)"/><path d="M42 20L50 -2L58 20Z" fill="#ffc21a" transform="rotate(240.0 50 50)"/><path d="M42 20L50 -2L58 20Z" fill="#ffc21a" transform="rotate(270.0 50 50)"/><path d="M42 20L50 -2L58 20Z" fill="#ffc21a" transform="rotate(300.0 50 50)"/><path d="M42 20L50 -2L58 20Z" fill="#ffc21a" transform="rotate(330.0 50 50)"/><circle cx="50" cy="50" r="29" fill="#ffc21a"/></g><rect x="108" y="396" width="106" height="88" fill="#fff" /><rect x="102" y="386" width="118" height="12" fill="#fff" /><rect x="102" y="482" width="118" height="12" fill="#d9e4f2" /><rect x="120" y="408" width="82" height="64" fill="#16335f" /><rect x="120" y="408" width="82" height="22.4" fill="#1d4279" /><rect x="131.7" y="408" width="4" height="64" fill="#ffc21a" /><rect x="145.3" y="408" width="4" height="64" fill="#ffc21a" /><rect x="159.0" y="408" width="4" height="64" fill="#ffc21a" /><rect x="172.7" y="408" width="4" height="64" fill="#ffc21a" /><rect x="186.3" y="408" width="4" height="64" fill="#ffc21a" /><rect x="120" y="427.2" width="82" height="4" fill="#ffc21a" /><rect x="120" y="452.8" width="82" height="4" fill="#ffc21a" /><rect x="318" y="396" width="106" height="88" fill="#fff" /><rect x="312" y="386" width="118" height="12" fill="#fff" /><rect x="312" y="482" width="118" height="12" fill="#d9e4f2" /><rect x="330" y="408" width="82" height="64" fill="#16335f" /><rect x="330" y="408" width="82" height="22.4" fill="#1d4279" /><rect x="341.7" y="408" width="4" height="64" fill="#ffc21a" /><rect x="355.3" y="408" width="4" height="64" fill="#ffc21a" /><rect x="369.0" y="408" width="4" height="64" fill="#ffc21a" /><rect x="382.7" y="408" width="4" height="64" fill="#ffc21a" /><rect x="396.3" y="408" width="4" height="64" fill="#ffc21a" /><rect x="330" y="427.2" width="82" height="4" fill="#ffc21a" /><rect x="330" y="452.8" width="82" height="4" fill="#ffc21a" /><rect x="968" y="318" width="106" height="154" fill="#fff" /><rect x="962" y="308" width="118" height="12" fill="#fff" /><rect x="962" y="470" width="118" height="12" fill="#d9e4f2" /><rect x="980" y="330" width="82" height="130" fill="#16335f" /><rect x="980" y="330" width="82" height="45.5" fill="#1d4279" /><rect x="991.7" y="330" width="4" height="130" fill="#ffc21a" /><rect x="1005.3" y="330" width="4" height="130" fill="#ffc21a" /><rect x="1019.0" y="330" width="4" height="130" fill="#ffc21a" /><rect x="1032.7" y="330" width="4" height="130" fill="#ffc21a" /><rect x="1046.3" y="330" width="4" height="130" fill="#ffc21a" /><rect x="980" y="369.0" width="82" height="4" fill="#ffc21a" /><rect x="980" y="421.0" width="82" height="4" fill="#ffc21a" /><rect x="528" y="396" width="106" height="88" fill="#fff" /><rect x="522" y="386" width="118" height="12" fill="#fff" /><rect x="522" y="482" width="118" height="12" fill="#d9e4f2" /><rect x="540" y="408" width="82" height="64" fill="#16335f" /><rect x="540" y="408" width="82" height="22.4" fill="#1d4279" /><rect x="551.7" y="408" width="4" height="64" fill="#ffc21a" /><rect x="565.3" y="408" width="4" height="64" fill="#ffc21a" /><rect x="579.0" y="408" width="4" height="64" fill="#ffc21a" /><rect x="592.7" y="408" width="4" height="64" fill="#ffc21a" /><rect x="606.3" y="408" width="4" height="64" fill="#ffc21a" /><rect x="540" y="427.2" width="82" height="4" fill="#ffc21a" /><rect x="540" y="452.8" width="82" height="4" fill="#ffc21a" /><rect x="738" y="396" width="106" height="88" fill="#fff" /><rect x="732" y="386" width="118" height="12" fill="#fff" /><rect x="732" y="482" width="118" height="12" fill="#d9e4f2" /><rect x="750" y="408" width="82" height="64" fill="#16335f" /><rect x="750" y="408" width="82" height="22.4" fill="#1d4279" /><rect x="761.7" y="408" width="4" height="64" fill="#ffc21a" /><rect x="775.3" y="408" width="4" height="64" fill="#ffc21a" /><rect x="789.0" y="408" width="4" height="64" fill="#ffc21a" /><rect x="802.7" y="408" width="4" height="64" fill="#ffc21a" /><rect x="816.3" y="408" width="4" height="64" fill="#ffc21a" /><rect x="750" y="427.2" width="82" height="4" fill="#ffc21a" /><rect x="750" y="452.8" width="82" height="4" fill="#ffc21a" /><rect x="1290" y="150" width="730" height="410" fill="#5fa1ee" /><rect x="1290" y="492" width="730" height="68" fill="#7b1f30" /><rect x="1290" y="484" width="730" height="9" fill="#fff" /><rect x="1276" y="196" width="758" height="18" fill="#fff" /><rect x="1276" y="214" width="758" height="7" fill="#d9e4f2" /><rect x="1270" y="128" width="770" height="24" fill="#fff" /><rect x="1284" y="152" width="742" height="6" fill="#d9e4f2" /><rect x="1296" y="176" width="14" height="20" fill="#fff" /><rect x="1328" y="176" width="14" height="20" fill="#fff" /><rect x="1360" y="176" width="14" height="20" fill="#fff" /><rect x="1392" y="176" width="14" height="20" fill="#fff" /><rect x="1424" y="176" width="14" height="20" fill="#fff" /><rect x="1456" y="176" width="14" height="20" fill="#fff" /><rect x="1488" y="176" width="14" height="20" fill="#fff" /><rect x="1520" y="176" width="14" height="20" fill="#fff" /><rect x="1552" y="176" width="14" height="20" fill="#fff" /><rect x="1584" y="176" width="14" height="20" fill="#fff" /><rect x="1616" y="176" width="14" height="20" fill="#fff" /><rect x="1648" y="176" width="14" height="20" fill="#fff" /><rect x="1680" y="176" width="14" height="20" fill="#fff" /><rect x="1712" y="176" width="14" height="20" fill="#fff" /><rect x="1744" y="176" width="14" height="20" fill="#fff" /><rect x="1776" y="176" width="14" height="20" fill="#fff" /><rect x="1808" y="176" width="14" height="20" fill="#fff" /><rect x="1840" y="176" width="14" height="20" fill="#fff" /><rect x="1872" y="176" width="14" height="20" fill="#fff" /><rect x="1904" y="176" width="14" height="20" fill="#fff" /><rect x="1936" y="176" width="14" height="20" fill="#fff" /><rect x="1968" y="176" width="14" height="20" fill="#fff" /><rect x="2000" y="176" width="14" height="20" fill="#fff" /><rect x="1300" y="221" width="28" height="263" fill="#fff" /><rect x="1294" y="221" width="40" height="16" fill="#fff" /><rect x="1294" y="470" width="40" height="14" fill="#d9e4f2" /><rect x="1320" y="237" width="8" height="233" fill="#d9e4f2" /><rect x="1488" y="221" width="28" height="263" fill="#fff" /><rect x="1482" y="221" width="40" height="16" fill="#fff" /><rect x="1482" y="470" width="40" height="14" fill="#d9e4f2" /><rect x="1508" y="237" width="8" height="233" fill="#d9e4f2" /><rect x="1652" y="221" width="28" height="263" fill="#fff" /><rect x="1646" y="221" width="40" height="16" fill="#fff" /><rect x="1646" y="470" width="40" height="14" fill="#d9e4f2" /><rect x="1672" y="237" width="8" height="233" fill="#d9e4f2" /><rect x="1808" y="221" width="28" height="263" fill="#fff" /><rect x="1802" y="221" width="40" height="16" fill="#fff" /><rect x="1802" y="470" width="40" height="14" fill="#d9e4f2" /><rect x="1828" y="237" width="8" height="233" fill="#d9e4f2" /><rect x="1984" y="221" width="28" height="263" fill="#fff" /><rect x="1978" y="221" width="40" height="16" fill="#fff" /><rect x="1978" y="470" width="40" height="14" fill="#d9e4f2" /><rect x="2004" y="237" width="8" height="233" fill="#d9e4f2" /><path d="M1334.0 330A74.0 62 0 0 1 1482.0 330Z" fill="#fff"/><path d="M1352.0 330A56.0 44 0 0 1 1464.0 330Z" fill="#5fa1ee"/><path d="M1368.0 330A40.0 28 0 0 1 1448.0 330Z" fill="#fff"/><rect x="1340.0" y="330" width="136" height="14" fill="#fff" /><rect x="1344.0" y="344" width="128" height="216" fill="#fff" /><rect x="1358.0" y="350" width="100" height="200" fill="#16335f" /><rect x="1362.0" y="350" width="5" height="200" fill="#ffc21a" /><rect x="1377.2" y="350" width="5" height="200" fill="#ffc21a" /><rect x="1392.4" y="350" width="5" height="200" fill="#ffc21a" /><rect x="1407.6" y="350" width="5" height="200" fill="#ffc21a" /><rect x="1422.8" y="350" width="5" height="200" fill="#ffc21a" /><rect x="1438.0" y="350" width="5" height="200" fill="#ffc21a" /><rect x="1453.2" y="350" width="5" height="200" fill="#ffc21a" /><rect x="1358.0" y="384" width="100" height="5" fill="#ffc21a" /><rect x="1358.0" y="440" width="100" height="5" fill="#ffc21a" /><rect x="1358.0" y="500" width="100" height="5" fill="#ffc21a" /><circle cx="1372.0" cy="415" r="7" fill="none" stroke="#ffc21a" stroke-width="4"/><circle cx="1390.0" cy="415" r="7" fill="none" stroke="#ffc21a" stroke-width="4"/><circle cx="1408.0" cy="415" r="7" fill="none" stroke="#ffc21a" stroke-width="4"/><circle cx="1426.0" cy="415" r="7" fill="none" stroke="#ffc21a" stroke-width="4"/><circle cx="1444.0" cy="415" r="7" fill="none" stroke="#ffc21a" stroke-width="4"/><path d="M1510.0 330A74.0 62 0 0 1 1658.0 330Z" fill="#fff"/><path d="M1528.0 330A56.0 44 0 0 1 1640.0 330Z" fill="#5fa1ee"/><path d="M1544.0 330A40.0 28 0 0 1 1624.0 330Z" fill="#fff"/><rect x="1516.0" y="330" width="136" height="14" fill="#fff" /><rect x="1520.0" y="344" width="128" height="216" fill="#fff" /><rect x="1534.0" y="350" width="100" height="210" fill="#6b3a22" /><rect x="1582.0" y="350" width="4" height="210" fill="#3f200f" /><rect x="1542.0" y="362" width="34" height="60" fill="#824a2d" rx="3"/><rect x="1542.0" y="434" width="34" height="52" fill="#824a2d" rx="3"/><rect x="1542.0" y="498" width="34" height="50" fill="#824a2d" rx="3"/><rect x="1592.0" y="362" width="34" height="60" fill="#824a2d" rx="3"/><rect x="1592.0" y="434" width="34" height="52" fill="#824a2d" rx="3"/><rect x="1592.0" y="498" width="34" height="50" fill="#824a2d" rx="3"/><circle cx="1576.0" cy="470" r="4" fill="#ffc21a"/><circle cx="1592.0" cy="470" r="4" fill="#ffc21a"/><path d="M1836.0 330A74.0 62 0 0 1 1984.0 330Z" fill="#fff"/><path d="M1854.0 330A56.0 44 0 0 1 1966.0 330Z" fill="#5fa1ee"/><path d="M1870.0 330A40.0 28 0 0 1 1950.0 330Z" fill="#fff"/><rect x="1842.0" y="330" width="136" height="14" fill="#fff" /><rect x="1846.0" y="344" width="128" height="216" fill="#fff" /><rect x="1860.0" y="350" width="100" height="200" fill="#16335f" /><rect x="1864.0" y="350" width="5" height="200" fill="#ffc21a" /><rect x="1879.2" y="350" width="5" height="200" fill="#ffc21a" /><rect x="1894.4" y="350" width="5" height="200" fill="#ffc21a" /><rect x="1909.6" y="350" width="5" height="200" fill="#ffc21a" /><rect x="1924.8" y="350" width="5" height="200" fill="#ffc21a" /><rect x="1940.0" y="350" width="5" height="200" fill="#ffc21a" /><rect x="1955.2" y="350" width="5" height="200" fill="#ffc21a" /><rect x="1860.0" y="384" width="100" height="5" fill="#ffc21a" /><rect x="1860.0" y="440" width="100" height="5" fill="#ffc21a" /><rect x="1860.0" y="500" width="100" height="5" fill="#ffc21a" /><circle cx="1874.0" cy="415" r="7" fill="none" stroke="#ffc21a" stroke-width="4"/><circle cx="1892.0" cy="415" r="7" fill="none" stroke="#ffc21a" stroke-width="4"/><circle cx="1910.0" cy="415" r="7" fill="none" stroke="#ffc21a" stroke-width="4"/><circle cx="1928.0" cy="415" r="7" fill="none" stroke="#ffc21a" stroke-width="4"/><circle cx="1946.0" cy="415" r="7" fill="none" stroke="#ffc21a" stroke-width="4"/><rect x="1699" y="354" width="90" height="116" fill="#fff" /><rect x="1693" y="344" width="102" height="12" fill="#fff" /><rect x="1693" y="468" width="102" height="12" fill="#d9e4f2" /><rect x="1711" y="366" width="66" height="92" fill="#16335f" /><rect x="1711" y="366" width="66" height="32.199999999999996" fill="#1d4279" /><rect x="1720.0" y="366" width="4" height="92" fill="#ffc21a" /><rect x="1731.0" y="366" width="4" height="92" fill="#ffc21a" /><rect x="1742.0" y="366" width="4" height="92" fill="#ffc21a" /><rect x="1753.0" y="366" width="4" height="92" fill="#ffc21a" /><rect x="1764.0" y="366" width="4" height="92" fill="#ffc21a" /><rect x="1711" y="393.6" width="66" height="4" fill="#ffc21a" /><rect x="1711" y="430.4" width="66" height="4" fill="#ffc21a" /><rect x="1498" y="292" width="32" height="6" fill="#1b1b2a" /><path d="M1503 298h22l5 34h-32Z" fill="#1b1b2a"/><path d="M1507 302h14l3 25h-20Z" fill="#ffe9ae"/><rect x="1662" y="292" width="32" height="6" fill="#1b1b2a" /><path d="M1667 298h22l5 34h-32Z" fill="#1b1b2a"/><path d="M1671 302h14l3 25h-20Z" fill="#ffe9ae"/><rect x="2034" y="290" width="366" height="270" fill="#3a86dd" /><rect x="2034" y="276" width="366" height="14" fill="#fff" /><rect x="2034" y="226" width="366" height="12" fill="#fff" /><path d="M2044 238h12l4 19-4 19h-12l-4-19Z" fill="#fff"/><path d="M2072 238h12l4 19-4 19h-12l-4-19Z" fill="#fff"/><path d="M2100 238h12l4 19-4 19h-12l-4-19Z" fill="#fff"/><path d="M2128 238h12l4 19-4 19h-12l-4-19Z" fill="#fff"/><path d="M2156 238h12l4 19-4 19h-12l-4-19Z" fill="#fff"/><path d="M2184 238h12l4 19-4 19h-12l-4-19Z" fill="#fff"/><path d="M2212 238h12l4 19-4 19h-12l-4-19Z" fill="#fff"/><path d="M2240 238h12l4 19-4 19h-12l-4-19Z" fill="#fff"/><path d="M2268 238h12l4 19-4 19h-12l-4-19Z" fill="#fff"/><path d="M2296 238h12l4 19-4 19h-12l-4-19Z" fill="#fff"/><path d="M2324 238h12l4 19-4 19h-12l-4-19Z" fill="#fff"/><path d="M2352 238h12l4 19-4 19h-12l-4-19Z" fill="#fff"/><path d="M2380 238h12l4 19-4 19h-12l-4-19Z" fill="#fff"/><rect x="2034" y="492" width="366" height="68" fill="#7b1f30" /><rect x="2034" y="484" width="366" height="9" fill="#fff" /><rect x="2098" y="338" width="108" height="124" fill="#fff" /><rect x="2092" y="328" width="120" height="12" fill="#fff" /><rect x="2092" y="460" width="120" height="12" fill="#d9e4f2" /><rect x="2110" y="350" width="84" height="100" fill="#16335f" /><rect x="2110" y="350" width="84" height="35.0" fill="#1d4279" /><rect x="2122.0" y="350" width="4" height="100" fill="#ffc21a" /><rect x="2136.0" y="350" width="4" height="100" fill="#ffc21a" /><rect x="2150.0" y="350" width="4" height="100" fill="#ffc21a" /><rect x="2164.0" y="350" width="4" height="100" fill="#ffc21a" /><rect x="2178.0" y="350" width="4" height="100" fill="#ffc21a" /><rect x="2110" y="380.0" width="84" height="4" fill="#ffc21a" /><rect x="2110" y="420.0" width="84" height="4" fill="#ffc21a" /><rect x="2268" y="338" width="108" height="124" fill="#fff" /><rect x="2262" y="328" width="120" height="12" fill="#fff" /><rect x="2262" y="460" width="120" height="12" fill="#d9e4f2" /><rect x="2280" y="350" width="84" height="100" fill="#16335f" /><rect x="2280" y="350" width="84" height="35.0" fill="#1d4279" /><rect x="2292.0" y="350" width="4" height="100" fill="#ffc21a" /><rect x="2306.0" y="350" width="4" height="100" fill="#ffc21a" /><rect x="2320.0" y="350" width="4" height="100" fill="#ffc21a" /><rect x="2334.0" y="350" width="4" height="100" fill="#ffc21a" /><rect x="2348.0" y="350" width="4" height="100" fill="#ffc21a" /><rect x="2280" y="380.0" width="84" height="4" fill="#ffc21a" /><rect x="2280" y="420.0" width="84" height="4" fill="#ffc21a" /><path d="M1154 330V500Q1154 540 1240 548" stroke="#2f6b43" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M1150 332V500" stroke="#5aa36a" stroke-width="5" stroke-linecap="round"/><path d="M1160 338V500" stroke="#24563a" stroke-width="3" stroke-linecap="round"/><path d="M1182 220V500Q1182 540 1240 548" stroke="#2f6b43" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M1178 222V500" stroke="#5aa36a" stroke-width="5" stroke-linecap="round"/><path d="M1188 228V500" stroke="#24563a" stroke-width="3" stroke-linecap="round"/><path d="M1210 120V500Q1210 540 1240 548" stroke="#2f6b43" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M1206 122V500" stroke="#5aa36a" stroke-width="5" stroke-linecap="round"/><path d="M1216 128V500" stroke="#24563a" stroke-width="3" stroke-linecap="round"/><path d="M1242 60V500Q1242 540 1240 548" stroke="#2f6b43" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M1238 62V500" stroke="#5aa36a" stroke-width="5" stroke-linecap="round"/><path d="M1248 68V500" stroke="#24563a" stroke-width="3" stroke-linecap="round"/><path d="M1274 140V500Q1274 540 1240 548" stroke="#2f6b43" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M1270 142V500" stroke="#5aa36a" stroke-width="5" stroke-linecap="round"/><path d="M1280 148V500" stroke="#24563a" stroke-width="3" stroke-linecap="round"/><path d="M1302 235V500Q1302 540 1240 548" stroke="#2f6b43" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M1298 237V500" stroke="#5aa36a" stroke-width="5" stroke-linecap="round"/><path d="M1308 243V500" stroke="#24563a" stroke-width="3" stroke-linecap="round"/><path d="M1328 320V500Q1328 540 1240 548" stroke="#2f6b43" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M1324 322V500" stroke="#5aa36a" stroke-width="5" stroke-linecap="round"/><path d="M1334 328V500" stroke="#24563a" stroke-width="3" stroke-linecap="round"/><rect x="1130" y="528" width="220" height="32" fill="#fff" /><rect x="1130" y="528" width="220" height="6" fill="#d9e4f2" /><path d="M1500 530Q1474 494.8 1455.8 498.8" stroke="#2f7a4d" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M1500 530Q1487 497.4 1477.9 488.4" stroke="#43975f" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M1500 530Q1500 500.0 1500.0 478.0" stroke="#2f7a4d" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M1500 530Q1513 497.4 1522.1 488.4" stroke="#43975f" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M1500 530Q1526 494.8 1544.2 498.8" stroke="#2f7a4d" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M1482 526h36l-5 34h-26Z" fill="#c8552e"/><path d="M1668 530Q1642 494.8 1623.8 498.8" stroke="#2f7a4d" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M1668 530Q1655 497.4 1645.9 488.4" stroke="#43975f" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M1668 530Q1668 500.0 1668.0 478.0" stroke="#2f7a4d" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M1668 530Q1681 497.4 1690.1 488.4" stroke="#43975f" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M1668 530Q1694 494.8 1712.2 498.8" stroke="#2f7a4d" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M1650 526h36l-5 34h-26Z" fill="#c8552e"/><path d="M1828 530Q1802 494.8 1783.8 498.8" stroke="#2f7a4d" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M1828 530Q1815 497.4 1805.9 488.4" stroke="#43975f" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M1828 530Q1828 500.0 1828.0 478.0" stroke="#2f7a4d" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M1828 530Q1841 497.4 1850.1 488.4" stroke="#43975f" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M1828 530Q1854 494.8 1872.2 498.8" stroke="#2f7a4d" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M1810 526h36l-5 34h-26Z" fill="#c8552e"/><rect x="0" y="558" width="2400" height="30" fill="#e6ddd0" /><rect x="0" y="584" width="2400" height="8" fill="#b9ad9c" /><rect x="0" y="592" width="2400" height="168" fill="#4b5870" /><rect x="20" y="676" width="90" height="8" fill="#f4f1ea" /><rect x="210" y="676" width="90" height="8" fill="#f4f1ea" /><rect x="400" y="676" width="90" height="8" fill="#f4f1ea" /><rect x="590" y="676" width="90" height="8" fill="#f4f1ea" /><rect x="780" y="676" width="90" height="8" fill="#f4f1ea" /><rect x="970" y="676" width="90" height="8" fill="#f4f1ea" /><rect x="1160" y="676" width="90" height="8" fill="#f4f1ea" /><rect x="1350" y="676" width="90" height="8" fill="#f4f1ea" /><rect x="1540" y="676" width="90" height="8" fill="#f4f1ea" /><rect x="1730" y="676" width="90" height="8" fill="#f4f1ea" /><rect x="1920" y="676" width="90" height="8" fill="#f4f1ea" /><rect x="2110" y="676" width="90" height="8" fill="#f4f1ea" /><rect x="2300" y="676" width="90" height="8" fill="#f4f1ea" /></svg><svg class="calle luces" viewBox="0 0 2400 760" aria-hidden="true"><defs><radialGradient id="gl"><stop offset="0" stop-color="#ffd86f" stop-opacity=".55"/><stop offset="1" stop-color="#ffb83a" stop-opacity="0"/></radialGradient></defs><rect x="120" y="408" width="82" height="64" fill="#ffd36b" opacity=".9"/><ellipse cx="161.0" cy="440.0" rx="123.0" ry="70.4" fill="url(#gl)"/><rect x="131.7" y="408" width="4" height="64" fill="#5b3b12" /><rect x="145.3" y="408" width="4" height="64" fill="#5b3b12" /><rect x="159.0" y="408" width="4" height="64" fill="#5b3b12" /><rect x="172.7" y="408" width="4" height="64" fill="#5b3b12" /><rect x="186.3" y="408" width="4" height="64" fill="#5b3b12" /><rect x="330" y="408" width="82" height="64" fill="#ffd36b" opacity=".9"/><ellipse cx="371.0" cy="440.0" rx="123.0" ry="70.4" fill="url(#gl)"/><rect x="341.7" y="408" width="4" height="64" fill="#5b3b12" /><rect x="355.3" y="408" width="4" height="64" fill="#5b3b12" /><rect x="369.0" y="408" width="4" height="64" fill="#5b3b12" /><rect x="382.7" y="408" width="4" height="64" fill="#5b3b12" /><rect x="396.3" y="408" width="4" height="64" fill="#5b3b12" /><rect x="980" y="330" width="82" height="130" fill="#ffd36b" opacity=".9"/><ellipse cx="1021.0" cy="395.0" rx="123.0" ry="143.0" fill="url(#gl)"/><rect x="991.7" y="330" width="4" height="130" fill="#5b3b12" /><rect x="1005.3" y="330" width="4" height="130" fill="#5b3b12" /><rect x="1019.0" y="330" width="4" height="130" fill="#5b3b12" /><rect x="1032.7" y="330" width="4" height="130" fill="#5b3b12" /><rect x="1046.3" y="330" width="4" height="130" fill="#5b3b12" /><rect x="540" y="408" width="82" height="64" fill="#ffd36b" opacity=".9"/><ellipse cx="581.0" cy="440.0" rx="123.0" ry="70.4" fill="url(#gl)"/><rect x="551.7" y="408" width="4" height="64" fill="#5b3b12" /><rect x="565.3" y="408" width="4" height="64" fill="#5b3b12" /><rect x="579.0" y="408" width="4" height="64" fill="#5b3b12" /><rect x="592.7" y="408" width="4" height="64" fill="#5b3b12" /><rect x="606.3" y="408" width="4" height="64" fill="#5b3b12" /><rect x="750" y="408" width="82" height="64" fill="#ffd36b" opacity=".9"/><ellipse cx="791.0" cy="440.0" rx="123.0" ry="70.4" fill="url(#gl)"/><rect x="761.7" y="408" width="4" height="64" fill="#5b3b12" /><rect x="775.3" y="408" width="4" height="64" fill="#5b3b12" /><rect x="789.0" y="408" width="4" height="64" fill="#5b3b12" /><rect x="802.7" y="408" width="4" height="64" fill="#5b3b12" /><rect x="816.3" y="408" width="4" height="64" fill="#5b3b12" /><rect x="1358.0" y="350" width="100" height="200" fill="#ffd36b" opacity=".9"/><rect x="1362.0" y="350" width="5" height="200" fill="#5b3b12" /><rect x="1377.2" y="350" width="5" height="200" fill="#5b3b12" /><rect x="1392.4" y="350" width="5" height="200" fill="#5b3b12" /><rect x="1407.6" y="350" width="5" height="200" fill="#5b3b12" /><rect x="1422.8" y="350" width="5" height="200" fill="#5b3b12" /><rect x="1438.0" y="350" width="5" height="200" fill="#5b3b12" /><rect x="1453.2" y="350" width="5" height="200" fill="#5b3b12" /><ellipse cx="1408" cy="440" rx="180" ry="190" fill="url(#gl)"/><path d="M1544.0 330A40.0 28 0 0 1 1624.0 330Z" fill="#ffd36b"/><ellipse cx="1584" cy="440" rx="180" ry="190" fill="url(#gl)"/><rect x="1860.0" y="350" width="100" height="200" fill="#ffd36b" opacity=".9"/><rect x="1864.0" y="350" width="5" height="200" fill="#5b3b12" /><rect x="1879.2" y="350" width="5" height="200" fill="#5b3b12" /><rect x="1894.4" y="350" width="5" height="200" fill="#5b3b12" /><rect x="1909.6" y="350" width="5" height="200" fill="#5b3b12" /><rect x="1924.8" y="350" width="5" height="200" fill="#5b3b12" /><rect x="1940.0" y="350" width="5" height="200" fill="#5b3b12" /><rect x="1955.2" y="350" width="5" height="200" fill="#5b3b12" /><ellipse cx="1910" cy="440" rx="180" ry="190" fill="url(#gl)"/><rect x="1711" y="366" width="66" height="92" fill="#ffd36b" opacity=".9"/><ellipse cx="1744.0" cy="412.0" rx="99.0" ry="101.2" fill="url(#gl)"/><rect x="1720.0" y="366" width="4" height="92" fill="#5b3b12" /><rect x="1731.0" y="366" width="4" height="92" fill="#5b3b12" /><rect x="1742.0" y="366" width="4" height="92" fill="#5b3b12" /><rect x="1753.0" y="366" width="4" height="92" fill="#5b3b12" /><rect x="1764.0" y="366" width="4" height="92" fill="#5b3b12" /><circle cx="1514" cy="315" r="95" fill="url(#gl)"/><path d="M1507 302h14l3 25h-20Z" fill="#fff3c4"/><circle cx="1678" cy="315" r="95" fill="url(#gl)"/><path d="M1671 302h14l3 25h-20Z" fill="#fff3c4"/><rect x="2110" y="350" width="84" height="100" fill="#ffd36b" opacity=".9"/><ellipse cx="2152.0" cy="400.0" rx="126.0" ry="110.00000000000001" fill="url(#gl)"/><rect x="2122.0" y="350" width="4" height="100" fill="#5b3b12" /><rect x="2136.0" y="350" width="4" height="100" fill="#5b3b12" /><rect x="2150.0" y="350" width="4" height="100" fill="#5b3b12" /><rect x="2164.0" y="350" width="4" height="100" fill="#5b3b12" /><rect x="2178.0" y="350" width="4" height="100" fill="#5b3b12" /><rect x="2280" y="350" width="84" height="100" fill="#ffd36b" opacity=".9"/><ellipse cx="2322.0" cy="400.0" rx="126.0" ry="110.00000000000001" fill="url(#gl)"/><rect x="2292.0" y="350" width="4" height="100" fill="#5b3b12" /><rect x="2306.0" y="350" width="4" height="100" fill="#5b3b12" /><rect x="2320.0" y="350" width="4" height="100" fill="#5b3b12" /><rect x="2334.0" y="350" width="4" height="100" fill="#5b3b12" /><rect x="2348.0" y="350" width="4" height="100" fill="#5b3b12" /><ellipse cx="1584" cy="600" rx="420" ry="60" fill="url(#gl)"/></svg>
+  <div class="dicho"><div class="in">
+    <h1>Tu hotel en el corazón de Mérida</h1>
+    <p>Alberca, estacionamiento y recepción las 24 horas, a 200 metros de la terminal de ADO.</p>
+    <div class="fila"><a class="btn glint" href="#reservar">Reservar mi estancia</a><a class="btn claro" href="#habitaciones">Habitaciones desde $450</a></div>
+  </div></div>
+  <div class="reloj"><label for="hora"><span id="frase">¿A qué hora llegas? Siempre hay alguien en recepción.</span><output id="ht" for="hora">10:00 am</output></label><input id="hora" type="range" min="0" max="23.75" step="0.25" value="10" aria-describedby="frase"></div>
+</section>
+<section class="zocalo" aria-label="Datos del hotel"><dl class="in"><div><dt>a la terminal de ADO</dt><dd>200 m</dd></div><div><dt>a la Plaza Grande</dt><dd>1 km</dd></div><div><dt>recepción siempre abierta</dt><dd>24 h</dd></div><div><dt>check-in, y salida hasta las 12:00</dt><dd>12:00</dd></div></dl></section>
+
+<section class="cuartos" id="habitaciones">
+  <div class="in cabeza"><h2>Elige tu habitación</h2><p class="bajada">Todas con wifi gratis, TV por cable y aire acondicionado. Toca la tuya y pasa directo a elegir tus fechas. Precios en pesos mexicanos.</p></div>
+  <div class="planta"><button type="button" class="cuarto" data-book="Habitación 1 cama" style="--f:#1f63cf;--c:#fff;--b:#fff;--bt:#0a2347"><svg viewBox="0 0 320 250" aria-hidden="true"><defs></defs><rect x="0" y="0" width="320" height="250" fill="#9cc9f5" /><path d="M20 -7Q23 2 32 5Q23 8 20 17Q17 8 8 5Q17 2 20 -7Z" fill="#6fafee"/><path d="M20 33Q23 42 32 45Q23 48 20 57Q17 48 8 45Q17 42 20 33Z" fill="#6fafee"/><path d="M20 73Q23 82 32 85Q23 88 20 97Q17 88 8 85Q17 82 20 73Z" fill="#6fafee"/><path d="M20 113Q23 122 32 125Q23 128 20 137Q17 128 8 125Q17 122 20 113Z" fill="#6fafee"/><path d="M20 153Q23 162 32 165Q23 168 20 177Q17 168 8 165Q17 162 20 153Z" fill="#6fafee"/><path d="M20 193Q23 202 32 205Q23 208 20 217Q17 208 8 205Q17 202 20 193Z" fill="#6fafee"/><path d="M20 233Q23 242 32 245Q23 248 20 257Q17 248 8 245Q17 242 20 233Z" fill="#6fafee"/><path d="M60 -7Q63 2 72 5Q63 8 60 17Q57 8 48 5Q57 2 60 -7Z" fill="#6fafee"/><path d="M60 33Q63 42 72 45Q63 48 60 57Q57 48 48 45Q57 42 60 33Z" fill="#6fafee"/><path d="M60 73Q63 82 72 85Q63 88 60 97Q57 88 48 85Q57 82 60 73Z" fill="#6fafee"/><path d="M60 113Q63 122 72 125Q63 128 60 137Q57 128 48 125Q57 122 60 113Z" fill="#6fafee"/><path d="M60 153Q63 162 72 165Q63 168 60 177Q57 168 48 165Q57 162 60 153Z" fill="#6fafee"/><path d="M60 193Q63 202 72 205Q63 208 60 217Q57 208 48 205Q57 202 60 193Z" fill="#6fafee"/><path d="M60 233Q63 242 72 245Q63 248 60 257Q57 248 48 245Q57 242 60 233Z" fill="#6fafee"/><path d="M100 -7Q103 2 112 5Q103 8 100 17Q97 8 88 5Q97 2 100 -7Z" fill="#6fafee"/><path d="M100 33Q103 42 112 45Q103 48 100 57Q97 48 88 45Q97 42 100 33Z" fill="#6fafee"/><path d="M100 73Q103 82 112 85Q103 88 100 97Q97 88 88 85Q97 82 100 73Z" fill="#6fafee"/><path d="M100 113Q103 122 112 125Q103 128 100 137Q97 128 88 125Q97 122 100 113Z" fill="#6fafee"/><path d="M100 153Q103 162 112 165Q103 168 100 177Q97 168 88 165Q97 162 100 153Z" fill="#6fafee"/><path d="M100 193Q103 202 112 205Q103 208 100 217Q97 208 88 205Q97 202 100 193Z" fill="#6fafee"/><path d="M100 233Q103 242 112 245Q103 248 100 257Q97 248 88 245Q97 242 100 233Z" fill="#6fafee"/><path d="M140 -7Q143 2 152 5Q143 8 140 17Q137 8 128 5Q137 2 140 -7Z" fill="#6fafee"/><path d="M140 33Q143 42 152 45Q143 48 140 57Q137 48 128 45Q137 42 140 33Z" fill="#6fafee"/><path d="M140 73Q143 82 152 85Q143 88 140 97Q137 88 128 85Q137 82 140 73Z" fill="#6fafee"/><path d="M140 113Q143 122 152 125Q143 128 140 137Q137 128 128 125Q137 122 140 113Z" fill="#6fafee"/><path d="M140 153Q143 162 152 165Q143 168 140 177Q137 168 128 165Q137 162 140 153Z" fill="#6fafee"/><path d="M140 193Q143 202 152 205Q143 208 140 217Q137 208 128 205Q137 202 140 193Z" fill="#6fafee"/><path d="M140 233Q143 242 152 245Q143 248 140 257Q137 248 128 245Q137 242 140 233Z" fill="#6fafee"/><path d="M180 -7Q183 2 192 5Q183 8 180 17Q177 8 168 5Q177 2 180 -7Z" fill="#6fafee"/><path d="M180 33Q183 42 192 45Q183 48 180 57Q177 48 168 45Q177 42 180 33Z" fill="#6fafee"/><path d="M180 73Q183 82 192 85Q183 88 180 97Q177 88 168 85Q177 82 180 73Z" fill="#6fafee"/><path d="M180 113Q183 122 192 125Q183 128 180 137Q177 128 168 125Q177 122 180 113Z" fill="#6fafee"/><path d="M180 153Q183 162 192 165Q183 168 180 177Q177 168 168 165Q177 162 180 153Z" fill="#6fafee"/><path d="M180 193Q183 202 192 205Q183 208 180 217Q177 208 168 205Q177 202 180 193Z" fill="#6fafee"/><path d="M180 233Q183 242 192 245Q183 248 180 257Q177 248 168 245Q177 242 180 233Z" fill="#6fafee"/><path d="M220 -7Q223 2 232 5Q223 8 220 17Q217 8 208 5Q217 2 220 -7Z" fill="#6fafee"/><path d="M220 33Q223 42 232 45Q223 48 220 57Q217 48 208 45Q217 42 220 33Z" fill="#6fafee"/><path d="M220 73Q223 82 232 85Q223 88 220 97Q217 88 208 85Q217 82 220 73Z" fill="#6fafee"/><path d="M220 113Q223 122 232 125Q223 128 220 137Q217 128 208 125Q217 122 220 113Z" fill="#6fafee"/><path d="M220 153Q223 162 232 165Q223 168 220 177Q217 168 208 165Q217 162 220 153Z" fill="#6fafee"/><path d="M220 193Q223 202 232 205Q223 208 220 217Q217 208 208 205Q217 202 220 193Z" fill="#6fafee"/><path d="M220 233Q223 242 232 245Q223 248 220 257Q217 248 208 245Q217 242 220 233Z" fill="#6fafee"/><path d="M260 -7Q263 2 272 5Q263 8 260 17Q257 8 248 5Q257 2 260 -7Z" fill="#6fafee"/><path d="M260 33Q263 42 272 45Q263 48 260 57Q257 48 248 45Q257 42 260 33Z" fill="#6fafee"/><path d="M260 73Q263 82 272 85Q263 88 260 97Q257 88 248 85Q257 82 260 73Z" fill="#6fafee"/><path d="M260 113Q263 122 272 125Q263 128 260 137Q257 128 248 125Q257 122 260 113Z" fill="#6fafee"/><path d="M260 153Q263 162 272 165Q263 168 260 177Q257 168 248 165Q257 162 260 153Z" fill="#6fafee"/><path d="M260 193Q263 202 272 205Q263 208 260 217Q257 208 248 205Q257 202 260 193Z" fill="#6fafee"/><path d="M260 233Q263 242 272 245Q263 248 260 257Q257 248 248 245Q257 242 260 233Z" fill="#6fafee"/><path d="M300 -7Q303 2 312 5Q303 8 300 17Q297 8 288 5Q297 2 300 -7Z" fill="#6fafee"/><path d="M300 33Q303 42 312 45Q303 48 300 57Q297 48 288 45Q297 42 300 33Z" fill="#6fafee"/><path d="M300 73Q303 82 312 85Q303 88 300 97Q297 88 288 85Q297 82 300 73Z" fill="#6fafee"/><path d="M300 113Q303 122 312 125Q303 128 300 137Q297 128 288 125Q297 122 300 113Z" fill="#6fafee"/><path d="M300 153Q303 162 312 165Q303 168 300 177Q297 168 288 165Q297 162 300 153Z" fill="#6fafee"/><path d="M300 193Q303 202 312 205Q303 208 300 217Q297 208 288 205Q297 202 300 193Z" fill="#6fafee"/><path d="M300 233Q303 242 312 245Q303 248 300 257Q297 248 288 245Q297 242 300 233Z" fill="#6fafee"/><rect x="104" y="16" width="112" height="12" fill="#5a3420" rx="4"/><rect x="113" y="30" width="104" height="176" fill="#0000002e" rx="8"/><rect x="108" y="24" width="104" height="176" fill="#fff" rx="8"/><rect x="113.0" y="31" width="94.0" height="26" fill="#e7eef7" rx="7"/><rect x="150.0" y="44" width="20" height="20" fill="#141b33" rx="4"/><rect x="108" y="133.1" width="104" height="38" fill="#1b2452" /><path d="M108 152.1q5.2 -14 10.4 0t10.4 0q5.2 -14 10.4 0t10.4 0q5.2 -14 10.4 0t10.4 0q5.2 -14 10.4 0t10.4 0q5.2 -14 10.4 0t10.4 0" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="66" y="20" width="30" height="30" fill="#8a5433" rx="4"/><circle cx="81" cy="35" r="9" fill="#ffe08a"/><rect x="125" y="230" width="70" height="8" fill="#141b33" rx="2"/><rect x="5" y="5" width="310" height="240" fill="none" stroke="#fff" stroke-width="10"/></svg><h3>1 cama</h3><p>Para 1 persona.</p><div class="precio">$450<small>MXN</small></div><span class="ir">Reservar</span></button><button type="button" class="cuarto" data-book="Habitación King Size" style="--f:#ffc21a;--c:#0a2347;--b:#0a2347;--bt:#fff"><svg viewBox="0 0 320 250" aria-hidden="true"><defs></defs><rect x="0" y="0" width="320" height="250" fill="#ffe08a" /><path d="M20 -7Q23 2 32 5Q23 8 20 17Q17 8 8 5Q17 2 20 -7Z" fill="#f3b41c"/><path d="M20 33Q23 42 32 45Q23 48 20 57Q17 48 8 45Q17 42 20 33Z" fill="#f3b41c"/><path d="M20 73Q23 82 32 85Q23 88 20 97Q17 88 8 85Q17 82 20 73Z" fill="#f3b41c"/><path d="M20 113Q23 122 32 125Q23 128 20 137Q17 128 8 125Q17 122 20 113Z" fill="#f3b41c"/><path d="M20 153Q23 162 32 165Q23 168 20 177Q17 168 8 165Q17 162 20 153Z" fill="#f3b41c"/><path d="M20 193Q23 202 32 205Q23 208 20 217Q17 208 8 205Q17 202 20 193Z" fill="#f3b41c"/><path d="M20 233Q23 242 32 245Q23 248 20 257Q17 248 8 245Q17 242 20 233Z" fill="#f3b41c"/><path d="M60 -7Q63 2 72 5Q63 8 60 17Q57 8 48 5Q57 2 60 -7Z" fill="#f3b41c"/><path d="M60 33Q63 42 72 45Q63 48 60 57Q57 48 48 45Q57 42 60 33Z" fill="#f3b41c"/><path d="M60 73Q63 82 72 85Q63 88 60 97Q57 88 48 85Q57 82 60 73Z" fill="#f3b41c"/><path d="M60 113Q63 122 72 125Q63 128 60 137Q57 128 48 125Q57 122 60 113Z" fill="#f3b41c"/><path d="M60 153Q63 162 72 165Q63 168 60 177Q57 168 48 165Q57 162 60 153Z" fill="#f3b41c"/><path d="M60 193Q63 202 72 205Q63 208 60 217Q57 208 48 205Q57 202 60 193Z" fill="#f3b41c"/><path d="M60 233Q63 242 72 245Q63 248 60 257Q57 248 48 245Q57 242 60 233Z" fill="#f3b41c"/><path d="M100 -7Q103 2 112 5Q103 8 100 17Q97 8 88 5Q97 2 100 -7Z" fill="#f3b41c"/><path d="M100 33Q103 42 112 45Q103 48 100 57Q97 48 88 45Q97 42 100 33Z" fill="#f3b41c"/><path d="M100 73Q103 82 112 85Q103 88 100 97Q97 88 88 85Q97 82 100 73Z" fill="#f3b41c"/><path d="M100 113Q103 122 112 125Q103 128 100 137Q97 128 88 125Q97 122 100 113Z" fill="#f3b41c"/><path d="M100 153Q103 162 112 165Q103 168 100 177Q97 168 88 165Q97 162 100 153Z" fill="#f3b41c"/><path d="M100 193Q103 202 112 205Q103 208 100 217Q97 208 88 205Q97 202 100 193Z" fill="#f3b41c"/><path d="M100 233Q103 242 112 245Q103 248 100 257Q97 248 88 245Q97 242 100 233Z" fill="#f3b41c"/><path d="M140 -7Q143 2 152 5Q143 8 140 17Q137 8 128 5Q137 2 140 -7Z" fill="#f3b41c"/><path d="M140 33Q143 42 152 45Q143 48 140 57Q137 48 128 45Q137 42 140 33Z" fill="#f3b41c"/><path d="M140 73Q143 82 152 85Q143 88 140 97Q137 88 128 85Q137 82 140 73Z" fill="#f3b41c"/><path d="M140 113Q143 122 152 125Q143 128 140 137Q137 128 128 125Q137 122 140 113Z" fill="#f3b41c"/><path d="M140 153Q143 162 152 165Q143 168 140 177Q137 168 128 165Q137 162 140 153Z" fill="#f3b41c"/><path d="M140 193Q143 202 152 205Q143 208 140 217Q137 208 128 205Q137 202 140 193Z" fill="#f3b41c"/><path d="M140 233Q143 242 152 245Q143 248 140 257Q137 248 128 245Q137 242 140 233Z" fill="#f3b41c"/><path d="M180 -7Q183 2 192 5Q183 8 180 17Q177 8 168 5Q177 2 180 -7Z" fill="#f3b41c"/><path d="M180 33Q183 42 192 45Q183 48 180 57Q177 48 168 45Q177 42 180 33Z" fill="#f3b41c"/><path d="M180 73Q183 82 192 85Q183 88 180 97Q177 88 168 85Q177 82 180 73Z" fill="#f3b41c"/><path d="M180 113Q183 122 192 125Q183 128 180 137Q177 128 168 125Q177 122 180 113Z" fill="#f3b41c"/><path d="M180 153Q183 162 192 165Q183 168 180 177Q177 168 168 165Q177 162 180 153Z" fill="#f3b41c"/><path d="M180 193Q183 202 192 205Q183 208 180 217Q177 208 168 205Q177 202 180 193Z" fill="#f3b41c"/><path d="M180 233Q183 242 192 245Q183 248 180 257Q177 248 168 245Q177 242 180 233Z" fill="#f3b41c"/><path d="M220 -7Q223 2 232 5Q223 8 220 17Q217 8 208 5Q217 2 220 -7Z" fill="#f3b41c"/><path d="M220 33Q223 42 232 45Q223 48 220 57Q217 48 208 45Q217 42 220 33Z" fill="#f3b41c"/><path d="M220 73Q223 82 232 85Q223 88 220 97Q217 88 208 85Q217 82 220 73Z" fill="#f3b41c"/><path d="M220 113Q223 122 232 125Q223 128 220 137Q217 128 208 125Q217 122 220 113Z" fill="#f3b41c"/><path d="M220 153Q223 162 232 165Q223 168 220 177Q217 168 208 165Q217 162 220 153Z" fill="#f3b41c"/><path d="M220 193Q223 202 232 205Q223 208 220 217Q217 208 208 205Q217 202 220 193Z" fill="#f3b41c"/><path d="M220 233Q223 242 232 245Q223 248 220 257Q217 248 208 245Q217 242 220 233Z" fill="#f3b41c"/><path d="M260 -7Q263 2 272 5Q263 8 260 17Q257 8 248 5Q257 2 260 -7Z" fill="#f3b41c"/><path d="M260 33Q263 42 272 45Q263 48 260 57Q257 48 248 45Q257 42 260 33Z" fill="#f3b41c"/><path d="M260 73Q263 82 272 85Q263 88 260 97Q257 88 248 85Q257 82 260 73Z" fill="#f3b41c"/><path d="M260 113Q263 122 272 125Q263 128 260 137Q257 128 248 125Q257 122 260 113Z" fill="#f3b41c"/><path d="M260 153Q263 162 272 165Q263 168 260 177Q257 168 248 165Q257 162 260 153Z" fill="#f3b41c"/><path d="M260 193Q263 202 272 205Q263 208 260 217Q257 208 248 205Q257 202 260 193Z" fill="#f3b41c"/><path d="M260 233Q263 242 272 245Q263 248 260 257Q257 248 248 245Q257 242 260 233Z" fill="#f3b41c"/><path d="M300 -7Q303 2 312 5Q303 8 300 17Q297 8 288 5Q297 2 300 -7Z" fill="#f3b41c"/><path d="M300 33Q303 42 312 45Q303 48 300 57Q297 48 288 45Q297 42 300 33Z" fill="#f3b41c"/><path d="M300 73Q303 82 312 85Q303 88 300 97Q297 88 288 85Q297 82 300 73Z" fill="#f3b41c"/><path d="M300 113Q303 122 312 125Q303 128 300 137Q297 128 288 125Q297 122 300 113Z" fill="#f3b41c"/><path d="M300 153Q303 162 312 165Q303 168 300 177Q297 168 288 165Q297 162 300 153Z" fill="#f3b41c"/><path d="M300 193Q303 202 312 205Q303 208 300 217Q297 208 288 205Q297 202 300 193Z" fill="#f3b41c"/><path d="M300 233Q303 242 312 245Q303 248 300 257Q297 248 288 245Q297 242 300 233Z" fill="#f3b41c"/><rect x="68" y="16" width="184" height="12" fill="#5a3420" rx="4"/><rect x="77" y="30" width="176" height="184" fill="#0000002e" rx="8"/><rect x="72" y="24" width="176" height="184" fill="#fff" rx="8"/><rect x="77.0" y="31" width="80.0" height="26" fill="#e7eef7" rx="7"/><rect x="107.0" y="44" width="20" height="20" fill="#141b33" rx="4"/><rect x="163.0" y="31" width="80.0" height="26" fill="#e7eef7" rx="7"/><rect x="193.0" y="44" width="20" height="20" fill="#141b33" rx="4"/><rect x="72" y="138.1" width="176" height="38" fill="#1b2452" /><path d="M72 157.1q5.5 -14 11.0 0t11.0 0q5.5 -14 11.0 0t11.0 0q5.5 -14 11.0 0t11.0 0q5.5 -14 11.0 0t11.0 0q5.5 -14 11.0 0t11.0 0q5.5 -14 11.0 0t11.0 0q5.5 -14 11.0 0t11.0 0q5.5 -14 11.0 0t11.0 0" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="30" y="20" width="30" height="30" fill="#8a5433" rx="4"/><circle cx="45" cy="35" r="9" fill="#ffe08a"/><rect x="260" y="20" width="30" height="30" fill="#8a5433" rx="4"/><circle cx="275" cy="35" r="9" fill="#ffe08a"/><rect x="125" y="230" width="70" height="8" fill="#141b33" rx="2"/><rect x="5" y="5" width="310" height="240" fill="none" stroke="#fff" stroke-width="10"/></svg><h3>King Size</h3><p>Una cama grande.</p><div class="precio">$550<small>MXN</small></div><span class="ir">Reservar</span></button><button type="button" class="cuarto" data-book="Habitación 2 camas" style="--f:#7b1f30;--c:#fff;--b:#fff;--bt:#0a2347"><svg viewBox="0 0 320 250" aria-hidden="true"><defs></defs><rect x="0" y="0" width="320" height="250" fill="#d58b98" /><path d="M20 -7Q23 2 32 5Q23 8 20 17Q17 8 8 5Q17 2 20 -7Z" fill="#a84a5c"/><path d="M20 33Q23 42 32 45Q23 48 20 57Q17 48 8 45Q17 42 20 33Z" fill="#a84a5c"/><path d="M20 73Q23 82 32 85Q23 88 20 97Q17 88 8 85Q17 82 20 73Z" fill="#a84a5c"/><path d="M20 113Q23 122 32 125Q23 128 20 137Q17 128 8 125Q17 122 20 113Z" fill="#a84a5c"/><path d="M20 153Q23 162 32 165Q23 168 20 177Q17 168 8 165Q17 162 20 153Z" fill="#a84a5c"/><path d="M20 193Q23 202 32 205Q23 208 20 217Q17 208 8 205Q17 202 20 193Z" fill="#a84a5c"/><path d="M20 233Q23 242 32 245Q23 248 20 257Q17 248 8 245Q17 242 20 233Z" fill="#a84a5c"/><path d="M60 -7Q63 2 72 5Q63 8 60 17Q57 8 48 5Q57 2 60 -7Z" fill="#a84a5c"/><path d="M60 33Q63 42 72 45Q63 48 60 57Q57 48 48 45Q57 42 60 33Z" fill="#a84a5c"/><path d="M60 73Q63 82 72 85Q63 88 60 97Q57 88 48 85Q57 82 60 73Z" fill="#a84a5c"/><path d="M60 113Q63 122 72 125Q63 128 60 137Q57 128 48 125Q57 122 60 113Z" fill="#a84a5c"/><path d="M60 153Q63 162 72 165Q63 168 60 177Q57 168 48 165Q57 162 60 153Z" fill="#a84a5c"/><path d="M60 193Q63 202 72 205Q63 208 60 217Q57 208 48 205Q57 202 60 193Z" fill="#a84a5c"/><path d="M60 233Q63 242 72 245Q63 248 60 257Q57 248 48 245Q57 242 60 233Z" fill="#a84a5c"/><path d="M100 -7Q103 2 112 5Q103 8 100 17Q97 8 88 5Q97 2 100 -7Z" fill="#a84a5c"/><path d="M100 33Q103 42 112 45Q103 48 100 57Q97 48 88 45Q97 42 100 33Z" fill="#a84a5c"/><path d="M100 73Q103 82 112 85Q103 88 100 97Q97 88 88 85Q97 82 100 73Z" fill="#a84a5c"/><path d="M100 113Q103 122 112 125Q103 128 100 137Q97 128 88 125Q97 122 100 113Z" fill="#a84a5c"/><path d="M100 153Q103 162 112 165Q103 168 100 177Q97 168 88 165Q97 162 100 153Z" fill="#a84a5c"/><path d="M100 193Q103 202 112 205Q103 208 100 217Q97 208 88 205Q97 202 100 193Z" fill="#a84a5c"/><path d="M100 233Q103 242 112 245Q103 248 100 257Q97 248 88 245Q97 242 100 233Z" fill="#a84a5c"/><path d="M140 -7Q143 2 152 5Q143 8 140 17Q137 8 128 5Q137 2 140 -7Z" fill="#a84a5c"/><path d="M140 33Q143 42 152 45Q143 48 140 57Q137 48 128 45Q137 42 140 33Z" fill="#a84a5c"/><path d="M140 73Q143 82 152 85Q143 88 140 97Q137 88 128 85Q137 82 140 73Z" fill="#a84a5c"/><path d="M140 113Q143 122 152 125Q143 128 140 137Q137 128 128 125Q137 122 140 113Z" fill="#a84a5c"/><path d="M140 153Q143 162 152 165Q143 168 140 177Q137 168 128 165Q137 162 140 153Z" fill="#a84a5c"/><path d="M140 193Q143 202 152 205Q143 208 140 217Q137 208 128 205Q137 202 140 193Z" fill="#a84a5c"/><path d="M140 233Q143 242 152 245Q143 248 140 257Q137 248 128 245Q137 242 140 233Z" fill="#a84a5c"/><path d="M180 -7Q183 2 192 5Q183 8 180 17Q177 8 168 5Q177 2 180 -7Z" fill="#a84a5c"/><path d="M180 33Q183 42 192 45Q183 48 180 57Q177 48 168 45Q177 42 180 33Z" fill="#a84a5c"/><path d="M180 73Q183 82 192 85Q183 88 180 97Q177 88 168 85Q177 82 180 73Z" fill="#a84a5c"/><path d="M180 113Q183 122 192 125Q183 128 180 137Q177 128 168 125Q177 122 180 113Z" fill="#a84a5c"/><path d="M180 153Q183 162 192 165Q183 168 180 177Q177 168 168 165Q177 162 180 153Z" fill="#a84a5c"/><path d="M180 193Q183 202 192 205Q183 208 180 217Q177 208 168 205Q177 202 180 193Z" fill="#a84a5c"/><path d="M180 233Q183 242 192 245Q183 248 180 257Q177 248 168 245Q177 242 180 233Z" fill="#a84a5c"/><path d="M220 -7Q223 2 232 5Q223 8 220 17Q217 8 208 5Q217 2 220 -7Z" fill="#a84a5c"/><path d="M220 33Q223 42 232 45Q223 48 220 57Q217 48 208 45Q217 42 220 33Z" fill="#a84a5c"/><path d="M220 73Q223 82 232 85Q223 88 220 97Q217 88 208 85Q217 82 220 73Z" fill="#a84a5c"/><path d="M220 113Q223 122 232 125Q223 128 220 137Q217 128 208 125Q217 122 220 113Z" fill="#a84a5c"/><path d="M220 153Q223 162 232 165Q223 168 220 177Q217 168 208 165Q217 162 220 153Z" fill="#a84a5c"/><path d="M220 193Q223 202 232 205Q223 208 220 217Q217 208 208 205Q217 202 220 193Z" fill="#a84a5c"/><path d="M220 233Q223 242 232 245Q223 248 220 257Q217 248 208 245Q217 242 220 233Z" fill="#a84a5c"/><path d="M260 -7Q263 2 272 5Q263 8 260 17Q257 8 248 5Q257 2 260 -7Z" fill="#a84a5c"/><path d="M260 33Q263 42 272 45Q263 48 260 57Q257 48 248 45Q257 42 260 33Z" fill="#a84a5c"/><path d="M260 73Q263 82 272 85Q263 88 260 97Q257 88 248 85Q257 82 260 73Z" fill="#a84a5c"/><path d="M260 113Q263 122 272 125Q263 128 260 137Q257 128 248 125Q257 122 260 113Z" fill="#a84a5c"/><path d="M260 153Q263 162 272 165Q263 168 260 177Q257 168 248 165Q257 162 260 153Z" fill="#a84a5c"/><path d="M260 193Q263 202 272 205Q263 208 260 217Q257 208 248 205Q257 202 260 193Z" fill="#a84a5c"/><path d="M260 233Q263 242 272 245Q263 248 260 257Q257 248 248 245Q257 242 260 233Z" fill="#a84a5c"/><path d="M300 -7Q303 2 312 5Q303 8 300 17Q297 8 288 5Q297 2 300 -7Z" fill="#a84a5c"/><path d="M300 33Q303 42 312 45Q303 48 300 57Q297 48 288 45Q297 42 300 33Z" fill="#a84a5c"/><path d="M300 73Q303 82 312 85Q303 88 300 97Q297 88 288 85Q297 82 300 73Z" fill="#a84a5c"/><path d="M300 113Q303 122 312 125Q303 128 300 137Q297 128 288 125Q297 122 300 113Z" fill="#a84a5c"/><path d="M300 153Q303 162 312 165Q303 168 300 177Q297 168 288 165Q297 162 300 153Z" fill="#a84a5c"/><path d="M300 193Q303 202 312 205Q303 208 300 217Q297 208 288 205Q297 202 300 193Z" fill="#a84a5c"/><path d="M300 233Q303 242 312 245Q303 248 300 257Q297 248 288 245Q297 242 300 233Z" fill="#a84a5c"/><rect x="28" y="16" width="116" height="12" fill="#5a3420" rx="4"/><rect x="37" y="30" width="108" height="176" fill="#0000002e" rx="8"/><rect x="32" y="24" width="108" height="176" fill="#fff" rx="8"/><rect x="37.0" y="31" width="98.0" height="26" fill="#e7eef7" rx="7"/><rect x="76.0" y="44" width="20" height="20" fill="#141b33" rx="4"/><rect x="32" y="133.1" width="108" height="38" fill="#1b2452" /><path d="M32 152.1q5.4 -14 10.8 0t10.8 0q5.4 -14 10.8 0t10.8 0q5.4 -14 10.8 0t10.8 0q5.4 -14 10.8 0t10.8 0q5.4 -14 10.8 0t10.8 0" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="176" y="16" width="116" height="12" fill="#5a3420" rx="4"/><rect x="185" y="30" width="108" height="176" fill="#0000002e" rx="8"/><rect x="180" y="24" width="108" height="176" fill="#fff" rx="8"/><rect x="185.0" y="31" width="98.0" height="26" fill="#e7eef7" rx="7"/><rect x="224.0" y="44" width="20" height="20" fill="#141b33" rx="4"/><rect x="180" y="133.1" width="108" height="38" fill="#1b2452" /><path d="M180 152.1q5.4 -14 10.8 0t10.8 0q5.4 -14 10.8 0t10.8 0q5.4 -14 10.8 0t10.8 0q5.4 -14 10.8 0t10.8 0q5.4 -14 10.8 0t10.8 0" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="145" y="20" width="30" height="30" fill="#8a5433" rx="4"/><circle cx="160" cy="35" r="9" fill="#ffe08a"/><rect x="125" y="230" width="70" height="8" fill="#141b33" rx="2"/><rect x="5" y="5" width="310" height="240" fill="none" stroke="#fff" stroke-width="10"/></svg><h3>2 camas</h3><p>Para 2 personas.</p><div class="precio">$600<small>MXN</small></div><span class="ir">Reservar</span></button><button type="button" class="cuarto" data-book="Suite" style="--f:#071a3d;--c:#fff;--b:#ffc21a;--bt:#0a2347"><svg viewBox="0 0 320 250" aria-hidden="true"><defs></defs><rect x="0" y="0" width="320" height="250" fill="#8fa6cc" /><path d="M20 -7Q23 2 32 5Q23 8 20 17Q17 8 8 5Q17 2 20 -7Z" fill="#6680b0"/><path d="M20 33Q23 42 32 45Q23 48 20 57Q17 48 8 45Q17 42 20 33Z" fill="#6680b0"/><path d="M20 73Q23 82 32 85Q23 88 20 97Q17 88 8 85Q17 82 20 73Z" fill="#6680b0"/><path d="M20 113Q23 122 32 125Q23 128 20 137Q17 128 8 125Q17 122 20 113Z" fill="#6680b0"/><path d="M20 153Q23 162 32 165Q23 168 20 177Q17 168 8 165Q17 162 20 153Z" fill="#6680b0"/><path d="M20 193Q23 202 32 205Q23 208 20 217Q17 208 8 205Q17 202 20 193Z" fill="#6680b0"/><path d="M20 233Q23 242 32 245Q23 248 20 257Q17 248 8 245Q17 242 20 233Z" fill="#6680b0"/><path d="M60 -7Q63 2 72 5Q63 8 60 17Q57 8 48 5Q57 2 60 -7Z" fill="#6680b0"/><path d="M60 33Q63 42 72 45Q63 48 60 57Q57 48 48 45Q57 42 60 33Z" fill="#6680b0"/><path d="M60 73Q63 82 72 85Q63 88 60 97Q57 88 48 85Q57 82 60 73Z" fill="#6680b0"/><path d="M60 113Q63 122 72 125Q63 128 60 137Q57 128 48 125Q57 122 60 113Z" fill="#6680b0"/><path d="M60 153Q63 162 72 165Q63 168 60 177Q57 168 48 165Q57 162 60 153Z" fill="#6680b0"/><path d="M60 193Q63 202 72 205Q63 208 60 217Q57 208 48 205Q57 202 60 193Z" fill="#6680b0"/><path d="M60 233Q63 242 72 245Q63 248 60 257Q57 248 48 245Q57 242 60 233Z" fill="#6680b0"/><path d="M100 -7Q103 2 112 5Q103 8 100 17Q97 8 88 5Q97 2 100 -7Z" fill="#6680b0"/><path d="M100 33Q103 42 112 45Q103 48 100 57Q97 48 88 45Q97 42 100 33Z" fill="#6680b0"/><path d="M100 73Q103 82 112 85Q103 88 100 97Q97 88 88 85Q97 82 100 73Z" fill="#6680b0"/><path d="M100 113Q103 122 112 125Q103 128 100 137Q97 128 88 125Q97 122 100 113Z" fill="#6680b0"/><path d="M100 153Q103 162 112 165Q103 168 100 177Q97 168 88 165Q97 162 100 153Z" fill="#6680b0"/><path d="M100 193Q103 202 112 205Q103 208 100 217Q97 208 88 205Q97 202 100 193Z" fill="#6680b0"/><path d="M100 233Q103 242 112 245Q103 248 100 257Q97 248 88 245Q97 242 100 233Z" fill="#6680b0"/><path d="M140 -7Q143 2 152 5Q143 8 140 17Q137 8 128 5Q137 2 140 -7Z" fill="#6680b0"/><path d="M140 33Q143 42 152 45Q143 48 140 57Q137 48 128 45Q137 42 140 33Z" fill="#6680b0"/><path d="M140 73Q143 82 152 85Q143 88 140 97Q137 88 128 85Q137 82 140 73Z" fill="#6680b0"/><path d="M140 113Q143 122 152 125Q143 128 140 137Q137 128 128 125Q137 122 140 113Z" fill="#6680b0"/><path d="M140 153Q143 162 152 165Q143 168 140 177Q137 168 128 165Q137 162 140 153Z" fill="#6680b0"/><path d="M140 193Q143 202 152 205Q143 208 140 217Q137 208 128 205Q137 202 140 193Z" fill="#6680b0"/><path d="M140 233Q143 242 152 245Q143 248 140 257Q137 248 128 245Q137 242 140 233Z" fill="#6680b0"/><path d="M180 -7Q183 2 192 5Q183 8 180 17Q177 8 168 5Q177 2 180 -7Z" fill="#6680b0"/><path d="M180 33Q183 42 192 45Q183 48 180 57Q177 48 168 45Q177 42 180 33Z" fill="#6680b0"/><path d="M180 73Q183 82 192 85Q183 88 180 97Q177 88 168 85Q177 82 180 73Z" fill="#6680b0"/><path d="M180 113Q183 122 192 125Q183 128 180 137Q177 128 168 125Q177 122 180 113Z" fill="#6680b0"/><path d="M180 153Q183 162 192 165Q183 168 180 177Q177 168 168 165Q177 162 180 153Z" fill="#6680b0"/><path d="M180 193Q183 202 192 205Q183 208 180 217Q177 208 168 205Q177 202 180 193Z" fill="#6680b0"/><path d="M180 233Q183 242 192 245Q183 248 180 257Q177 248 168 245Q177 242 180 233Z" fill="#6680b0"/><path d="M220 -7Q223 2 232 5Q223 8 220 17Q217 8 208 5Q217 2 220 -7Z" fill="#6680b0"/><path d="M220 33Q223 42 232 45Q223 48 220 57Q217 48 208 45Q217 42 220 33Z" fill="#6680b0"/><path d="M220 73Q223 82 232 85Q223 88 220 97Q217 88 208 85Q217 82 220 73Z" fill="#6680b0"/><path d="M220 113Q223 122 232 125Q223 128 220 137Q217 128 208 125Q217 122 220 113Z" fill="#6680b0"/><path d="M220 153Q223 162 232 165Q223 168 220 177Q217 168 208 165Q217 162 220 153Z" fill="#6680b0"/><path d="M220 193Q223 202 232 205Q223 208 220 217Q217 208 208 205Q217 202 220 193Z" fill="#6680b0"/><path d="M220 233Q223 242 232 245Q223 248 220 257Q217 248 208 245Q217 242 220 233Z" fill="#6680b0"/><path d="M260 -7Q263 2 272 5Q263 8 260 17Q257 8 248 5Q257 2 260 -7Z" fill="#6680b0"/><path d="M260 33Q263 42 272 45Q263 48 260 57Q257 48 248 45Q257 42 260 33Z" fill="#6680b0"/><path d="M260 73Q263 82 272 85Q263 88 260 97Q257 88 248 85Q257 82 260 73Z" fill="#6680b0"/><path d="M260 113Q263 122 272 125Q263 128 260 137Q257 128 248 125Q257 122 260 113Z" fill="#6680b0"/><path d="M260 153Q263 162 272 165Q263 168 260 177Q257 168 248 165Q257 162 260 153Z" fill="#6680b0"/><path d="M260 193Q263 202 272 205Q263 208 260 217Q257 208 248 205Q257 202 260 193Z" fill="#6680b0"/><path d="M260 233Q263 242 272 245Q263 248 260 257Q257 248 248 245Q257 242 260 233Z" fill="#6680b0"/><path d="M300 -7Q303 2 312 5Q303 8 300 17Q297 8 288 5Q297 2 300 -7Z" fill="#6680b0"/><path d="M300 33Q303 42 312 45Q303 48 300 57Q297 48 288 45Q297 42 300 33Z" fill="#6680b0"/><path d="M300 73Q303 82 312 85Q303 88 300 97Q297 88 288 85Q297 82 300 73Z" fill="#6680b0"/><path d="M300 113Q303 122 312 125Q303 128 300 137Q297 128 288 125Q297 122 300 113Z" fill="#6680b0"/><path d="M300 153Q303 162 312 165Q303 168 300 177Q297 168 288 165Q297 162 300 153Z" fill="#6680b0"/><path d="M300 193Q303 202 312 205Q303 208 300 217Q297 208 288 205Q297 202 300 193Z" fill="#6680b0"/><path d="M300 233Q303 242 312 245Q303 248 300 257Q297 248 288 245Q297 242 300 233Z" fill="#6680b0"/><rect x="24" y="16" width="144" height="12" fill="#5a3420" rx="4"/><rect x="33" y="30" width="136" height="176" fill="#0000002e" rx="8"/><rect x="28" y="24" width="136" height="176" fill="#fff" rx="8"/><rect x="33.0" y="31" width="60.0" height="26" fill="#e7eef7" rx="7"/><rect x="53.0" y="44" width="20" height="20" fill="#141b33" rx="4"/><rect x="99.0" y="31" width="60.0" height="26" fill="#e7eef7" rx="7"/><rect x="119.0" y="44" width="20" height="20" fill="#141b33" rx="4"/><rect x="28" y="133.1" width="136" height="38" fill="#1b2452" /><path d="M28 152.1q5.7 -14 11.3 0t11.3 0q5.7 -14 11.3 0t11.3 0q5.7 -14 11.3 0t11.3 0q5.7 -14 11.3 0t11.3 0q5.7 -14 11.3 0t11.3 0q5.7 -14 11.3 0t11.3 0" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="170" y="20" width="30" height="30" fill="#8a5433" rx="4"/><circle cx="185" cy="35" r="9" fill="#ffe08a"/><rect x="262" y="60" width="38" height="120" fill="#1f63cf" rx="8"/><rect x="288" y="60" width="14" height="120" fill="#174fa9" rx="6"/><rect x="264" y="64" width="26" height="54" fill="#5b97ea" rx="6"/><rect x="264" y="122" width="26" height="54" fill="#5b97ea" rx="6"/><circle cx="222" cy="120" r="22" fill="#8a5433"/><circle cx="222" cy="120" r="8" fill="#43975f"/><rect x="5" y="5" width="310" height="240" fill="none" stroke="#fff" stroke-width="10"/></svg><h3>Suite</h3><p>Algunas con sala, área de estar y balcón.</p><div class="precio">$900<small>MXN</small></div><span class="ir">Reservar</span></button></div>
 </section>
 
-<section class="intro">
-  <p class="lead rv" id="lead">Un hotel en el <em class="hl o">centro de Mérida</em>, a pocos pasos de la <em class="hl b">terminal de ADO</em>, con <mark class="hl y">alberca, estacionamiento, wifi gratis</mark> y recepción las 24 horas.</p>
-  <div class="stats">
-    <div class="stat rv"><b data-n="200">0<small>m</small></b><p>a la terminal de ADO</p></div>
-    <div class="stat rv"><b data-n="1">0<small>km</small></b><p>a la Plaza Grande</p></div>
-    <div class="stat rv"><b data-n="24">0<small>h</small></b><p>recepción siempre abierta</p></div>
-    <div class="stat rv"><b>12:00</b><p>check-in. Salida hasta las 12:00</p></div>
-  </div>
+<section class="serv" id="servicios">
+  <div class="foto"><img src="assets/hotel-patio.webp" alt="Patio con plantas y edificio con balcones" loading="lazy"></div>
+  <div class="txt"><h2>Llegas, te instalas y listo</h2><div class="grupos"><div class=""><h3>A cualquier hora</h3><ul><li><svg class="ico"><use href="#i-bell"/></svg><div><b>Recepción 24 horas</b>Llega a la hora que llegues.</div></li><li><svg class="ico"><use href="#i-clock"/></svg><div><b>Check-in 12:00</b>Salida hasta las 12:00.</div></li><li><svg class="ico"><use href="#i-food"/></svg><div><b>Servicio a la habitación</b>Y restaurante Petropolys.</div></li></ul></div><div class=""><h3>En tu cuarto</h3><ul><li><svg class="ico"><use href="#i-snow"/></svg><div><b>Aire acondicionado</b>Descansa fresco.</div></li><li><svg class="ico"><use href="#i-tv"/></svg><div><b>TV por cable</b>En las habitaciones.</div></li><li><svg class="ico"><use href="#i-bed"/></svg><div><b>Suites con balcón</b>Algunas con sala de estar.</div></li></ul></div><div class=""><h3>En el hotel</h3><ul><li><svg class="ico"><use href="#i-wifi"/></svg><div><b>Wifi gratis</b>En todo el hotel.</div></li><li><svg class="ico"><use href="#i-pool"/></svg><div><b>Alberca</b>Para los días de calor.</div></li><li><svg class="ico"><use href="#i-car"/></svg><div><b>Estacionamiento gratis</b>Enfrente del hotel.</div></li><li><svg class="ico"><use href="#i-laundry"/></svg><div><b>Lavandería</b>Para viajes largos.</div></li></ul></div><div class="extra"><h3>Con costo adicional</h3><ul><li><svg class="ico"><use href="#i-paw"/></svg><div><b>Mascotas</b>Avísanos al reservar.</div></li><li><svg class="ico"><use href="#i-plane"/></svg><div><b>Traslado al aeropuerto</b>Ida y vuelta.</div></li></ul></div></div></div>
 </section>
 
-<section class="dark-sec" id="hotel">
-  <div class="kicker">EL HOTEL</div>
-  <h2 class="h2 split"><span class="ln"><span>Todo lo que tiene</span></span><span class="ln"><span>tu <em>estancia.</em></span></span></h2>
-  <div class="room rv" style="transition-delay:0.00s" data-book="Habitación"><div class="pic p1"><img src="assets/habitacion.webp" alt="Habitación con dos camas" loading="lazy"></div><div class="name">Habitaciones</div><div class="meta"><div><b>Desde $450 MXN</b><span class="tp">1 cama (1 persona) $450<br>King Size $550<br>2 camas (2 personas) $600</span><p>Wifi gratis, TV por cable y aire acondicionado</p></div><div class="arr">→</div></div></div>
-  <div class="room rv" style="transition-delay:0.10s" data-book="Suite"><div class="pic p2"><div><svg viewBox="0 0 24 24"><use href="#i-bed"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="name">Suites</div><div class="meta"><div><b>$900 MXN</b><p>Algunas con sala, área de estar y balcón</p></div><div class="arr">→</div></div></div>
-  <div class="room rv" style="transition-delay:0.20s"><div class="pic p3"><div><svg viewBox="0 0 24 24"><use href="#i-pool"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="name">Alberca</div><div class="meta"><div><b>En el hotel</b><p>Para refrescarte después de recorrer Mérida</p></div><div class="arr">→</div></div></div>
-  <div class="room rv" style="transition-delay:0.30s" data-href="https://cafepetropolys.com" role="link" tabindex="0" aria-label="Restaurante Petropolys: abrir su sitio"><div class="pic p4"><img src="assets/restaurante.webp" alt="Fachada del Restaurante Petropolys" loading="lazy"></div><div class="name">Restaurante <span class="h24">24 HORAS</span></div><div class="meta"><div><b>Petropolys</b><p>Abierto las 24 horas. Cocina yucateca, con tarifas especiales para huéspedes</p></div><div class="arr">→</div></div></div>
+<section class="resta" id="restaurante">
+  <div class="txt"><div class="h24">24<small>horas</small></div><h2>Restaurante Petropolys</h2><p class="bajada">Cocina yucateca a cualquier hora del día o de la noche, con tarifas especiales para huéspedes.</p><a class="btn" href="https://cafepetropolys.com" target="_blank" rel="noopener">Ver el sitio del restaurante</a></div>
+  <img src="assets/restaurante.webp" alt="Fachada amarilla y coral del restaurante Petropolys" loading="lazy">
 </section>
 
-<section class="dark-sec tarifas" id="tarifas">
-  <div class="kicker">TARIFAS</div>
-  <h2 class="h2 split"><span class="ln"><span>Elige tu</span></span><span class="ln"><span><em>habitación.</em></span></span></h2>
-  <div class="tgrid">
-    <div class="tcard rv" style="transition-delay:0.00s" data-book="Habitación 1 cama" role="button" tabindex="0" aria-label="Habitación 1 cama: reservar"><div class="tpic"><div class="ph"><svg viewBox="0 0 24 24"><use href="#i-bed"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="tbody"><h3>Habitación 1 cama</h3><p>1 persona</p><div class="tprice"><b>$450</b><small>MXN</small></div><span class="tgo">Reservar <i>→</i></span></div></div>
-    <div class="tcard rv" style="transition-delay:0.08s" data-book="Habitación King Size" role="button" tabindex="0" aria-label="Habitación King Size: reservar"><div class="tpic"><div class="ph"><svg viewBox="0 0 24 24"><use href="#i-bed"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="tbody"><h3>Habitación King Size</h3><div class="tprice"><b>$550</b><small>MXN</small></div><span class="tgo">Reservar <i>→</i></span></div></div>
-    <div class="tcard rv" style="transition-delay:0.16s" data-book="Habitación 2 camas" role="button" tabindex="0" aria-label="Habitación 2 camas: reservar"><div class="tpic"><img src="assets/habitacion.webp" alt="Habitación 2 camas" loading="lazy"></div><div class="tbody"><h3>Habitación 2 camas</h3><p>2 personas</p><div class="tprice"><b>$600</b><small>MXN</small></div><span class="tgo">Reservar <i>→</i></span></div></div>
-    <div class="tcard rv" style="transition-delay:0.24s" data-book="Suite" role="button" tabindex="0" aria-label="Suite: reservar"><div class="tpic"><div class="ph"><svg viewBox="0 0 24 24"><use href="#i-bed"/></svg><span>AQUÍ VA LA FOTO</span></div></div><div class="tbody"><h3>Suite</h3><div class="tprice"><b>$900</b><small>MXN</small></div><span class="tgo">Reservar <i>→</i></span></div></div>
-  </div>
-  <p class="tnote"><a href="https://wa.me/529999238554" target="_blank" rel="noopener">Precios en pesos mexicanos. ¿Necesitas ayuda con tu reserva? Contáctanos por WhatsApp.</a></p>
-</section>
+<section class="fotos" id="fotos"><div class="in"><h2>Así te esperamos</h2><div class="mosaico"><button type="button" data-t="Habitación con dos camas" aria-label="Ampliar: Habitación con dos camas"><img src="assets/habitacion.webp" alt="Habitación con dos camas" loading="lazy" width="1100" height="825"></button><button type="button" data-t="Fachada azul sobre la calle 69" aria-label="Ampliar: Fachada azul sobre la calle 69"><img src="assets/hotel-fachada.webp" alt="Fachada azul sobre la calle 69" loading="lazy" width="1100" height="825"></button><button type="button" data-t="Letrero del hotel y estacionamiento" aria-label="Ampliar: Letrero del hotel y estacionamiento"><img src="assets/hotel-calle.webp" alt="Letrero del hotel y estacionamiento" loading="lazy" width="1100" height="825"></button><button type="button" data-t="Camas tendidas en una habitación" aria-label="Ampliar: Camas tendidas en una habitación"><img src="assets/hotel-habitaciones.webp" alt="Camas tendidas en una habitación" loading="lazy" width="1100" height="825"></button></div></div></section>
+<dialog class="visor" id="visor" aria-label="Foto ampliada"><img id="vi" alt=""><p id="vp"></p><div><button type="button" id="va">Anterior</button><button type="button" id="vc">Cerrar</button><button type="button" id="vs">Siguiente</button></div></dialog>
 
-<section class="amen" id="servicios">
-  <div class="kicker ap">SERVICIOS</div>
-  <h2 class="h2 ap split"><span class="ln"><span>Llegas, te instalas</span></span><span class="ln"><span>y <em>listo.</em></span></span></h2>
-  <div class="chips">
-    <div class="chip rv"><svg class="ico"><use href="#i-bell"/></svg><div><h3>Recepción 24 horas</h3><p>Llega a la hora que llegues.</p></div></div>
-    <div class="chip rv"><svg class="ico"><use href="#i-wifi"/></svg><div><h3>Wifi gratis</h3><p>En todo el hotel.</p></div></div>
-    <div class="chip rv"><svg class="ico"><use href="#i-car"/></svg><div><h3>Estacionamiento</h3><p>Gratis, enfrente del hotel.</p></div></div>
-    <div class="chip rv"><svg class="ico"><use href="#i-pool"/></svg><div><h3>Alberca</h3><p>Para los días de calor.</p></div></div>
-    <div class="chip rv"><svg class="ico"><use href="#i-snow"/></svg><div><h3>Aire acondicionado</h3><p>Descansa fresco.</p></div></div>
-    <div class="chip rv"><svg class="ico"><use href="#i-tv"/></svg><div><h3>TV por cable</h3><p>En las habitaciones.</p></div></div>
-    <div class="chip rv"><svg class="ico"><use href="#i-laundry"/></svg><div><h3>Lavandería</h3><p>Para viajes largos.</p></div></div>
-    <div class="chip rv"><svg class="ico"><use href="#i-food"/></svg><div><h3>Servicio a la habitación</h3><p>Y restaurante Petropolys.</p></div></div>
-    <div class="chip rv"><svg class="ico"><use href="#i-paw"/></svg><div><h3>Mascotas</h3><p>Se aceptan mascotas, con costo adicional.</p></div></div>
-    <div class="chip rv"><svg class="ico"><use href="#i-plane"/></svg><div><h3>Traslado al aeropuerto</h3><p>Con costo adicional.</p></div></div>
-    <div class="chip rv"><svg class="ico"><use href="#i-clock"/></svg><div><h3>Check-in 12:00</h3><p>Check-out hasta las 12:00.</p></div></div>
-    <div class="chip rv"><svg class="ico"><use href="#i-bed"/></svg><div><h3>Suites con balcón</h3><p>Algunas con sala de estar.</p></div></div>
-  </div>
-  <div class="gal">
-    <div class="kicker ap">EL LUGAR</div>
-    <h2 class="h2 ap split"><span class="ln"><span>Así te</span></span><span class="ln"><span><em>esperamos.</em></span></span></h2>
-    <div class="gal-grid">
-      <figure class="gal-i rv"><img src="assets/hotel-fachada.webp" alt="Fachada azul del Hotel Tierra del Sol" loading="lazy" width="1100" height="825"></figure>
-      <figure class="gal-i rv"><img src="assets/hotel-calle.webp" alt="Letrero del hotel y estacionamiento sobre la calle" loading="lazy" width="1100" height="825"></figure>
-      <figure class="gal-i rv"><img src="assets/hotel-habitaciones.webp" alt="Habitación con dos camas" loading="lazy" width="1100" height="825"></figure>
-      <figure class="gal-i rv"><img src="assets/hotel-patio.webp" alt="Patio con plantas y edificio con balcones" loading="lazy" width="1100" height="825"></figure>
-    </div>
-  </div>
-</section>
+<section class="donde" id="cerca"><div class="in">
+  <h2>Cerca de todo lo que quieres conocer</h2>
+  <ul class="via"><li style="--k:0" class="aqui"><span><b>Aquí estás</b>Hotel Tierra del Sol</span></li><li style="--k:0.1818"><span><b>200 m</b>Terminal de ADO</span></li><li style="--k:0.7273"><span><b>0.8 km</b>Casa Catherwood</span></li><li style="--k:0.8182"><span><b>0.9 km</b>Museo Casa Montejo</span></li><li style="--k:0.9091"><span><b>1 km</b>Plaza Grande</span></li><li style="--k:1"><span><b>1.1 km</b>Catedral de Mérida</span></li></ul>
+  <div class="llegar"><div class="txt"><address>Calle 69 núm. 570-B,<br>entre 72 y 74, Centro,<br>97000 Mérida</address><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Hotel+Tierra+del+Sol+Calle+69+570B+Merida+Yucatan" target="_blank" rel="noopener">Cómo llegar</a></div><div class="mapa" id="mapa"><svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="440" fill="#dcebf5"/><g stroke="#fff" stroke-width="30"><path d="M0 230H600M130 0V440M470 0V440"/></g><g stroke="#fff" stroke-width="16"><path d="M0 60H600M0 390H600"/></g><g font-family="Figtree,sans-serif" font-weight="700" font-size="17" fill="#0a2347"><text x="190" y="236">Calle 69</text><text transform="translate(136 180) rotate(-90)">Calle 74</text><text transform="translate(476 180) rotate(-90)">Calle 72</text></g><g transform="translate(262 128) scale(.8)" ><path d="M43 20L50 0L57 20Z" fill="#7b1f30" transform="rotate(0.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="#7b1f30" transform="rotate(30.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="#7b1f30" transform="rotate(60.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="#7b1f30" transform="rotate(90.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="#7b1f30" transform="rotate(120.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="#7b1f30" transform="rotate(150.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="#7b1f30" transform="rotate(180.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="#7b1f30" transform="rotate(210.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="#7b1f30" transform="rotate(240.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="#7b1f30" transform="rotate(270.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="#7b1f30" transform="rotate(300.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="#7b1f30" transform="rotate(330.0 50 50)"/><circle cx="50" cy="50" r="28" fill="#7b1f30"/></g></svg></div></div>
+</div></section>
 
-<section class="near" id="cerca">
-  <div class="kicker">UBICACIÓN</div>
-  <h2 class="h2 split"><span class="ln"><span>Cerca de todo lo que</span></span><span class="ln"><span>quieres <em>conocer.</em></span></span></h2>
-  <div class="near-grid">
-  <div class="near-l">
-  <div class="bars" id="bars">
-    <div class="bar"><span>Terminal de ADO</span><div class="tr"><i style="--w:6%"></i></div><b>200 m</b></div>
-    <div class="bar"><span>Casa Catherwood</span><div class="tr"><i style="--w:72%"></i></div><b>0.8 km</b></div>
-    <div class="bar"><span>Museo Casa Montejo</span><div class="tr"><i style="--w:81%"></i></div><b>0.9 km</b></div>
-    <div class="bar"><span>Plaza Grande</span><div class="tr"><i style="--w:90%"></i></div><b>1 km</b></div>
-    <div class="bar"><span>Catedral de Mérida</span><div class="tr"><i style="--w:100%"></i></div><b>1.1 km</b></div>
-  </div>
-  <div style="margin-top:clamp(34px,5vw,60px);display:flex;gap:14px;flex-wrap:wrap;align-items:center">
-    <a class="pill big" style="background:var(--cream);color:var(--ink)" href="https://www.google.com/maps/search/?api=1&query=Hotel+Tierra+del+Sol+Calle+69+570B+Merida+Yucatan" target="_blank" rel="noopener">Cómo llegar →</a>
-    <span class="addr">Calle 69 núm. 570-B entre 72 y 74,<br>Col. Centro, 97000 Mérida</span>
-  </div>
-  </div>
-  <div class="map rv"><iframe title="Mapa: Hotel Tierra del Sol, Calle 69 núm. 570-B, Mérida" src="https://maps.google.com/maps?q=Calle+69+570B+Centro+Merida+Yucatan&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Hotel+Tierra+del+Sol+Calle+69+570B+Merida+Yucatan" target="_blank" rel="noopener">Abrir en Google Maps ↗</a></div>
-  </div>
-</section>
-
-<section class="faq" id="faq">
-  <div class="wrap">
-    <div><div class="kicker">PREGUNTAS</div><h2 class="h2 split"><span class="ln"><span>Lo que casi</span></span><span class="ln"><span>todos <em>preguntan.</em></span></span></h2></div>
-    <div>
-      <details class="rv"><summary>¿A qué hora es el check-in y el check-out?</summary><p>El check-in es a las 12:00 y el check-out hasta las 12:00.</p></details>
-      <details class="rv"><summary>¿Tienen estacionamiento?</summary><p>Sí, el estacionamiento está enfrente del hotel y no tiene costo.</p></details>
-      <details class="rv"><summary>¿Aceptan mascotas?</summary><p>Sí, se aceptan mascotas con un costo adicional. Avísanos al reservar para dejarlo listo.</p></details>
-      <details class="rv"><summary>¿Hay wifi y alberca?</summary><p>Sí. El wifi es gratis y el hotel cuenta con alberca.</p></details>
-      <details class="rv"><summary>¿Puedo comer en el hotel?</summary><p>El restaurante Petropolys abre las 24 horas, sirve cocina yucateca y ofrece tarifas especiales para huéspedes. También hay servicio a la habitación.</p></details>
-      <details class="rv"><summary>¿Hay traslado al aeropuerto?</summary><p>Sí, hay servicio de traslado ida y vuelta con un costo adicional.</p></details>
-    </div>
-  </div>
-</section>
+<section class="faq" id="faq"><div class="in"><h2>Lo que casi todos preguntan</h2><div><details><summary>¿A qué hora es el check-in y el check-out?<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>El check-in es a las 12:00 y el check-out hasta las 12:00.</p></details><details><summary>¿Tienen estacionamiento?<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>Sí, el estacionamiento está enfrente del hotel y no tiene costo.</p></details><details><summary>¿Aceptan mascotas?<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>Sí, se aceptan mascotas con un costo adicional. Avísanos al reservar para dejarlo listo.</p></details><details><summary>¿Hay wifi y alberca?<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>Sí. El wifi es gratis y el hotel cuenta con alberca.</p></details><details><summary>¿Puedo comer en el hotel?<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>El restaurante Petropolys abre las 24 horas, sirve cocina yucateca y ofrece tarifas especiales para huéspedes. También hay servicio a la habitación.</p></details><details><summary>¿Hay traslado al aeropuerto?<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>Sí, hay servicio de traslado ida y vuelta con un costo adicional.</p></details></div></div></section>
 
 <section class="book" id="reservar">
-  <h2 class="h2 split"><span class="ln"><span>Reserva tu</span></span><span class="ln"><span><em>estancia.</em></span></span></h2>
-  <p class="sub rv">Elige tus fechas y te respondemos por WhatsApp para confirmar tu habitación.</p>
-  <form class="form rv" id="f">
+  <h2>Reserva tu estancia</h2>
+  <p class="bajada">Elige tus fechas y te respondemos por WhatsApp para confirmar tu habitación.</p>
+  <form class="form" id="f">
     <input type="hidden" id="d1"><input type="hidden" id="d2"><input type="hidden" id="g" value="2"><input type="hidden" id="r" value="Habitación">
     <div class="gc wide"><span class="gl">NOCHES DE ESTANCIA</span><div class="gv"><b id="vn">1</b><small id="tn">noche</small></div><input type="range" id="r2" min="1" max="14" value="1" aria-label="Noches de estancia"><span class="gh"><i>1 noche</i><i>14 noches</i></span></div>
     <div class="gc"><span class="gl">LLEGADA</span><div class="gv cal"><div class="gt"><small id="s1">Elige tu día</small><b id="v1">—</b><small id="t1"></small></div><div class="mc" id="mc"><div class="mh"><span class="nv" id="mp" role="button" tabindex="0" aria-label="Mes anterior">‹</span><span id="mt"></span><span class="nv" id="mn" role="button" tabindex="0" aria-label="Mes siguiente">›</span></div><div class="mw"><i>L</i><i>M</i><i>M</i><i>J</i><i>V</i><i>S</i><i>D</i></div><div class="md" id="md"></div></div></div><input type="hidden" id="r1" min="0" max="365" value="0"><span class="gh"><i>Toca un día en el calendario</i></span></div>
@@ -602,111 +342,60 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
     <div class="gc"><span class="gl">HABITACIÓN</span><div class="rt" id="rt" role="radiogroup" aria-label="Tipo de habitación"><span class="ro" role="radio" aria-checked="false" tabindex="0" data-i="0" aria-label="Habitación 1 cama, $450 pesos"><b>1 cama</b><small>$450</small></span><span class="ro" role="radio" aria-checked="false" tabindex="0" data-i="1" aria-label="Habitación King Size, $550 pesos"><b>King Size</b><small>$550</small></span><span class="ro" role="radio" aria-checked="false" tabindex="0" data-i="2" aria-label="Habitación 2 camas, $600 pesos"><b>2 camas</b><small>$600</small></span><span class="ro" role="radio" aria-checked="false" tabindex="0" data-i="3" aria-label="Suite, $900 pesos"><b>Suite</b><small>$900</small></span></div><span class="gh"><i id="rth">Elige una</i></span></div>
     <button type="submit" class="glint">Reservar por WhatsApp →</button>
   </form>
-  <div class="resumen" id="res"></div>
+  <div class="resumen" id="res" role="status"></div>
   <p class="nota" id="nota"><a href="https://wa.me/529999238554" target="_blank" rel="noopener">¿Necesitas ayuda con tu reserva? Contáctanos por WhatsApp.</a></p>
 </section>
-
-<footer id="ubicacion">
-  <div class="fcols">
-    <div><h4>HOTEL TIERRA DEL SOL</h4>Calle 69 núm. 570-B, entre 72 y 74<br>Col. Centro, 97000 Mérida, Yucatán<br>Tel. +52 999 923 8554</div>
-    <div><h4>EXPLORAR</h4><a href="#hotel">El hotel</a><a href="#servicios">Servicios</a><a href="#faq">Preguntas</a><a href="#reservar">Reservar</a></div>
-    <div><h4>CONTACTO</h4><a href="https://wa.me/529999238554">WhatsApp</a><a href="tel:+529999238554">Llamar</a></div>
-    <div><h4>CERCA</h4><a href="#cerca">Terminal de ADO · 200 m</a><a href="#cerca">Plaza Grande · 1 km</a><a href="#cerca">Catedral · 1.1 km</a></div>
+</main>
+<footer>
+  <div class="in pie">
+    <div><h3>Hotel Tierra del Sol</h3>Calle 69 núm. 570-B, entre 72 y 74<br>Col. Centro, 97000 Mérida, Yucatán</div>
+    <div><h3>Contacto</h3><a href="https://wa.me/529999238554" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+529999238554">+52 999 923 8554</a></div>
+    <div><h3>Ir a</h3><a href="#habitaciones">Habitaciones</a><a href="#servicios">Servicios</a><a href="#cerca">Ubicación</a><a href="#reservar">Reservar</a></div>
   </div>
-  <div class="giant">TIERRA DEL SOL</div>
+  <div class="letrero"><div class="marca"><span aria-hidden="true">Tierra del S</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(0.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(30.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(60.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(90.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(120.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(150.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(180.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(210.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(240.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(270.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(300.0 50 50)"/><path d="M43 20L50 0L57 20Z" fill="currentColor" transform="rotate(330.0 50 50)"/><circle cx="50" cy="50" r="28" fill="currentColor"/></svg><span aria-hidden="true">l</span></div></div>
 </footer>
-
-<div class="fab" id="fab">
-  <a class="tel" href="tel:+529999238554"><svg class="ico"><use href="#i-phone"/></svg><span>Llamar</span></a>
-  <a class="wa glint" href="https://wa.me/529999238554?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Hotel%20Tierra%20del%20Sol." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
-</div>
-
-<script src="viento.js"></script>
-<script src="iman.js"></script>
+<div class="fab" id="fab"><a class="tel" href="tel:+529999238554"><svg class="ico"><use href="#i-phone"/></svg>Llamar</a><a class="wa" href="https://wa.me/529999238554?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Hotel%20Tierra%20del%20Sol." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp</a></div>
 <script>
 (function(){
   var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $=function(i){return document.getElementById(i)};
-  var cl=function(v,a,b){return Math.max(a,Math.min(b,v))};
-  var hero=$("hero"),hcopy=$("hcopy"),arch=$("arch"),cue=$("cue"),top=$("top"),sun=$("sun"),prog=$("prog"),fab=$("fab"),lead=$("lead");
-  var ratio=766/1600;
-  var SD=!rm&&window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()');
-  if(SD)document.documentElement.classList.add('sd');
+  
+  // Portada: sol, luna, cielo y luces según la hora
+  var hero=$("hero"),hora=$("hora"),raiz=document.documentElement;
+  var lim=function(v){return Math.max(0,Math.min(1,v))};
+  function pinta(h){
+    var el=Math.sin(Math.PI*(h-6)/12),noc=lim((-.04-el)/.42),oc=lim(1-Math.abs(el-.04)/.42);
+    var t=(h-6)/12,l=((h+6)%24)/12,s=hero.style,m=innerWidth<760,x0=m?74:66,x1=m?108:102,al=m?28:58;
+    s.setProperty("--noc",noc.toFixed(3));s.setProperty("--ocaso",oc.toFixed(3));
+    s.setProperty("--sx",(x0+(x1-x0)*t).toFixed(2)+"%");s.setProperty("--sy",(72-al*Math.sin(Math.PI*t)).toFixed(2)+"%");
+    if(t<-.25||t>1.25)s.setProperty("--sy","130%");
+    s.setProperty("--lx",(x0+(x1-x0)*l).toFixed(2)+"%");s.setProperty("--ly",(l>0&&l<1?72-al*Math.sin(Math.PI*l):130).toFixed(2)+"%");
+    raiz.classList.toggle("noche",noc>.3)}
+  function texto(h){var H=Math.floor(h),M=Math.round((h-H)*60),p=(H%12||12)+":"+(M<10?"0":"")+M+(H<12?" am":" pm");$("ht").textContent=p;hora.setAttribute("aria-valuetext",p);
+    $("frase").textContent=h===12?"Hora de check-in. Pásale.":h<6||h>=21?"Aunque llegues de noche, recepción y restaurante están abiertos.":"¿A qué hora llegas? Siempre hay alguien en recepción."}
+  var tocado=false;
+  hora.addEventListener("input",function(){tocado=true;pinta(+hora.value);texto(+hora.value)});
+  addEventListener("resize",function(){pinta(+hora.value)});
+  if(rm){pinta(10)}else{pinta(5.4);var t0=null;requestAnimationFrame(function paso(t){if(tocado)return;t0=t0||t;var k=Math.min(1,(t-t0)/3200),h=5.4+(10-5.4)*(1-Math.pow(1-k,3));pinta(h);if(k<1)requestAnimationFrame(paso)})}
 
-  (function wrap(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
-    if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(" "))}else{var sp=document.createElement("span");sp.textContent=w;f.appendChild(sp)}});c.parentNode.replaceChild(f,c)}
-    else if(c.nodeType===1)wrap(c)})})(lead);
-  var spans=lead.querySelectorAll("span");
-  var darks=document.querySelectorAll(".dark-sec,.near,footer");
+  // Encabezado y botones flotantes
+  var top=$("top"),fab=$("fab"),libro=$("reservar"),tk=false;
+  function baja(){tk=false;var r=libro.getBoundingClientRect();top.classList.toggle("solid",scrollY>hero.offsetHeight-90);fab.classList.toggle("on",scrollY>innerHeight*.9&&!(r.top<innerHeight*.6&&r.bottom>innerHeight*.5)&&scrollY+innerHeight<raiz.scrollHeight-160)}
+  addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(baja)}},{passive:true});baja();
 
+  // Habitaciones: llevan al formulario con la opción elegida
+  document.querySelectorAll(".cuarto").forEach(function(c){c.addEventListener("click",function(){setRoom(c.getAttribute("data-book"));libro.scrollIntoView({behavior:rm?"auto":"smooth"})})});
 
-  var target=0,ps=-1,rafOn=false;
-  var ease3=function(a){return a<.5?4*a*a*a:1-Math.pow(-2*a+2,3)/2};
-  var seg=function(p,a,b){return cl((p-a)/(b-a),0,1)};
-  var AW=0,AH=0;
-  var tyEnd=0;
-  (function(){var on=false,on2=false,tk=false;function chk(){tk=false;var v=scrollY>innerHeight*.28&&scrollY<innerHeight*1.9;if(v!==on){on=v;arch.classList.toggle("up",v)}var v2=scrollY>innerHeight*.8&&scrollY<innerHeight*1.9;if(v2!==on2){on2=v2;arch.classList.toggle("up2",v2)}}
-    addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(chk)}},{passive:true});chk()})();function size(){var W=innerWidth,m=W<760;AW=m?W*.94:Math.min(W*.8,1160);AH=m?Math.min(AW*1.2,innerHeight*.62):AW*ratio;
-    arch.style.width=AW+"px";arch.style.height=AH+"px";arch.style.bottom=(-3)+"vh";
-    arch.style.setProperty("--s0",m?.92:Math.min(W*.42,560)/AW);var ty=innerHeight*(m?.55:.53)+AH/2-innerHeight*1.03;arch.style.setProperty("--ty",ty+"px");tyEnd=ty}
-  function scene(p){
-    var vh=innerHeight,W=innerWidth,m=W<760;
-    // Escena 1 -> 2: el texto se despide y la foto crece (solo transform y opacidad: va por la tarjeta gráfica)
-    var e=ease3(seg(p,0,.7));
-    var s0=m?.92:Math.min(W*.42,560)/AW;
-    var sc=(s0+(1-s0)*e);
-    var ty=8*vh/100*(1-e)+tyEnd*e;
-    arch.style.transform="translate3d(-50%,"+ty.toFixed(1)+"px,0) scale("+sc.toFixed(4)+")";
-    sun.style.transform="translate3d(-50%,"+(-10-p*45)+"%,0) scale("+(1+p*.45).toFixed(3)+")";
-    var th=ease3(seg(p,0,.35));
-    hcopy.style.transform="translate3d(0,"+(-th*24).toFixed(2)+"vh,0)";
-    hcopy.style.opacity=1-th;
-    cue.style.opacity=cl(.6-p*8,0,.6);
-  }
-  function loop(){
-    if(ps<0)ps=target;
-    ps+=(target-ps)*.45;
-    if(Math.abs(target-ps)<.001)ps=target;
-    scene(ps);
-    if(ps!==target)requestAnimationFrame(loop);else rafOn=false;
-  }
-  var lastDark=null,lastSolid=null,lastFab=null,leadTop=0,leadH=1,io2=true;
-  function update(){
-    var vh=innerHeight,y=scrollY,max=document.documentElement.scrollHeight-vh;
-    // 1) lecturas
-    var hr=hero.getBoundingClientRect(),p=cl(-hr.top/(hero.offsetHeight-vh),0,1);
-    var dark=false;for(var i=0;i<darks.length;i++){var r=darks[i].getBoundingClientRect();if(r.top<44&&r.bottom>44){dark=true;break}}
-    var lr=null;
-    // 2) escrituras
-    if(!SD)prog.style.transform="scaleX("+(max>0?y/max:0)+")";
-    target=p;ps=p;if(!SD)scene(p);
-    if(dark!==lastDark){top.classList.toggle("dark",dark);lastDark=dark}
-    var so=y>60;if(so!==lastSolid){top.classList.toggle("solid",so);lastSolid=so}
-    var fo=y>vh*1.1;if(fo!==lastFab){fab.classList.toggle("on",fo);lastFab=fo}
-    if(lr){var lp=cl((vh*.85-lr.top)/(lr.height+vh*.3),0,1),n=Math.round(lp*spans.length);
-      if(n!==lastN){for(var k=0;k<spans.length;k++)spans[k].classList.toggle("on",k<n);lastN=n}}
-  }
-  var lastN=-1;
-  var tick=false;function req(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;update()})}}
-  addEventListener("scroll",req,{passive:true});addEventListener("resize",function(){size();req()});size();update();ps=target;scene(ps);
+  // Fotos ampliadas
+  var fs=[].slice.call(document.querySelectorAll(".mosaico button")),fi=0,visor=$("visor");
+  function foto(i){fi=(i+fs.length)%fs.length;var im=fs[fi].querySelector("img");$("vi").src=im.src;$("vi").alt=im.alt;$("vp").textContent=im.alt}
+  fs.forEach(function(b,i){b.addEventListener("click",function(){foto(i);visor.showModal()})});
+  $("va").addEventListener("click",function(){foto(fi-1)});$("vs").addEventListener("click",function(){foto(fi+1)});$("vc").addEventListener("click",function(){visor.close()});
+  visor.addEventListener("click",function(e){if(e.target===visor)visor.close()});
+  visor.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")foto(fi-1);if(e.key==="ArrowRight")foto(fi+1)});
 
-  // Aparecer al bajar + contadores
-  function count(el){var n=+el.getAttribute("data-n"),small=el.querySelector("small").outerHTML,t0=performance.now();
-    (function s(t){var k=cl((t-t0)/1500,0,1);el.innerHTML=Math.round(n*(1-Math.pow(1-k,3)))+small;if(k<1)requestAnimationFrame(s)})(t0)}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add("in");io.unobserve(t);
-    var b=t.querySelector&&t.querySelector("b[data-n]");if(b&&!rm)count(b)})},{threshold:.2});
-  document.querySelectorAll(".rv,.split,.bars").forEach(function(el){
-    var sib=el.parentElement&&(el.parentElement.classList.contains("chips")||el.parentElement.classList.contains("stats"));
-    if(sib)el.style.transitionDelay=(Array.prototype.indexOf.call(el.parentElement.children,el)%4*.09)+"s";
-    io.observe(el)});
-  if(rm)document.querySelectorAll("b[data-n]").forEach(function(b){b.innerHTML=b.getAttribute("data-n")+b.querySelector("small").outerHTML});
-
-  // Habitaciones: clic lleva a reservar con la opción elegida
-  document.querySelectorAll(".room[data-book],.tcard[data-book]").forEach(function(r){r.addEventListener("click",function(){setRoom(r.getAttribute("data-book"));$("reservar").scrollIntoView({behavior:rm?"auto":"smooth"})})});
-  document.querySelectorAll(".tcard").forEach(function(r){r.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();r.click()}})});
-
-  document.querySelectorAll(".room[data-href]").forEach(function(r){var go=function(){window.open(r.getAttribute("data-href"),"_blank","noopener")};r.style.cursor="pointer";r.addEventListener("click",go);r.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
-
+  // Mapa de Google (dentro de la vista previa de Claude no carga: ahí queda el croquis)
+  if(!/claude/.test(location.hostname)&&location.protocol!=="file:"&&location.origin!=="null"){var f=document.createElement("iframe");f.title="Mapa: Hotel Tierra del Sol, Calle 69 núm. 570-B, Mérida";f.loading="lazy";f.src="https://maps.google.com/maps?q=Calle+69+570B+Centro+Merida+Yucatan&z=16&output=embed";$("mapa").appendChild(f)}
   // Formulario
   var d1=$("d1"),d2=$("d2"),res=$("res");
   var rs=[$("r1"),$("r2"),$("r3")],tc=[false,true,false],room=-1,NOM=["Habitación 1 cama","Habitación King Size","Habitación 2 camas","Suite"],INT=["una habitación de 1 cama (1 persona)","una habitación King Size","una habitación de 2 camas (2 personas)","una suite"],MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],DIA=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
@@ -758,7 +447,8 @@ html.sd .sun{animation-name:k-sun,sun-in;animation-duration:1s,1.9s;animation-ti
     var n=noches(),g=$("g").value;
     var txt="Hola, quiero reservar en el Hotel Tierra del Sol.\n\nLlegada: "+fecha(d1.value)+" de "+d1.value.slice(0,4)+"\nSalida: "+fecha(d2.value)+" de "+d2.value.slice(0,4)+"\nNoches: "+n+"\nHuéspedes: "+g+"\nMe interesa: "+INT[room]+"\n\n¿Tienen disponibilidad? Gracias.";
     var t=encodeURIComponent(txt);
-    window.open("https://wa.me/529999238554?text="+t,"_blank","noopener")});
+    var u="https://wa.me/529999238554?text="+t,ln=document.createElement("a");ln.href=u;ln.target="_blank";ln.rel="noopener";ln.textContent="¿No se abrió WhatsApp? Toca aquí.";sum();res.appendChild(document.createTextNode("\n"));res.appendChild(ln);window.open(u,"_blank","noopener")});
+
 })();
 </script>
 </body>
