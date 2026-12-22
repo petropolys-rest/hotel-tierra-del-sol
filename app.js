@@ -11,10 +11,10 @@
   // ---------- desplazamiento fluido
   var lenis = null;
   if (!quieto && window.Lenis) lenis = new Lenis({ lerp: .095, wheelMultiplier: 1, smoothWheel: true });
-  function irA(y, dur) {
+  function irA(y, dur, calma) { // calma: arranca y termina despacio
     if (!lenis) { scrollTo({ top: y, behavior: 'auto' }); return; }
     dur = dur || 1.5; pasos.meta = y; pasos.fin = performance.now() + dur * 1000; raiz.classList.add('viaja');
-    lenis.scrollTo(y, { duration: dur, force: true, easing: function (t) { return 1 - Math.pow(1 - t, dur === 1.5 ? 4 : 2.3); }, onComplete: function () { pasos.meta = null; pasos.fin = 0; raiz.classList.remove('viaja'); } });
+    lenis.scrollTo(y, { duration: dur, force: true, easing: function (t) { return calma ? .5 - Math.cos(Math.PI * t) / 2 : 1 - Math.pow(1 - t, dur === 1.5 ? 4 : 2.3); }, onComplete: function () { pasos.meta = null; pasos.fin = 0; raiz.classList.remove('viaja'); } });
   }
 
   // ---------- un giro de rueda = un paso (puntos de la calle y habitaciones)
@@ -24,7 +24,7 @@
     if (dir > 0) { if (y < S[0] - vh * .55 || y > S[n] - 5) return false; for (i = 0; i <= n; i++) if (S[i] > y + 5) { k = i; break; } }
     else { if (y < S[0] + 5 || y > S[n] + 5) return false; for (i = n; i >= 0; i--) if (S[i] < y - 5) { k = i; break; } }
     if (k < 0) return false;
-    t = t || performance.now(); if (t >= pasos.libre) { var abre = k === 1 && dir > 0 || k === 0 && dir < 0, d = abre ? 1.6 : k > 7 && k < 11 ? 1 : 1.15; pasos.libre = t + d * (abre ? 850 : 520); irA(S[k], d); }
+    t = t || performance.now(); if (t >= pasos.libre) { var abre = k === 1 && dir > 0 || k === 0 && dir < 0, cambia = dir > 0 ? k > 7 && k < 11 : k > 6 && k < 10, d = abre ? 1.6 : cambia ? 2.3 : 1.15; pasos.libre = t + d * (abre ? 850 : cambia ? 720 : 520); irA(S[k], d, cambia); /* cambia: de una habitación a otra */ }
     return true;
   }
   function asienta() { // si quedó a media sección, acomodarse en el paso más cercano
@@ -134,13 +134,13 @@
   var FONDOS = [[191, 233, 247], [255, 199, 107], [127, 214, 205], [4, 38, 74]], hab = $('habitaciones'), fichas = todos('.ficha'), pest = todos('.pestanas button'), fA = 0, fO = 0, cual = 0, con3d = false, pidio = false;
   function carga3d() { if (pidio) return; pidio = true; var s = document.createElement('script'); s.src = 'lib/three.min.js'; s.onload = function () { con3d = Cuarto.iniciar($('cuarto')); raiz.classList.toggle('con3d', !!con3d); }; document.body.appendChild(s); }
   function habitaciones(p, dt) {
-    var f = lim(p) * 3, i = Math.min(2, Math.floor(f)), t = f - i; fO = i + suave((t - .08) / .84); fA = sigue(fA, fO, 13, dt); if (Math.abs(fA - fO) < .0004) fA = fO;
+    var f = lim(p) * 3, i = Math.min(2, Math.floor(f)), t = f - i; fO = f; fA = sigue(fA, fO, 8, dt); if (Math.abs(fA - fO) < .0004) fA = fO;
     var a = Math.min(2, Math.floor(fA)), q = fA - a, c = [0, 1, 2].map(function (k) { return Math.round(mez(FONDOS[a][k], FONDOS[a + 1][k], q)); }); hab.style.backgroundColor = 'rgb(' + c + ')';
     hab.classList.toggle('noche', fA > 2.5);
     var n = Math.round(fO); if (n !== cual) { fichas.forEach(function (x, k) { x.style.setProperty('--d', k < n ? -1 : 1); x.classList.toggle('on', k === n); }); pest.forEach(function (b, k) { b.setAttribute('aria-current', k === n); }); cual = n; }
     if (con3d) Cuarto.dibuja(fA, dt, raton.mx, raton.my);
   }
-  pest.forEach(function (b) { b.addEventListener('click', function () { var s = sec.habitaciones; irA(s.y + (s.h - vh) * (+b.dataset.ir) / 3, 1.1); }); });
+  pest.forEach(function (b) { b.addEventListener('click', function () { var s = sec.habitaciones; irA(s.y + (s.h - vh) * (+b.dataset.ir) / 3, 2.3, true); }); });
 
   // ---------- borde líquido, reloj y fotos
   var olas = todos('.ola').map(function (o) { return { p: o.firstElementChild, s: o.parentNode.id, v: 0 }; }), vel = 0, sup = 0;
