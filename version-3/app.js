@@ -95,7 +95,8 @@
   hora(); setInterval(hora, 20000);
 
   // ---------- ciclo principal
-  var con3do = false, probo = false; var lento = 0, cuenta = 0, planoYa = false, aviso = document.querySelector('.aviso'), antes = 0, yA = scrollY, entra = quieto || scrollY > 60 ? 1 : 0, letras = entra, noche = 0, gotaEn = .6, aguaVisible = true, barra = $('barra'), flota = $('flota'), pie = $('pie'), barY = scrollY, soles = todos('.logo .s');
+  var conRaton = false; if (!quieto) addEventListener('pointermove', function (e) { conRaton = e.pointerType === 'mouse'; }, { passive: true });
+  var puestos = false, con3do = false, probo = false, pieza = document.createElement('canvas'), lento = 0, cuenta = 0, planoYa = false, aviso = document.querySelector('.aviso'), antes = 0, yA = scrollY, entra = quieto || scrollY > 60 ? 1 : 0, letras = entra, noche = 0, gotaEn = .6, aguaVisible = true, barra = $('barra'), flota = $('flota'), pie = $('pie'), barY = scrollY, soles = todos('.logo .s');
   function cuadro(ms) {
     requestAnimationFrame(cuadro); var real = ms - antes, dt = Math.min(.05, real / 1000 || .016); antes = ms; if (lenis) lenis.raf(ms);
     var y = scrollY, dy = y - yA; yA = y; vel = sigue(vel, dy / dt, 10, dt); raton.mx = sigue(raton.mx, raton.x / vw * 2 - 1, 5, dt); raton.my = sigue(raton.my, raton.y / vh * 2 - 1, 5, dt);
@@ -109,9 +110,10 @@
     if (entra >= 1) carga3d(); if (listo3d && (y > sec.habitaciones.y - vh * .15 || Math.abs(vel) < 4)) prende3d();
     escH.classList.toggle('fija', y >= sec.habitaciones.y + sec.habitaciones.h - vh); // ya abiertas, suben como una sección normal
     if (seVe(sec.habitaciones, y)) revela(lim((y - sec.habitaciones.y) / Math.max(1, sec.habitaciones.h - vh) / .92)); if (seVe(sec.habitaciones, y) && abierto > 0) habitaciones(Math.min(.3, real / 1000 || .016));
-    // escena de las preguntas
-    if (window.THREE && !probo && seVe(sec.preguntas, y, vh)) { probo = true; con3do = Objetos.iniciar($('objeto')); raiz.classList.toggle('con3do', !!con3do); }
-    if (con3do && seVe(sec.preguntas, y)) { var ct = tarjeta.getBoundingClientRect(); if (ct.bottom > 0 && ct.top < vh) Objetos.dibuja(Math.min(.1, real / 1000 || .016), quieto ? 0 : raton.mx, quieto ? 0 : raton.my); }
+    // ilustraciones y fotos de las preguntas: se ponen un poco antes de llegar
+    if (!puestos && seVe(sec.preguntas, y, vh * 1.5)) { puestos = true; dibujos(); }
+    if (window.THREE && !probo && seVe(sec.preguntas, y, vh)) { probo = true; pieza.setAttribute('aria-hidden', 'true'); con3do = Objetos.iniciar(pieza); if (con3do) { raiz.classList.add('con3do'); ponPieza(); } }
+    if (con3do && seVe(sec.preguntas, y)) { var ct = pieza.getBoundingClientRect(); if (ct.bottom > 0 && ct.top < vh) Objetos.dibuja(quieto ? 0 : Math.min(.1, real / 1000 || .016), conRaton ? raton.mx : 0, conRaton ? raton.my : 0); }
     // borde líquido
     olas.forEach(function (q) { var s = sec[q.s]; if (!seVe(s, y, 200)) return; var meta = quieto ? 0 : lim(vel * .042, -30, 120); q.v = sigue(q.v, meta, 7, dt); var a = 151 - Math.max(0, q.v), b = 151 - Math.max(0, q.v) * 0; q.p.setAttribute('d', 'M0 ' + b + 'C28 ' + a.toFixed(1) + ' 72 ' + a.toFixed(1) + ' 100 ' + b + 'V152H0Z'); });
     if (seVe(sec.restaurante, y)) { var r = lim((y + vh - sec.restaurante.y) / (vh * 1.1)); marcas.forEach(function (l, k) { l.style.opacity = r * 26 > k ? 1 : .18; }); mano.setAttribute('transform', 'rotate(' + ((+mano.dataset.g || 0) * suave(r * 1.1)).toFixed(2) + ' 400 400)'); var im = $('reloj').querySelector('img'); im.style.transform = 'scale(' + mez(1.5, 1.08, suave(r)).toFixed(3) + ')'; }
@@ -123,19 +125,24 @@
   }
   addEventListener('resize', mide); new ResizeObserver(mide).observe(document.body); mide(); requestAnimationFrame(cuadro);
 
-  // ---------- preguntas: cada una abre su escena en 3D
+  // ---------- preguntas: cada una abre su pieza en 3D (o el dibujo plano si el equipo no puede)
   var tarjeta = $('tarjeta'), filas = todos('#lista li'), resps = todos('.resp'), duda = 0, lugarT = tarjeta.parentNode;
   function ponTarjeta() { var d = vw < 901 ? filas[duda].querySelector('.hueco') : lugarT; if (tarjeta.parentNode !== d) d.appendChild(tarjeta); } // en celular la tarjeta va debajo de la pregunta tocada
+  function dibujos() {
+    todos('.esc').forEach(function (e) { var d = window.DIBUJOS && DIBUJOS[e.dataset.d]; if (d) e.innerHTML = d; });
+    if (window.DIBUJOS) todos('.resp .tx').forEach(function (t) { t.insertAdjacentHTML('afterbegin', DIBUJOS.orilla); });
+  }
+  function ponPieza() { resps[duda].querySelector('.esc').appendChild(pieza); Objetos.ir(duda, quieto ? 5.3 : 0); }
   function pregunta(n) {
     if (n === duda) return; var b = filas[n].firstElementChild, antesY = b.getBoundingClientRect().top; duda = n;
     filas.forEach(function (f, k) { f.classList.toggle('on', k === n); f.firstElementChild.setAttribute('aria-expanded', k === n); }); resps.forEach(function (r, k) { r.classList.toggle('on', k === n); });
-    tarjeta.dataset.n = n; ponTarjeta(); if (con3do) Objetos.ir(n);
+    ponTarjeta(); if (con3do) ponPieza();
     var mov = b.getBoundingClientRect().top - antesY; if (Math.abs(mov) > 1) scrollBy({ top: mov, behavior: 'instant' }); // que la pregunta no se mueva del dedo
     if (vw < 901) requestAnimationFrame(function () { var y = scrollY + b.getBoundingClientRect().top - 92; if (lenis) lenis.scrollTo(y, { duration: .9, easing: function (t) { return 1 - Math.pow(1 - t, 4); } }); else scrollTo(0, y); }); // y luego sube para ver la respuesta completa
   }
   filas.forEach(function (f, k) { f.firstElementChild.addEventListener('click', function () { pregunta(k); }); f.firstElementChild.addEventListener('keydown', function (e) { var d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d && filas[k + d]) { e.preventDefault(); e.stopPropagation(); filas[k + d].firstElementChild.focus({ preventScroll: true }); pregunta(k + d); } }); });
   addEventListener('resize', ponTarjeta); ponTarjeta();
-  new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { tarjeta.classList.add('vista'); o.disconnect(); } }); }, { threshold: .18 }).observe(tarjeta);
+  new IntersectionObserver(function (es) { var e = es[es.length - 1]; if (e.intersectionRatio > .17) tarjeta.classList.add('vista'); tarjeta.classList.toggle('viva', e.isIntersecting && !quieto); }, { threshold: [0, .18] }).observe(tarjeta); // solo se mueve cuando se ve
 
   // ---------- reserva
   var MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'], DIA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], TIPO = ['una habitación de 1 cama (1 persona)', 'una habitación King Size', 'una habitación de 2 camas (2 personas)', 'una suite'];

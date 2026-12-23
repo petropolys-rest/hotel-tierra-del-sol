@@ -105,7 +105,7 @@ html:not(.js) .dibujo{display:none}.dibujo svg{width:100%;height:100%}
 .tira figcaption{margin-top:14px;font-weight:550}.tira{padding-bottom:58px}
 @media(max-width:760px){.tira figure{height:auto;width:84vw}.tira .m{height:auto;aspect-ratio:1.05}.reloj text{font-size:31px}.reloj{width:92%}.flechas button{width:52px;height:52px}}
 
-/* Preguntas: la lista a un lado y una escena en 3D por respuesta */
+/* Preguntas: la lista a un lado y una pieza en 3D por respuesta */
 .dudas{--ola:#00274d;background:radial-gradient(90% 80% at 78% 40%,#0a4a86 0,#00305c 45%,#00274d 100%);color:#fff;padding:var(--aire) var(--pad);display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(40px,5.4vw,110px);align-items:stretch}
 .dudas .t{font-size:clamp(42px,5.3vw,100px)}
 .izq{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(34px,3.6vw,64px)}
@@ -115,16 +115,34 @@ html:not(.js) .dibujo{display:none}.dibujo svg{width:100%;height:100%}
 .lista .on button{color:#fff}.lista .on span{transform:translateX(2.05em)}.lista .on .marca{transform:translateY(-50%)}
 @media(hover:hover){.lista li:not(.on) button:hover{color:#fff}.lista li:not(.on) button:hover span{transform:translateX(.5em)}}
 .otra{font-size:clamp(17px,1.2vw,21px);color:#cfe2f3}.otra a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:var(--sol);text-decoration-thickness:2px;text-underline-offset:6px}
-.tarjeta{position:relative;height:100%;min-height:clamp(620px,76vh,900px);border-radius:clamp(26px,2.6vw,44px);overflow:hidden;background:#ffb74a;color:var(--hondo);transition:background-color .9s var(--sale),transform 1.4s var(--sale),opacity .8s;box-shadow:0 50px 90px -50px #000a1c}
-.tarjeta[data-n="1"]{background:#7fd6cf}.tarjeta[data-n="2"]{background:#ffc67d}.tarjeta[data-n="3"]{background:#8fdcf6}.tarjeta[data-n="4"]{background:#ff9a70}.tarjeta[data-n="5"]{background:#7fc3f0}
+.tarjeta{position:relative;height:100%;min-height:clamp(620px,76vh,900px);border-radius:clamp(26px,2.6vw,44px);overflow:hidden;background:#0079c1;color:#fff;transition:transform 1.4s var(--sale),opacity .8s;box-shadow:0 50px 90px -50px #000a1c}
 .js .tarjeta:not(.vista){transform:translateY(90px) scale(.93);opacity:0}
-.tarjeta canvas{position:absolute;inset:0;width:100%;height:100%}.textos{position:absolute;left:0;right:0;bottom:0;padding:clamp(24px,2.9vw,54px)}
-.resp .gr{font-size:clamp(34px,3.35vw,64px);line-height:1.02;font-weight:700;letter-spacing:-.045em;text-wrap:balance}.resp .ch{margin-top:clamp(10px,.9vw,18px);font-size:clamp(17px,1.25vw,22px);line-height:1.42;max-width:33em;min-height:2.84em}
-.resp>.ic{width:92px;height:92px;stroke-width:1.2;margin-bottom:26px}.con3do .resp>.ic{display:none}
-.js .resp{display:none}.js .resp.on{display:block}.js .resp.on .gr,.js .resp.on .ch{animation:entraR .85s .16s var(--sale) both}.js .resp.on .ch{animation-delay:.26s}@keyframes entraR{from{opacity:0;transform:translateY(34px)}}
-html:not(.js) .tarjeta canvas{display:none}html:not(.js) .textos{position:static}html:not(.js) .resp{margin-bottom:34px}html:not(.js) .resp .vh{position:static;width:auto;height:auto;clip-path:none}
+.resp{--pn:#0079c1;display:flex;flex-direction:column;height:100%;background:var(--pn)}#resp5{--pn:#00427a}.js .resp{display:none}.js .resp.on{display:flex}
+.esc{position:relative;flex:1;min-height:0;overflow:hidden;margin-bottom:-1px}.e0{background:#fff}.e1{background:#8fd8f5}.e2,.e4{background:#ffa726}.e3{background:#8fd8f5}.e5{background:#0088cf}.esc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dib{position:absolute;left:7%;top:clamp(26px,3vw,54px);width:86%;height:calc(100% - clamp(26px,3vw,54px));overflow:visible}
+.tx{position:relative;z-index:1;background:var(--pn);padding:clamp(18px,1.5vw,30px) clamp(24px,2.9vw,54px) clamp(26px,2.7vw,52px)}.orilla{position:absolute;left:0;bottom:calc(100% - 20px);width:100%;height:34px;overflow:visible;fill:var(--pn);pointer-events:none}
+.resp .gr{position:relative;font-size:clamp(34px,3.35vw,64px);line-height:1.02;font-weight:700;letter-spacing:-.045em;text-wrap:balance}.resp .ch{position:relative;margin-top:clamp(10px,.9vw,18px);font-size:clamp(17px,1.25vw,22px);line-height:1.42;max-width:33em;min-height:2.84em}
+.js .resp.on .gr,.js .resp.on .ch{animation:entraR .85s .16s var(--sale) both}.js .resp.on .ch{animation-delay:.26s}@keyframes entraR{from{opacity:0;transform:translateY(34px)}}
+.js .vista .on .esc{animation:hoja .85s var(--sale) both}@keyframes hoja{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+.js .vista .on .dib{animation:asoma 1.1s .08s var(--sale) both}@keyframes asoma{from{transform:translateY(38%)}}.js .vista .on .e5 .dib{animation-name:llega;animation-duration:1.6s}@keyframes llega{from{transform:translate(-62%,26%)}}
+.js .vista .on .esc img{animation:acerca 1.8s var(--sale) both}@keyframes acerca{from{transform:scale(1.18)}}
+/* con 3D: la pieza ocupa el lugar del dibujo plano, que se queda solo para equipos sin 3D */
+.esc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.con3do .dib,.con3do .esc img{display:none}.con3do .viva .c{animation:none}
+/* el trazo vibra como dibujo a mano: tres copias apenas distintas que se turnan */
+.c{opacity:0}.c0{opacity:1}.viva .c{animation:vibra .54s steps(1) infinite}.viva .c1{animation-delay:-.36s}.viva .c2{animation-delay:-.18s}@keyframes vibra{0%{opacity:1}33.34%,100%{opacity:0}}
+.cola{transform-origin:276px 540px}.cabeza{transform-origin:470px 262px}.oreja{transform-origin:440px 116px}.ojo{transform-origin:509px 153px}.suena{transform-origin:389px 566px}.minu,.hora{transform-origin:389px 352px}.pelota{transform-origin:514px 500px}.avion{transform-origin:389px 306px}
+.viva .cola{animation:cola .62s ease-in-out infinite alternate}@keyframes cola{from{transform:rotate(-5deg)}to{transform:rotate(9deg)}}
+.viva .cabeza{animation:cabeza 5.2s cubic-bezier(.6,0,.3,1) infinite}@keyframes cabeza{0%,38%{transform:none}46%,72%{transform:rotate(-8deg) translateY(-3px)}82%,100%{transform:none}}
+.viva .oreja{animation:oreja 5.2s cubic-bezier(.5,0,.3,1) infinite}@keyframes oreja{0%,38%{transform:none}48%{transform:rotate(11deg)}56%,72%{transform:rotate(5deg)}84%{transform:rotate(-5deg)}92%,100%{transform:none}}
+.viva .ojo{animation:ojo 3.7s linear infinite}@keyframes ojo{0%,93%,100%{transform:none}96.5%{transform:scaleY(.08)}}
+.viva .minu{animation:minu 9s .9s infinite}@keyframes minu{0%{transform:none;animation-timing-function:cubic-bezier(.55,0,.2,1)}48%,100%{transform:rotate(1440deg)}}.viva .hora{animation:hora 9s .9s infinite}@keyframes hora{0%{transform:none;animation-timing-function:cubic-bezier(.55,0,.2,1)}48%,100%{transform:rotate(360deg)}}
+.viva .suena{animation:suena 9s .9s linear infinite}@keyframes suena{0%,47%,60%,100%{transform:none}48%,50%,52%,54%{transform:rotate(-2.6deg)}49%,51%,53%,55%{transform:rotate(2.6deg)}56%,58%{transform:rotate(-1.2deg)}57%,59%{transform:rotate(1.2deg)}}
+.viva .oleaje{animation:oleaje 5s linear infinite}@keyframes oleaje{to{transform:translateX(-140px)}}.viva .pelota{animation:pelota 2.6s ease-in-out infinite alternate}@keyframes pelota{from{transform:translateY(7px) rotate(-9deg)}to{transform:translateY(-7px) rotate(10deg)}}
+.viva .se{animation:senal 3s ease-in-out infinite}.viva .s1{animation-delay:.22s}.viva .s2{animation-delay:.44s}@keyframes senal{0%,8%{opacity:0}16%,84%{opacity:1}94%,100%{opacity:0}}
+.viva .avion{animation:avion 2.9s ease-in-out infinite alternate}@keyframes avion{from{transform:translateY(8px) rotate(1.4deg)}to{transform:translateY(-8px) rotate(-1.6deg)}}
+html:not(.js) .tarjeta{height:auto}html:not(.js) .resp{height:auto;margin-bottom:34px}html:not(.js) .esc:has(img){flex:none;height:320px}html:not(.js) .resp .vh{position:static;width:auto;height:auto;clip-path:none}
 @media(max-width:900px){.dudas{grid-template-columns:1fr;gap:0}.js .dudas .der{display:none}.lista .on span{transform:translateX(1.9em)}.lista button{min-height:62px;padding-right:1.9em}
-.tarjeta{height:auto;min-height:0;margin:4px 0 24px}.textos{position:relative;padding:calc(min(76vw,340px) + 14px) 22px 26px}.resp .ch{min-height:0}.js .tarjeta:not(.vista){transform:none;opacity:1}}
+.tarjeta{height:auto;min-height:0;margin:4px 0 24px}.resp{height:auto}.esc{flex:none;height:min(82vw,420px)}.dib{top:26px;height:calc(100% - 26px)}.tx{padding:14px 22px 26px}.resp .ch{min-height:0}.js .tarjeta:not(.vista){transform:none;opacity:1}}
 
 /* Reserva, sobre la alberca de noche */
 .reserva{color:#fff;padding:var(--aire) var(--pad);min-height:100svh}
