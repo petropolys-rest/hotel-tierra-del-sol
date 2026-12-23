@@ -105,15 +105,26 @@ html:not(.js) .dibujo{display:none}.dibujo svg{width:100%;height:100%}
 .tira figcaption{margin-top:14px;font-weight:550}.tira{padding-bottom:58px}
 @media(max-width:760px){.tira figure{height:auto;width:84vw}.tira .m{height:auto;aspect-ratio:1.05}.reloj text{font-size:31px}.reloj{width:92%}.flechas button{width:52px;height:52px}}
 
-/* Preguntas */
-.dudas{--ola:var(--azul);background:var(--azul);color:#fff;padding:var(--aire) var(--pad);display:grid;grid-template-columns:1fr 1.25fr;gap:40px clamp(40px,7vw,140px)}
-.duda{border-top:1.5px solid #ffffff59}.duda:last-child{border-bottom:1.5px solid #ffffff59}
-.duda button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;text-align:left;padding:26px 0;font-size:clamp(20px,1.75vw,31px);line-height:1.2;font-weight:550;letter-spacing:-.02em}
-.duda i{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:#ffffff24;transition:background .4s,transform .7s var(--sale)}.duda i::before,.duda i::after{content:"";position:absolute;left:13px;right:13px;top:21px;height:2px;border-radius:2px;background:#fff;transition:background .4s,transform .5s}.duda i::after{transform:rotate(90deg)}
-.duda.on i{background:var(--sol);transform:rotate(180deg)}.duda.on i::before,.duda.on i::after{background:var(--hondo)}.duda.on i::after{transform:rotate(0)}
-.duda .r{display:grid;grid-template-rows:0fr;transition:grid-template-rows .65s var(--sale)}.duda.on .r{grid-template-rows:1fr}.duda .r>div{overflow:hidden;visibility:hidden;transition:visibility 0s .5s}.duda.on .r>div{visibility:visible;transition:none}.duda .r p{padding:0 70px 30px 0;max-width:36em;font-size:clamp(17px,1.25vw,21px)}
-html:not(.js) .duda .r{grid-template-rows:1fr}html:not(.js) .duda .r>div{visibility:visible}
-@media(max-width:900px){.dudas{grid-template-columns:1fr}.duda .r p{padding-right:20px}}
+/* Preguntas: la lista a un lado y una escena en 3D por respuesta */
+.dudas{--ola:#00274d;background:radial-gradient(90% 80% at 78% 40%,#0a4a86 0,#00305c 45%,#00274d 100%);color:#fff;padding:var(--aire) var(--pad);display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(40px,5.4vw,110px);align-items:stretch}
+.dudas .t{font-size:clamp(42px,5.3vw,100px)}
+.izq{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(34px,3.6vw,64px)}
+.lista li{border-bottom:1px solid #ffffff2b}.lista li:first-child{border-top:1px solid #ffffff2b}
+.lista button{position:relative;width:100%;min-height:64px;padding:clamp(15px,1.35vw,25px) 0;text-align:left;font-size:clamp(20px,1.62vw,30px);line-height:1.2;font-weight:500;letter-spacing:-.02em;color:#a9c8e4;transition:color .4s}
+.lista span{display:block;transition:transform .7s var(--sale)}.lista .marca{position:absolute;left:0;top:50%;width:1.5em;height:auto;fill:var(--sol);transform:translateY(-50%) rotate(-160deg) scale(0);transition:transform .8s var(--sale)}
+.lista .on button{color:#fff}.lista .on span{transform:translateX(2.05em)}.lista .on .marca{transform:translateY(-50%)}
+@media(hover:hover){.lista li:not(.on) button:hover{color:#fff}.lista li:not(.on) button:hover span{transform:translateX(.5em)}}
+.otra{font-size:clamp(17px,1.2vw,21px);color:#cfe2f3}.otra a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:var(--sol);text-decoration-thickness:2px;text-underline-offset:6px}
+.tarjeta{position:relative;height:100%;min-height:clamp(620px,76vh,900px);border-radius:clamp(26px,2.6vw,44px);overflow:hidden;background:#ffb74a;color:var(--hondo);transition:background-color .9s var(--sale),transform 1.4s var(--sale),opacity .8s;box-shadow:0 50px 90px -50px #000a1c}
+.tarjeta[data-n="1"]{background:#7fd6cf}.tarjeta[data-n="2"]{background:#ffc67d}.tarjeta[data-n="3"]{background:#8fdcf6}.tarjeta[data-n="4"]{background:#ff9a70}.tarjeta[data-n="5"]{background:#7fc3f0}
+.js .tarjeta:not(.vista){transform:translateY(90px) scale(.93);opacity:0}
+.tarjeta canvas{position:absolute;inset:0;width:100%;height:100%}.textos{position:absolute;left:0;right:0;bottom:0;padding:clamp(24px,2.9vw,54px)}
+.resp .gr{font-size:clamp(34px,3.35vw,64px);line-height:1.02;font-weight:700;letter-spacing:-.045em;text-wrap:balance}.resp .ch{margin-top:clamp(10px,.9vw,18px);font-size:clamp(17px,1.25vw,22px);line-height:1.42;max-width:33em;min-height:2.84em}
+.resp>.ic{width:92px;height:92px;stroke-width:1.2;margin-bottom:26px}.con3do .resp>.ic{display:none}
+.js .resp{display:none}.js .resp.on{display:block}.js .resp.on .gr,.js .resp.on .ch{animation:entraR .85s .16s var(--sale) both}.js .resp.on .ch{animation-delay:.26s}@keyframes entraR{from{opacity:0;transform:translateY(34px)}}
+html:not(.js) .tarjeta canvas{display:none}html:not(.js) .textos{position:static}html:not(.js) .resp{margin-bottom:34px}html:not(.js) .resp .vh{position:static;width:auto;height:auto;clip-path:none}
+@media(max-width:900px){.dudas{grid-template-columns:1fr;gap:0}.js .dudas .der{display:none}.lista .on span{transform:translateX(1.9em)}.lista button{min-height:62px;padding-right:1.9em}
+.tarjeta{height:auto;min-height:0;margin:4px 0 24px}.textos{position:relative;padding:calc(min(76vw,340px) + 14px) 22px 26px}.resp .ch{min-height:0}.js .tarjeta:not(.vista){transform:none;opacity:1}}
 
 /* Reserva, sobre la alberca de noche */
 .reserva{color:#fff;padding:var(--aire) var(--pad);min-height:100svh}
