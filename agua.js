@@ -196,5 +196,7 @@ void main(){
   }
   // en equipos lentos baja la resolución en vez de trabarse
   function aligera() { if (calidad > .7) { calidad *= .82; W = 0; } }
-  return { iniciar: iniciar, dibuja: dibuja, gota: gota, aligera: aligera };
+  // dónde queda pintado el logo, en pixeles de la ventana
+  function lugar() { var w = innerWidth, h = innerHeight, m = w < 760; return { x: w / 2, y: h / 2 - (m ? h * .11 : h * .075), l: m ? w * .88 : Math.min(w * .56, h * 1.08) }; }
+  return { iniciar: iniciar, dibuja: dibuja, gota: gota, aligera: aligera, lugar: lugar };
 })();
