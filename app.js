@@ -106,12 +106,27 @@
   // ---------- ciclo principal
   var conRaton = false; if (!quieto) addEventListener('pointermove', function (e) { conRaton = e.pointerType === 'mouse'; }, { passive: true });
   var puestos = false, con3do = false, probo = false, pieza = document.createElement('canvas'), lento = 0, cuenta = 0, planoYa = false, aviso = document.querySelector('.aviso'), antes = 0, yA = scrollY, entra = quieto || scrollY > 60 ? 1 : 0, letras = entra, noche = 0, gotaEn = .6, aguaVisible = true, barra = $('barra'), flota = $('flota'), pie = $('pie'), barY = scrollY, soles = todos('.logo .s');
+  // ---------- apertura: el logo se arma en 3D y se vuelve alberca (tocar, girar la rueda o una tecla la apura)
+  var caja = $('apertura'), viva = false, tAp = 0, prisa = false, plazo;
+  function sinApertura() { viva = false; clearTimeout(plazo); if (caja) { caja.remove(); caja = null; } raiz.classList.remove('abriendo'); }
+  if (!raiz.classList.contains('abriendo') || !conAgua || scrollY > 60) sinApertura();
+  else {
+    pidio = true; var s3 = document.createElement('script'); s3.src = 'lib/three.min.js'; plazo = setTimeout(sinApertura, 5000);
+    s3.onload = function () { if (!caja) { listo3d = true; return; } var ok = false; try { ok = Apertura.iniciar(caja.querySelector('canvas'), { letras: $('letras').getAttribute('d'), sol: $('solecito').getAttribute('d'), lugar: Agua.lugar }); if (ok) { Apertura.pon(1.5); Apertura.pon(.01); } } catch (e) { ok = false; } if (!ok) { sinApertura(); listo3d = true; return; } clearTimeout(plazo); caja.classList.add('va'); viva = true; };
+    s3.onerror = function () { pidio = false; sinApertura(); }; document.body.appendChild(s3); ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(function (n) { addEventListener(n, function () { prisa = true; }, { passive: true, once: true }); });
+  }
+  function apertura(seg) { // devuelve true mientras todavía no hace falta dibujar la alberca
+    var antesT = tAp; tAp += Math.min(.09, seg) * (prisa ? (tAp < Apertura.agua ? 5 : 1.5) : 1); if (tAp < Apertura.agua - .4) { Apertura.pon(tAp); return true; }
+    entra = 1; if (tAp >= Apertura.dura) { Apertura.cierra(); sinApertura(); setTimeout(function () { listo3d = true; }, 900); return false; }
+    var q = Apertura.pon(tAp), m = 'radial-gradient(circle at ' + q.x.toFixed(0) + 'px ' + q.y.toFixed(0) + 'px,transparent ' + Math.max(0, q.r - 70).toFixed(0) + 'px,#000 ' + (q.r + 10).toFixed(0) + 'px)', c = caja.firstElementChild; if (tAp > Apertura.agua) c.style.maskImage = c.style.webkitMaskImage = m;
+    if (antesT < Apertura.agua && tAp >= Apertura.agua) { Agua.gota(q.x, q.y, 70, .3); for (var k = 0; k < 7; k++) (function (k) { setTimeout(function () { var l = Agua.lugar(), a = k * 2.4; Agua.gota(q.x + Math.cos(a) * l.l * .1 * (k + 1), q.y + Math.sin(a) * l.l * .05 * (k + 1), 34, .13); }, 90 + k * 85); })(k); } return false;
+  }
   function cuadro(ms) {
-    requestAnimationFrame(cuadro); var real = ms - antes, dt = Math.min(.05, real / 1000 || .016); antes = ms; if (lenis) lenis.raf(ms);
+    requestAnimationFrame(cuadro); var real = ms - antes, dt = Math.min(.05, real / 1000 || .016); antes = ms; if (lenis) lenis.raf(ms); if (caja && (!viva || apertura(real / 1000 || .016))) return;
     var y = scrollY, dy = y - yA; yA = y; vel = sigue(vel, dy / dt, 10, dt); raton.mx = sigue(raton.mx, raton.x / vw * 2 - 1, 5, dt); raton.my = sigue(raton.my, raton.y / vh * 2 - 1, 5, dt);
     // portada
     var pz = avance(sec.inicio, y), finR = sec.habitaciones.y + (sec.habitaciones.h - vh) * .95, veI = y < finR, veR = !veI && seVe(sec.reservar, y, 200); // al quedar abiertas las habitaciones, el agua de atrás cambia a la de noche
-    if (entra < 1) { entra = lim(entra + dt / 2.3); if (entra > .62) raiz.classList.add('entro'); if (y > vh * .3) entra = 1; } else raiz.classList.add('entro');
+    if (entra < 1) { entra = lim(entra + dt / 2.3); if (entra > .62) raiz.classList.add('entro'); if (y > vh * .3) entra = 1; } else if (!viva || tAp > Apertura.agua + .5) raiz.classList.add('entro');
     var clav = veR && !veI ? 0 : Math.max(lim(pz / .92) * .35 + .65 * Math.pow(lim(pz / .92), 1.6), 1 - (1 - Math.pow(1 - entra, 3.2))); aguaVisible = conAgua && ((veI && clav < .995) || veR);
     if (veI) { var o = lim(1 - pz * 5); pie.style.opacity = entra < 1 || pz === 0 ? '' : o; pie.style.transform = 'translateY(' + (-pz * vh * .5).toFixed(1) + 'px)'; pie.style.visibility = o <= 0 ? 'hidden' : ''; }
     if (conAgua && (veI || veR)) { letras = lim((entra - .35) / .3) ; noche = veR && !veI ? 1 : 0; if (!quieto && (gotaEn -= dt) < 0) { gotaEn = 1.1 + Math.random() * 1.9; Agua.gota(Math.random() * vw, Math.random() * vh, 15 + Math.random() * 12, .10); } if (clav < .999 || !planoYa) Agua.dibuja(quieto ? .0001 : dt, { clavado: clav, noche: noche, letras: suave(letras) }); planoYa = clav >= .999;
