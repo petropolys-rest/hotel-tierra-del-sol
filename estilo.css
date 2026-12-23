@@ -1,6 +1,10 @@
 /* Hotel Tierra del Sol, version 3. Colores y tono sacados del logo. */
 @font-face{font-family:Hanken;font-weight:100 900;font-display:swap;src:url(assets/hanken.woff2) format("woff2")}
 @font-face{font-family:Hanken;font-style:italic;font-weight:100 900;font-display:swap;src:url(assets/hanken-italica.woff2) format("woff2")}
+@font-face{font-family:Hanken;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/hanken-ext.woff2) format("woff2");unicode-range:U+0100-0151,U+0154-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:Hanken;font-style:italic;font-weight:100 900;font-display:swap;src:url(assets/hanken-ext-italica.woff2) format("woff2");unicode-range:U+0100-0151,U+0154-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:Hanken;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/cirilico.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Hanken;font-style:italic;font-weight:100 900;font-display:swap;src:url(assets/cirilico-italica.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 :root{--hondo:#00305c;--azul:#0079c1;--claro:#2fb9e6;--sol:#ffa726;--tinta:#052a4c;--blanco:#fff;
 --pad:clamp(20px,5.2vw,110px);--aire:clamp(88px,11vw,190px);--sale:cubic-bezier(.16,1,.3,1);--va:cubic-bezier(.65,0,.35,1)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -42,8 +46,13 @@ main,footer{position:relative;z-index:1}
 .menu a{font-size:clamp(38px,11vw,64px);line-height:1.15;font-weight:300;font-style:italic;letter-spacing:-.04em}
 @media(max-width:900px){.enlaces{display:none}.abre{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#ffffff2e}.fondo .abre{background:#e6f3fb}.barra{inset:10px 12px auto;padding-left:18px;min-height:64px}.barra .der{display:flex;gap:8px}.logo{width:86px}}
 
-.idioma{min-height:52px;padding:0 16px;font-weight:600;font-size:16.5px;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--sol)}.barra .der{display:flex;align-items:center;gap:6px}.menu .idioma{justify-self:start;padding:16px 0 0;font-size:24px;text-decoration-color:currentColor}
-.idioma .corto{display:none}@media(max-width:900px){.barra .idioma{padding:0 9px;min-width:44px;font-size:17px}.idioma .largo{display:none}.idioma .corto{display:inline}}@media(max-width:380px){.barra .boton{padding:0 18px}}@media(min-width:901px){.menu .idioma{display:none}}
+.barra .der{display:flex;align-items:center;gap:6px}.lenguas{position:relative}.idioma{display:flex;align-items:center;gap:7px;min-height:52px;padding:0 14px;font-weight:650;font-size:16.5px;letter-spacing:.02em;border-radius:99px;color:inherit}.idioma .ic{width:23px;height:23px;stroke-width:1.9}@media(hover:hover){.idioma:hover{background:#ffffff24}.fondo .idioma:hover{background:#e6f3fb}}
+.idiomas{position:absolute;right:0;top:calc(100% + 12px);display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row;gap:2px;width:330px;padding:12px;border-radius:26px;background:#fff;color:var(--tinta);box-shadow:0 26px 60px -22px #001f3d80}.idiomas[hidden]{display:none}.idiomas button{width:100%;min-height:48px;padding:0 16px;border-radius:16px;text-align:left;font-weight:550;font-size:17px;font-family:Hanken,system-ui,sans-serif}.idiomas [aria-current]{background:var(--sol);color:var(--hondo)}@media(hover:hover){.idiomas button:not([aria-current]):hover{background:#e6f3fb}}
+@media(max-width:1120px){.idioma span{display:none}.idioma{width:46px;justify-content:center;padding:0}.enlaces{gap:clamp(12px,1.7vw,20px)}}@media(max-width:900px){.lenguas{position:static}.idiomas{left:0;right:0;top:calc(100% + 8px);width:auto}}@media(max-width:480px){.barra .boton{padding:0 18px}}html:lang(ru) .tipos b{font-size:.84em;letter-spacing:-.02em;line-height:1.5}
+/* chino, japonés y coreano: letra del equipo, sin cursiva ni letras apretadas */
+:is(:lang(zh),:lang(ja),:lang(ko)) body{line-break:strict}html:lang(zh) body{font-family:Hanken,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}html:lang(ja) body{font-family:Hanken,"Hiragino Sans","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif}html:lang(ko) body{font-family:Hanken,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+html:lang(ja) :is(h1,h2,h3,p,a,button,small){word-break:auto-phrase}.loseta h3{hyphens:auto;overflow-wrap:break-word}@media(max-width:360px){.barra .boton{padding:0 13px}.barra .der{gap:3px}}
+html:is(:lang(zh),:lang(ja),:lang(ko)) :is(h1,h2,h3,.t,.lema,.gr,.menu a){font-style:normal;letter-spacing:0;line-height:1.2}
 .porque{font-size:15px;line-height:1.45;color:#d5e6f5}
 /* Portada */
 .portada{height:100svh}.js .portada{height:245svh}
