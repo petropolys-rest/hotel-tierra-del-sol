@@ -42,6 +42,9 @@ main,footer{position:relative;z-index:1}
 .menu a{font-size:clamp(38px,11vw,64px);line-height:1.15;font-weight:300;font-style:italic;letter-spacing:-.04em}
 @media(max-width:900px){.enlaces{display:none}.abre{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#ffffff2e}.fondo .abre{background:#e6f3fb}.barra{inset:10px 12px auto;padding-left:18px;min-height:64px}.barra .der{display:flex;gap:8px}.logo{width:86px}}
 
+.idioma{min-height:52px;padding:0 16px;font-weight:600;font-size:16.5px;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--sol)}.barra .der{display:flex;align-items:center;gap:6px}.menu .idioma{justify-self:start;padding:16px 0 0;font-size:24px;text-decoration-color:currentColor}
+.idioma .corto{display:none}@media(max-width:900px){.barra .idioma{padding:0 9px;min-width:44px;font-size:17px}.idioma .largo{display:none}.idioma .corto{display:inline}}@media(max-width:380px){.barra .boton{padding:0 18px}}@media(min-width:901px){.menu .idioma{display:none}}
+.porque{font-size:15px;line-height:1.45;color:#d5e6f5}
 /* Portada */
 .portada{height:100svh}.js .portada{height:245svh}
 .portada .escena{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff}

@@ -19,14 +19,19 @@
     if (a.dataset.tipo != null) { $('tipo' + a.dataset.tipo).checked = true; R.tipo = +a.dataset.tipo; mensaje(); }
     irA(d.id === 'inicio' ? 0 : d.getBoundingClientRect().top + scrollY + (d.id === 'reservar' ? 20 : d.id === 'habitaciones' ? d.offsetHeight - innerHeight : 2));
   });
-  function menu(on) { var m = $('menu'), b = $('abre'); if (m.classList.contains('on') === on) return; m.classList.toggle('on', on); $('barra').classList.toggle('abierta', on); b.setAttribute('aria-expanded', on); b.setAttribute('aria-label', on ? 'Cerrar menú' : 'Abrir menú'); if (lenis) on ? lenis.stop() : lenis.start(); }
+  function menu(on) { var m = $('menu'), b = $('abre'); if (m.classList.contains('on') === on) return; m.classList.toggle('on', on); $('barra').classList.toggle('abierta', on); b.setAttribute('aria-expanded', on); b.setAttribute('aria-label', t_(on ? 'Cerrar menú' : 'Abrir menú')); if (lenis) on ? lenis.stop() : lenis.start(); }
   $('abre').addEventListener('click', function () { menu(!$('menu').classList.contains('on')); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
 
+  // ---------- idioma: el botón cambia todos los textos sin recargar
+  var en = false, MESEN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DIAEN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  function t_(s) { return en && window.INGLES && INGLES[s] != null ? INGLES[s] : s; }
+
   // ---------- títulos: cada palabra sube
   todos('.t[data-p]').forEach(function (h) {
-    var i = 0; h.innerHTML = h.textContent.split(/\s+/).map(function (w) { return '<span class="p" style="--i:' + (i++) + '"><span>' + w + '</span></span>'; }).join(' ');
+    h.dataset.es = h.textContent; parte(h, h.dataset.es);
   });
+  function parte(h, txt) { var i = 0; h.innerHTML = txt.split(/\s+/).map(function (w) { return '<span class="p" style="--i:' + (i++) + '"><span>' + w + '</span></span>'; }).join(' '); }
   var ve = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ya'); ve.unobserve(e.target); } }); }, { threshold: .25 });
   todos('.t[data-p]').forEach(function (h) { ve.observe(h); });
   var ve2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ya'); ve2.disconnect(); } }); }, { rootMargin: '0px 0px -32% 0px' }); ve2.observe($('losetas'));
@@ -90,7 +95,7 @@
   function hora() { // hora de Mérida
     var t; try { t = new Intl.DateTimeFormat('es-MX', { timeZone: 'America/Merida', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()); } catch (e) { return; }
     var h = +t.find(function (x) { return x.type === 'hour'; }).value, m = +t.find(function (x) { return x.type === 'minute'; }).value;
-    $('ahora').innerHTML = 'Ahora mismo en Mérida ' + ((h % 12 || 12) === 1 ? 'es la ' : 'son las ') + '<b>' + (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' am' : ' pm') + '</b> y está abierto.'; mano.dataset.g = (h + m / 60) * 15;
+    var hm = '<b>' + (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' am' : ' pm') + '</b>'; $('ahora').innerHTML = en ? 'It’s ' + hm + ' in Mérida right now, and it’s open.' : 'Ahora mismo en Mérida ' + ((h % 12 || 12) === 1 ? 'es la ' : 'son las ') + '<b>' + (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' am' : ' pm') + '</b> y está abierto.'; mano.dataset.g = (h + m / 60) * 15;
   }
   hora(); setInterval(hora, 20000);
 
@@ -149,17 +154,18 @@
   var hoy = new Date(); hoy.setHours(12, 0, 0, 0); var tope = new Date(hoy); tope.setFullYear(tope.getFullYear() + 1);
   var R = { ini: null, fin: null, gente: 2, tipo: -1 }, mesV = new Date(hoy.getFullYear(), hoy.getMonth(), 1, 12);
   var noches = function () { return R.ini && R.fin ? Math.round((R.fin - R.ini) / 864e5) : 0; };
-  var fecha = function (d) { return DIA[d.getDay()] + ' ' + d.getDate() + ' de ' + MES[d.getMonth()] + ' de ' + d.getFullYear(); };
+  var fechaES = function (d) { return DIA[d.getDay()] + ' ' + d.getDate() + ' de ' + MES[d.getMonth()] + ' de ' + d.getFullYear(); };
+  function fecha(d) { return en ? DIAEN[d.getDay()] + ', ' + MESEN[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() : fechaES(d); }
   function calendario(foco) {
     var h = ''; for (var k = 0; k < 2; k++) {
       var m = new Date(mesV.getFullYear(), mesV.getMonth() + k, 1, 12), n = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), v = (m.getDay() + 6) % 7;
-      h += '<div class="mes"><b>' + MES[m.getMonth()] + ' ' + m.getFullYear() + '</b><div class="dias"><i>L</i><i>M</i><i>M</i><i>J</i><i>V</i><i>S</i><i>D</i>';
+      h += '<div class="mes"><b>' + (en ? MESEN : MES)[m.getMonth()] + ' ' + m.getFullYear() + '</b><div class="dias">' + (en ? '<i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i><i>S</i>' : '<i>L</i><i>M</i><i>M</i><i>J</i><i>V</i><i>S</i><i>D</i>');
       for (var i = 1; i <= n; i++) { var d = new Date(m.getFullYear(), m.getMonth(), i, 12), c = []; if (+d === +hoy) c.push('hoy'); if (R.ini && +d === +R.ini) c.push('fin', 'ini', R.fin ? 'con' : 'solo'); if (R.fin && +d === +R.fin) c.push('fin', 'sal'); if (R.ini && R.fin && d > R.ini && d < R.fin) c.push('en');
         h += '<button type="button" data-d="' + (+d) + '" class="' + c.join(' ') + '"' + (i === 1 ? ' style="grid-column-start:' + (v + 1) + '"' : '') + (d < hoy || d > tope ? ' disabled' : '') + ' aria-label="' + fecha(d) + '"' + (c.indexOf('fin') >= 0 ? ' aria-pressed="true"' : '') + '>' + i + '</button>'; }
       h += '</div></div>';
     }
     $('meses').innerHTML = h; $('mesa').disabled = mesV <= new Date(hoy.getFullYear(), hoy.getMonth(), 1, 12); $('mess').disabled = mesV >= new Date(tope.getFullYear(), tope.getMonth(), 1, 12);
-    $('guia').textContent = !R.ini ? 'Toca tu día de llegada' : !R.fin ? 'Ahora toca tu día de salida' : noches() + (noches() === 1 ? ' noche' : ' noches');
+    $('guia').textContent = !R.ini ? t_('Toca tu día de llegada') : !R.fin ? t_('Ahora toca tu día de salida') : noches() + t_(noches() === 1 ? ' noche' : ' noches');
     if (foco) { var b = $('meses').querySelector('[data-d="' + foco + '"]'); if (b) b.focus({ preventScroll: true }); }
   }
   $('meses').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var d = new Date(+b.dataset.d); if (!R.ini || R.fin || d <= R.ini) { R.ini = d; R.fin = null; } else R.fin = d; calendario(b.dataset.d); mensaje(); });
@@ -167,16 +173,32 @@
   function gente(d) { R.gente = lim(R.gente + d, 1, 5); $('gente').textContent = R.gente === 5 ? '5+' : R.gente; $('menos').disabled = R.gente === 1; $('mas').disabled = R.gente === 5; mensaje(); }
   $('menos').addEventListener('click', function () { gente(-1); }); $('mas').addEventListener('click', function () { gente(1); });
   todos('[name=tipo]').forEach(function (r) { r.addEventListener('change', function () { R.tipo = +r.value; mensaje(); }); });
-  function falta() { return !R.ini ? 'Elige tu día de llegada en el calendario.' : !R.fin ? 'Elige tu día de salida en el calendario.' : R.tipo < 0 ? 'Elige qué habitación quieres.' : ''; }
+  function falta() { return t_(!R.ini ? 'Elige tu día de llegada en el calendario.' : !R.fin ? 'Elige tu día de salida en el calendario.' : R.tipo < 0 ? 'Elige qué habitación quieres.' : ''); }
   function mensaje() {
-    var n = noches(), g = R.gente === 5 ? '5 o más' : R.gente, L = [['Llegada: ', R.ini && fecha(R.ini), 'elige el día'], ['Salida: ', R.fin && fecha(R.fin), 'elige el día'], ['Noches: ', n || null, '…'], ['Huéspedes: ', g], ['Me interesa: ', R.tipo >= 0 && TIPO[R.tipo], 'elige tu habitación']];
-    $('nube').innerHTML = 'Hola, quiero reservar en el Hotel Tierra del Sol.\n\n' + L.map(function (l) { return l[0] + (l[1] ? '<mark>' + l[1] + '</mark>' : '<span class="falta">' + l[2] + '</span>'); }).join('\n') + '\n\n¿Tienen disponibilidad? Gracias.';
+    var n = noches(), g = R.gente === 5 ? '5 o más' : R.gente, L = [['Llegada: ', R.ini && fechaES(R.ini), t_('elige el día')], ['Salida: ', R.fin && fechaES(R.fin), t_('elige el día')], ['Noches: ', n || null, '…'], ['Huéspedes: ', g], ['Me interesa: ', R.tipo >= 0 && TIPO[R.tipo], t_('elige tu habitación')]], cola = '\n\n¿Tienen disponibilidad? Gracias.' + (en ? '\n\nHablo inglés / I speak English.' : '');
+    $('nube').innerHTML = 'Hola, quiero reservar en el Hotel Tierra del Sol.\n\n' + L.map(function (l) { return l[0] + (l[1] ? '<mark>' + l[1] + '</mark>' : '<span class="falta">' + l[2] + '</span>'); }).join('\n') + cola;
     var ok = !falta(); if (ok) $('error').textContent = '';
-    $('enviar').href = 'https://wa.me/529999238554' + (ok ? '?text=' + encodeURIComponent('Hola, quiero reservar en el Hotel Tierra del Sol.\n\n' + L.map(function (l) { return l[0] + l[1]; }).join('\n') + '\n\n¿Tienen disponibilidad? Gracias.') : '');
+    $('enviar').href = 'https://wa.me/529999238554' + (ok ? '?text=' + encodeURIComponent('Hola, quiero reservar en el Hotel Tierra del Sol.\n\n' + L.map(function (l) { return l[0] + l[1]; }).join('\n') + cola) : '');
   }
   $('enviar').addEventListener('click', function (e) { var f = falta(); if (f) { e.preventDefault(); $('error').textContent = f; } });
   $('forma').addEventListener('submit', function (e) { e.preventDefault(); });
   calendario(); gente(0);
+
+  // recorre los textos una vez y guarda el original en español
+  var letreros = [], atrs = [];
+  (function () {
+    var fuera = { SCRIPT: 1, STYLE: 1 }, solos = ['nube', 'meses', 'guia', 'ahora', 'error', 'porque', 'gente'].map($), w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var p = n.parentElement; return !n.nodeValue.trim() || fuera[p.tagName] || p.closest('.t[data-p],.idioma') || solos.some(function (s) { return s && s.contains(n); }) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), n;
+    while ((n = w.nextNode())) { var v = n.nodeValue, k = v.trim(); if (window.INGLES && INGLES[k] != null) letreros.push([n, v, k]); }
+    todos('[aria-label],[alt]').forEach(function (e) { ['aria-label', 'alt'].forEach(function (a) { var k = e.getAttribute(a); if (k && window.INGLES && INGLES[k] != null && !e.classList.contains('idioma')) atrs.push([e, a, k]); }); });
+  })();
+  var tituloES = document.title, info = $('flota').querySelector('a[href*="text="]'), infoES = info && info.href, duo = todos('.idioma');
+  function idioma(si) {
+    en = si; raiz.lang = en ? 'en' : 'es-MX'; document.title = t_(tituloES); letreros.forEach(function (l) { l[0].nodeValue = l[1].replace(l[2], t_(l[2])); }); atrs.forEach(function (l) { l[0].setAttribute(l[1], t_(l[2])); });
+    todos('.t[data-p]').forEach(function (h) { parte(h, t_(h.dataset.es)); }); duo.forEach(function (b) { if (b.firstElementChild) { b.children[0].textContent = en ? 'Español' : 'English'; b.children[1].textContent = en ? 'ES' : 'EN'; } else b.textContent = en ? 'Español' : 'English'; b.lang = en ? 'es' : 'en'; if (b.hasAttribute('aria-label')) b.setAttribute('aria-label', en ? 'Ver la página en español' : 'See this page in English'); });
+    if (info) info.href = infoES + (en ? encodeURIComponent('\n\nHablo inglés / I speak English.') : ''); $('porque').hidden = !en; $('error').textContent = ''; hora(); calendario(); mensaje(); mide(); try { localStorage.setItem('idioma', en ? 'en' : 'es'); } catch (e) {}
+  }
+  duo.forEach(function (b) { b.addEventListener('click', function () { idioma(!en); menu(false); }); });
+  try { if (localStorage.getItem('idioma') === 'en') idioma(true); } catch (e) {}
 
   // mapa de Google; en la vista previa de Claude no se permite y queda el croquis
   if (/^https?:$/.test(location.protocol) && location.origin !== 'null' && !/claude|localhost|127\.0/.test(location.hostname)) { var f = document.createElement('iframe'); f.title = 'Mapa: Hotel Tierra del Sol, Calle 69 núm. 570-B, Mérida'; f.loading = 'lazy'; f.src = 'https://maps.google.com/maps?q=Calle+69+570B+Centro+Merida+Yucatan&z=16&output=embed'; $('mapa').appendChild(f); }
