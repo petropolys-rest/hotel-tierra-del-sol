@@ -205,8 +205,9 @@ html:not(.js) .tarjeta{height:auto}html:not(.js) .resp{height:auto;margin-bottom
 .js .reales{position:absolute;z-index:2;right:var(--pad);bottom:clamp(26px,5vh,54px);margin:0;display:grid}.js .real{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(40px) rotate(3deg);transition:opacity .35s,transform .5s var(--va),visibility 0s .5s}
 .js .real.on{opacity:1;visibility:visible;transform:rotate(-2deg);transition:opacity .6s .2s,transform .95s .2s var(--sale)}
 @media(hover:hover){.js .real.on:hover{transform:rotate(0) scale(1.03);transition:transform .5s var(--sale)}}
-.nota3d{right:calc(var(--pad) + clamp(210px,20vw,330px) + 30px);max-width:23em;text-align:right;line-height:1.4}
-@media(max-width:1180px) and (min-width:901px){.nota3d{display:none!important}}
+/* arriba de los botones de habitación, donde no pasa el piso del dibujo */
+.nota3d{left:var(--pad);right:auto;bottom:calc(clamp(26px,5vh,54px) + 72px);max-width:20em;line-height:1.4}
+@media(max-height:700px){.nota3d{display:none!important}}
 @media(max-width:900px){.js .reales{right:var(--pad);bottom:calc(86px + 52px + 26px)}.real{width:clamp(112px,32vw,200px);padding:5px;border-radius:15px}.real img{border-radius:11px}.real span{font-size:13.5px;padding:6px 4px 3px}.ficha p{max-width:calc(100% - clamp(112px,32vw,200px) - 12px)}}
 .visor{margin:auto;padding:0;border:0;background:none;max-width:94vw;max-height:94vh}.visor::backdrop{background:#001a33e0}.visor img{max-width:94vw;max-height:calc(94vh - 84px);border-radius:20px}.visor .boton{margin:16px auto 0;display:flex}.visor[open]{animation:entraR .5s var(--sale)}
 

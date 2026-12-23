@@ -1,7 +1,7 @@
 /* Alberca de la portada: agua simulada en la tarjeta gráfica, con el logo pintado en el fondo.
    Uso: Agua.iniciar(canvas, {letras, sol}) y luego Agua.dibuja(dt, opciones) en cada cuadro. */
 window.Agua = (function () {
-  var gl, lienzo, progSim, progVer, texLogo, texPalma, sim = [], simW, simH, acum = 0, tiempo = 0, gotas = [], listo = false;
+  var gl, lienzo, progSim, progVer, texLogo, texPalma, texBur, texEf, faltan = 2, vidrio = 0, sim = [], simW, simH, acum = 0, tiempo = 0, gotas = [], listo = false;
   var calidad = 1, W = 1, H = 1, L = 1, C0y = 0, Zmax = 60;
   // Punto del sol que es naranja sólido: ahí nos clavamos (en unidades del ancho del logo)
   var SOL = [400 / 545 - 0.5, -(210.33 - 147.5) / 545], RADIO = 9.4 / 545;
@@ -26,8 +26,9 @@ void main(){
   var VER = `#version 300 es
 precision highp float;
 in vec2 uv;out vec4 o;
-uniform sampler2D uSim,uLogo,uPalma;
-uniform vec2 uRes,uC,uPx;uniform float uT,uL,uZ,uPlano,uNoche,uLetras;
+uniform sampler2D uSim,uLogo,uPalma,uBur,uEf;
+uniform vec2 uRes,uC,uPx;uniform float uT,uL,uZ,uPlano,uNoche,uLetras,uVid;
+const vec2 DES[7]=vec2[7](vec2(-0.4670,0.2211),vec2(-0.0982,0.2248),vec2(0.0193,0.2339),vec2(0.3881,0.2266),vec2(0.4193,-0.0046),vec2(-0.1330,-0.2064),vec2(0.2028,0.0101)); // esquinas donde prenden los destellos
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 vec2 h2(vec2 p){uvec2 v=uvec2(ivec2(p)+32768);v=v*1664525u+1013904223u;v.x+=v.y*1664525u;v.y+=v.x*1664525u;v=v^(v>>16u);v.x+=v.y*1664525u;v.y+=v.x*1664525u;v=v^(v>>16u);return vec2(v&65535u)/65535.;}
 // red de luz en el fondo: distancia a puntos que se mueven
@@ -51,6 +52,13 @@ void main(){
   float a=texture(uSim,uv+vec2(uPx.x,0.)).r-texture(uSim,uv-vec2(uPx.x,0.)).r;
   float b=texture(uSim,uv+vec2(0.,uPx.y)).r-texture(uSim,uv-vec2(0.,uPx.y)).r;
   vec2 n=vec2(a,b)*.55+olas(x,uT)*.0052;
+  // letras de burbuja: van sumergidas, el agua las mueve, y doblan el fondo que se ve a través de ellas
+  float cerca=uVid*(1.-uNoche)*(1.-smoothstep(1.25,2.6,uZ));
+  vec2 qf=uC+(x-n*.8)/uZ,tf=qf/vec2(1.1,.65)+.5;float dentro=step(0.,tf.x)*step(tf.x,1.)*step(0.,tf.y)*step(tf.y,1.);
+  vec4 lf=texture(uLogo,tf)*dentro;vec3 bu=texture(uBur,tf).rgb;vec2 nb=(bu.rg*2.-1.)*1.02;
+  float mL=lf.r*uLetras*cerca,mS=lf.g*cerca,mB=max(mL,mS),s2=min(1.,length(nb));
+  vec3 ef=texture(uEf,vec2(tf.x,.5+tf.y*.5)).rgb;float pasa=texture(uEf,vec2(tf.x,tf.y*.5)).g; // luz que pone el efecto y cuánto deja ver del fondo
+  x-=nb*(.012+.045*s2*s2)*mB; // refracción
   vec2 q=uC+(x-n*1.15)/uZ;
 
   // mosaico veneciano
@@ -64,7 +72,7 @@ void main(){
 
   // logo pintado en el fondo
   vec2 t=q/vec2(1.1,.65)+.5;
-  vec4 lg=(t.x>0.&&t.x<1.&&t.y>0.&&t.y<1.)?texture(uLogo,t)*(1.-uNoche):vec4(0.);
+  vec4 lg=(t.x>0.&&t.x<1.&&t.y>0.&&t.y<1.)?texture(uLogo,t)*(1.-uNoche)*min(1.,(1.-cerca)*2.6):vec4(0.);
   col=mix(col,vec3(.985,.995,1.)*(1.+tono*.05)-junta*.09,lg.r*uLetras);
   vec3 nar=vec3(1.,.655,.149);
   col=mix(col,nar*(1.+tono*.07)-junta*.05,lg.g);
@@ -76,6 +84,10 @@ void main(){
   float claro=max(lg.r*uLetras,lg.g);
   col=col*(mix(.86,.93,claro)+luz*mix(.5,.15,claro))+vec3(.5,.8,.85)*luz*luz*.10*(1.-claro);
 
+  // sombra de las burbujas en el fondo, con la luz que juntan en medio
+  vec2 ts=(uC+(x-n*1.05+vec2(-.012,.026))/uZ)/vec2(1.1,.65)+.5;float ds=step(0.,ts.x)*step(ts.x,1.)*step(0.,ts.y)*step(ts.y,1.);
+  float so=texture(uBur,ts).b*ds*cerca*uLetras;col*=1.-.42*so*(1.-.55*mB);
+
   // sombra de palmas
   float som=texture(uPalma,uv+vec2(sin(uT*.5)*.009+sin(uT*.23)*.006,cos(uT*.41)*.007)+n*.5).r;
   col*=1.-som*.42*(1.-uNoche);
@@ -84,7 +96,38 @@ void main(){
   vec3 N=normalize(vec3(-n*13.,1.));
   float br=pow(max(dot(N,normalize(vec3(.22,.34,1.))),0.),150.);
   float br2=pow(max(dot(N,normalize(vec3(-.35,.12,1.))),0.),60.);
+  // efecto "Bubble Cloud" de la plantilla de Photoshop: el fondo por lo que deja pasar, más su luz
+  float brillo=0.;
+  if(mB>.001){
+    float ll=dot(ef,vec3(.3,.59,.11)),bl=smoothstep(.40,.84,ll),rim=smoothstep(.55,.95,s2);
+    vec3 halo=textureLod(uEf,vec2(tf.x,.5+tf.y*.5),3.6).rgb;
+    // cuerpo limpio: los grises dejan pasar el agua y los brillos se van a blanco
+    vec3 cu=ef*mix(vec3(.46,.86,1.02),vec3(1.16,1.18,1.18),bl);
+    vec3 g=col*mix(pasa*1.12+.26*(1.-bl),pasa,bl)+cu*(1.-som*.22)*(.97+luz*.22);
+    // reflejos que se deslizan con el movimiento del agua
+    vec2 nn=nb+n*5.;nn/=max(1.,length(nn));vec3 V=vec3(nn,sqrt(max(0.,1.-dot(nn,nn))));
+    float a1=pow(max(dot(V,normalize(vec3(-.44,.64,.63))),0.),42.),a2=pow(max(dot(V,normalize(vec3(.50,-.62,.60))),0.),30.),a3=pow(max(dot(V,normalize(vec3(-.40,.56,.72))),0.),260.);
+    brillo=a1*.42+a2*.30+a3*.9+max(dot(halo,vec3(.3,.59,.11))-.50,0.)*.5*bl;
+    // orilla tornasol: rosa del lado de la sombra, celeste del lado de la luz
+    vec2 dn=nb/max(length(nb),.001);float ro=smoothstep(.15,.95,dot(dn,vec2(.86,-.51))),ce=smoothstep(.1,.95,dot(dn,vec2(-.86,.51)));
+    g=mix(g,g*vec3(1.02,.50,.80)+vec3(.30,.05,.17),ro*rim*.62);g+=vec3(.02,.20,.30)*ce*rim*.45;
+    // polvito de luz, como el del cielo de la plantilla
+    for(int i=0;i<2;i++){float e=i==0?74.:47.;vec2 c=qf*e+float(i)*17.,ic=floor(c);vec2 h=h2(ic+float(i)*50.);float d=length(c-ic-.2-h*.6);brillo+=step(.62,h.x*.5+h.y*.5)*exp(-d*d*150.)*(.25+.75*pow(.5+.5*sin(uT*(1.2+h.x*2.)+h.y*40.),3.))*1.1;}
+    g+=vec3(1.,1.,.99)*brillo;
+    float l=dot(g,vec3(.3,.59,.11));vec3 k=nar+(min(l*.86,1.)-dot(nar,vec3(.3,.59,.11))); // el sol, con su naranja en modo Color
+    l=dot(k,vec3(.3,.59,.11));float hi=max(k.r,max(k.g,k.b)),lo=min(k.r,min(k.g,k.b));if(lo<0.)k=l+(k-l)*l/(l-lo);if(hi>1.)k=l+(k-l)*(1.-l)/(hi-l);
+    col=mix(col,mix(g,k,mS/max(mB,.001)),mB);
+  }
   vec3 dia=col+vec3(1.,.98,.92)*(br*.32+br2*.05);
+  if(cerca>.01&&uLetras>.01){
+    for(int i=0;i<7;i++){
+      float f=uT*.21+float(i)*.4142,v=fract(f);v=v<.24?pow(sin(v/.24*3.14159),2.):0.;if(v<.004)continue;
+      vec2 r=(qf-DES[i])*vec2(1.,1.);float d=length(r);if(d>.075)continue;
+      r=mat2(.966,.259,-.259,.966)*r;vec2 w=abs(r);
+      float ra=exp(-w.x*620.)*exp(-w.y*62.)+exp(-w.y*620.)*exp(-w.x*62.);
+      dia+=vec3(.93,.99,1.)*v*cerca*uLetras*(exp(-d*d*26000.)*1.1+ra*.85+exp(-d*70.)*.26);
+    }
+  }
 
   // de noche: luces dentro del agua
   float l1=exp(-length((uv-vec2(.12,.86))*vec2(uRes.x/uRes.y,1.))*1.9),l2=exp(-length((uv-vec2(.9,.12))*vec2(uRes.x/uRes.y,1.))*1.9);
@@ -168,6 +211,8 @@ void main(){
       var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
       texLogo = textura(dibujaLogo(d), true); texPalma = textura(dibujaPalmas(), false); tam();
+      // burbuja: hacia dónde mira cada punto de las letras infladas; vidrio: el efecto tal como salió de Photoshop (arriba la luz, abajo cuánto deja pasar)
+      texBur = texEf = texPalma; [['burbuja', function (t) { texBur = t; }], ['vidrio', function (t) { texEf = t; }]].forEach(function (q) { var im = new Image(); im.onload = function () { if (listo) { q[1](textura(im, true)); faltan--; } }; im.src = 'assets/' + q[0] + '.webp'; });
     } catch (e) { console.warn('Agua:', e.message); return false; }
     cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); listo = false; });
     listo = true; return true;
@@ -187,8 +232,8 @@ void main(){
     while (acum >= 1 / 60) { pasa([0, 0, 1, 0], 1); acum -= 1 / 60; }
     var c = o.clavado, z = Math.exp(Math.log(Zmax) * c), j = Math.pow(z, -1.4), u = progVer.u;
     gl.useProgram(progVer.p); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, lienzo.width, lienzo.height);
-    [sim[0].t, texLogo, texPalma].forEach(function (t, i) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
-    gl.uniform1i(u.uSim, 0); gl.uniform1i(u.uLogo, 1); gl.uniform1i(u.uPalma, 2);
+    [sim[0].t, texLogo, texPalma, texBur, texEf].forEach(function (t, i) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
+    gl.uniform1i(u.uSim, 0); gl.uniform1i(u.uLogo, 1); gl.uniform1i(u.uPalma, 2); gl.uniform1i(u.uBur, 3); gl.uniform1i(u.uEf, 4); if (!faltan) vidrio = dt < .001 ? 1 : Math.min(1, vidrio + dt * 2); gl.uniform1f(u.uVid, vidrio);
     gl.uniform2f(u.uRes, W, H); gl.uniform2f(u.uPx, 1 / simW, 1 / simH); gl.uniform1f(u.uT, tiempo); gl.uniform1f(u.uL, L); gl.uniform1f(u.uZ, z);
     gl.uniform2f(u.uC, SOL[0] + (0 - SOL[0]) * j, SOL[1] + (C0y - SOL[1]) * j);
     gl.uniform1f(u.uPlano, Math.max(0, Math.min(1, (c - .62) / .3))); gl.uniform1f(u.uNoche, o.noche); gl.uniform1f(u.uLetras, o.letras);

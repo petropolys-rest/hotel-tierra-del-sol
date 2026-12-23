@@ -18,10 +18,17 @@ window.Apertura = (function () {
     var l = contornos(d), fig = []; l.forEach(function (c, i) { var papas = l.filter(function (q, j) { return j !== i && dentro(c[0], q); }); if (papas.length % 2 === 0) fig.push({ c: c, h: [] }); else c.papa = papas; });
     l.forEach(function (c) { if (c.papa) { var f = fig.filter(function (g) { return c.papa.indexOf(g.c) >= 0; }).sort(function (a, b) { return a.c.length - b.c.length; })[0]; if (f) f.h.push(c); } }); return fig;
   }
+  function separa(c, d) { var r = [c[0]]; c.forEach(function (a) { var b = r[r.length - 1]; if (Math.hypot(a[0] - b[0], a[1] - b[1]) > d) r.push(a); }); return r; }
+  function cara(g, alto) { for (var p = g.attributes.position, i = 0, a = 0; i < p.count; i += 3) if (p.getZ(i) > alto + .03 && p.getZ(i + 1) > alto + .03 && p.getZ(i + 2) > alto + .03) a += Math.abs((p.getX(i + 1) - p.getX(i)) * (p.getY(i + 2) - p.getY(i)) - (p.getX(i + 2) - p.getX(i)) * (p.getY(i + 1) - p.getY(i))) / 2; return a; }
   function pieza(f, mat, alto) {
     var v = function (p) { return new T.Vector2((p[0] - 272.5) / U, -(p[1] - 147.5) / U); }, xs = f.c.map(function (p) { return p[0]; }), ys = f.c.map(function (p) { return p[1]; }), cx = ((Math.min.apply(0, xs) + Math.max.apply(0, xs)) / 2 - 272.5) / U, cy = -((Math.min.apply(0, ys) + Math.max.apply(0, ys)) / 2 - 147.5) / U;
-    var s = new T.Shape(f.c.map(v)); f.h.forEach(function (h) { s.holes.push(new T.Path(h.map(v))); });
-    var g = new T.ExtrudeGeometry(s, { depth: alto, bevelEnabled: true, bevelSize: .022, bevelThickness: .035, bevelOffset: -.022, bevelSegments: 4, curveSegments: 1 }); g = T.toCreasedNormals(g, .7); g.setAttribute('lugar', new T.Float32BufferAttribute(g.attributes.position.array.slice(), 3)); g.translate(-cx, -cy, 0);
+    // la cara de enfrente mide siempre menos que la letra; si sale más grande es que se rellenó un hueco (le pasaba a la E): se vuelve a armar sin los puntos casi encimados
+    var g, n = f.c.length, real = Math.abs(f.c.reduce(function (a, p, i) { var q = f.c[(i + 1) % n]; return a + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2 / U / U;
+    for (var k = 0; k < 8; k++) {
+      var c = k ? separa(f.c, .5 + k * .2) : f.c, s = new T.Shape(c.map(v)); f.h.forEach(function (h) { s.holes.push(new T.Path(h.map(v))); });
+      if (g) g.dispose(); g = new T.ExtrudeGeometry(s, { depth: alto, bevelEnabled: true, bevelSize: .022, bevelThickness: .035, bevelOffset: -.022, bevelSegments: 4, curveSegments: 1 }); if (cara(g, alto) < real) break;
+    }
+    g = T.toCreasedNormals(g, .7); g.setAttribute('lugar', new T.Float32BufferAttribute(g.attributes.position.array.slice(), 3)); g.translate(-cx, -cy, 0);
     var m = new T.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.userData = { x: cx, y: cy }; m.position.set(cx, cy, 0); todo.add(m); return m;
   }
   // vidrio blanco con cantos de color; la onda que sale del sol lo pinta y la segunda lo deja listo para el agua
