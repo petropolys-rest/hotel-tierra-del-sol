@@ -66,7 +66,7 @@
   var escH = hab.querySelector('.escena'), lienzoH = $('cuarto'), abierto = -1;
   function revela(k) {
     if (k === abierto) return; abierto = k; var e = k * k * (1.6 - .6 * k), ox = vw < 901 ? .5 : .67, oy = vw < 901 ? .34 : .5; escH.style.visibility = k > 0 ? '' : 'hidden';
-    escH.style.clipPath = k >= 1 ? 'none' : 'circle(' + (Math.hypot(vw * ox, vh * Math.max(oy, 1 - oy)) * 1.02 * e).toFixed(1) + 'px at ' + ox * 100 + '% ' + oy * 100 + '%)'; lienzoH.style.transform = k >= 1 ? '' : 'scale(' + mez(.6, 1, suave(k)).toFixed(4) + ')'; escH.style.setProperty('--ab', suave((k - .68) / .3).toFixed(3));
+    escH.style.clipPath = k >= 1 ? 'none' : 'circle(' + (Math.hypot(vw * ox, vh * Math.max(oy, 1 - oy)) * 1.25 * e).toFixed(1) + 'px at ' + ox * 100 + '% ' + oy * 100 + '%)'; lienzoH.style.transform = k >= 1 ? '' : 'scale(' + mez(.6, 1, suave(k)).toFixed(4) + ')'; escH.style.setProperty('--ab', suave((k - .68) / .3).toFixed(3));
   }
   function habitaciones(dt) {
     avanceC = Math.min(1, avanceC + dt / 2); var k = .5 - Math.cos(Math.PI * avanceC) / 2, hacia = FONDOS[cual];
@@ -100,13 +100,14 @@
     requestAnimationFrame(cuadro); var real = ms - antes, dt = Math.min(.05, real / 1000 || .016); antes = ms; if (lenis) lenis.raf(ms);
     var y = scrollY, dy = y - yA; yA = y; vel = sigue(vel, dy / dt, 10, dt); raton.mx = sigue(raton.mx, raton.x / vw * 2 - 1, 5, dt); raton.my = sigue(raton.my, raton.y / vh * 2 - 1, 5, dt);
     // portada
-    var pz = avance(sec.inicio, y), veI = seVe(sec.inicio, y), veR = seVe(sec.reservar, y, 200);
+    var pz = avance(sec.inicio, y), finR = sec.habitaciones.y + (sec.habitaciones.h - vh) * .95, veI = y < finR, veR = !veI && seVe(sec.reservar, y, 200); // al quedar abiertas las habitaciones, el agua de atrás cambia a la de noche
     if (entra < 1) { entra = lim(entra + dt / 2.3); if (entra > .62) raiz.classList.add('entro'); if (y > vh * .3) entra = 1; } else raiz.classList.add('entro');
     var clav = veR && !veI ? 0 : Math.max(lim(pz / .92) * .35 + .65 * Math.pow(lim(pz / .92), 1.6), 1 - (1 - Math.pow(1 - entra, 3.2))); aguaVisible = conAgua && ((veI && clav < .995) || veR);
     if (veI) { var o = lim(1 - pz * 5); pie.style.opacity = entra < 1 || pz === 0 ? '' : o; pie.style.transform = 'translateY(' + (-pz * vh * .5).toFixed(1) + 'px)'; pie.style.visibility = o <= 0 ? 'hidden' : ''; }
     if (conAgua && (veI || veR)) { letras = lim((entra - .35) / .3) ; noche = veR && !veI ? 1 : 0; if (!quieto && (gotaEn -= dt) < 0) { gotaEn = 1.1 + Math.random() * 1.9; Agua.gota(Math.random() * vw, Math.random() * vh, 15 + Math.random() * 12, .10); } if (clav < .999 || !planoYa) Agua.dibuja(quieto ? .0001 : dt, { clavado: clav, noche: noche, letras: suave(letras) }); planoYa = clav >= .999;
       if (entra >= 1 && real < 400 && clav < .9) { lento += real; if (++cuenta === 50) { if (lento / 50 > 25) Agua.aligera(); lento = cuenta = 0; } } }
     if (entra >= 1) carga3d(); if (listo3d && (y > sec.habitaciones.y - vh * .15 || Math.abs(vel) < 4)) prende3d();
+    escH.classList.toggle('fija', y >= sec.habitaciones.y + sec.habitaciones.h - vh); // ya abiertas, suben como una sección normal
     if (seVe(sec.habitaciones, y)) revela(lim((y - sec.habitaciones.y) / Math.max(1, sec.habitaciones.h - vh) / .92)); if (seVe(sec.habitaciones, y) && abierto > 0) habitaciones(Math.min(.3, real / 1000 || .016));
     // borde líquido
     olas.forEach(function (q) { var s = sec[q.s]; if (!seVe(s, y, 200)) return; var meta = quieto ? 0 : lim(vel * .042, -30, 120); q.v = sigue(q.v, meta, 7, dt); var a = 151 - Math.max(0, q.v), b = 151 - Math.max(0, q.v) * 0; q.p.setAttribute('d', 'M0 ' + b + 'C28 ' + a.toFixed(1) + ' 72 ' + a.toFixed(1) + ' 100 ' + b + 'V152H0Z'); });
@@ -114,7 +115,7 @@
     if (seVe(sec.fotos, y)) { if (!jala && Math.abs(inercia) >= 1) { tira.scrollLeft += inercia; inercia *= Math.pow(.94, dt * 60); if (Math.abs(inercia) < 1) tira.classList.remove('jala'); } fotos(); }
     // barra: se esconde al bajar, vuelve al subir
     var alto = y < vh * .5; aviso.style.opacity = alto ? 1 : 0; barra.classList.toggle('arriba', alto); barra.classList.toggle('fondo', !alto); if (Math.abs(y - barY) > 12) { barra.classList.toggle('fuera', y > barY && y > vh * .3 && !$('menu').classList.contains('on')); barY = y; } if (y < 10) barra.classList.remove('fuera');
-    var enR = y + vh * .6 > sec.reservar.y; flota.classList.toggle('on', y > sec.habitaciones.y + sec.habitaciones.h - vh * .6 && !enR);
+    var enR = y + vh * .6 > sec.reservar.y && y + vh * .3 < sec.reservar.y + sec.reservar.h; flota.classList.toggle('on', y > sec.habitaciones.y + sec.habitaciones.h - vh * .6 && !enR);
     if (!quieto) { sup += dy * .16; soles.forEach(function (s) { s.style.transform = 'rotate(' + sup.toFixed(1) + 'deg)'; }); }
   }
   addEventListener('resize', mide); new ResizeObserver(mide).observe(document.body); mide(); requestAnimationFrame(cuadro);
