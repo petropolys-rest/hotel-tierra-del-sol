@@ -51,6 +51,8 @@
     addEventListener('pointerdown', function (e) { raton.px = null; if (aguaVisible) Agua.gota(e.clientX, e.clientY, 34, .2); }, { passive: true });
   } else addEventListener('pointermove', function (e) { raton.x = e.clientX; raton.y = e.clientY; }, { passive: true });
 
+  var croquis = $('croquis'); Camino.iniciar(croquis);
+
   // ---------- medidas de las secciones
   var sec = {}, vh = innerHeight, vw = innerWidth;
   function mide() {
@@ -67,10 +69,24 @@
   // las habitaciones se cambian solo con los botones
   var de = FONDOS[0], color = FONDOS[0], avanceC = 1;
   function elige(n) {
-    if (n === cual) return; var antesN = cual; cual = n; de = color; avanceC = quieto ? 1 : 0; if (con3d) Cuarto.ir(n);
+    if (n === cual) return; aDibujo(); hab.classList.toggle('sinfoto', !reales.some(function (b) { return +b.dataset.n === n; })); var antesN = cual; cual = n; de = color; avanceC = quieto ? 1 : 0; if (con3d) Cuarto.ir(n);
     fichas.forEach(function (x, k) { if (k === n) x.style.setProperty('--d', n > antesN ? 1 : -1); if (k === antesN) x.style.setProperty('--d', n > antesN ? -1 : 1); }); void hab.offsetWidth;
-    fichas.forEach(function (x, k) { x.classList.toggle('on', k === n); }); pest.forEach(function (b, k) { b.setAttribute('aria-current', k === n); });
+    fichas.forEach(function (x, k) { x.classList.toggle('on', k === n); }); pest.forEach(function (b, k) { b.setAttribute('aria-current', k === n); }); reales.forEach(function (b) { b.classList.toggle('on', +b.dataset.n === n); });
   }
+  // foto real de la habitación, en grande
+  var reales = todos('.real'), visor = $('visor');
+  function amplia(b) { var i = visor.querySelector('img'); i.src = b.dataset.grande; i.alt = b.querySelector('img').alt; visor.showModal(); if (lenis) lenis.stop(); }
+  // el dibujo se vuelve foto: un círculo se abre desde donde tocaste
+  var retrato = $('retrato'), enFoto = null;
+  function aFoto(b, x, y, foco) {
+    var i = retrato.querySelector('img'), c = b.querySelector('img'), r = retrato.getBoundingClientRect(), g = new Image(); enFoto = b; i.src = c.currentSrc || c.src; i.alt = c.alt; g.onload = function () { if (enFoto === b) i.src = g.src; }; g.src = b.dataset.grande;
+    retrato.style.setProperty('--x', lim((x - r.left) / r.width).toFixed(3) * 100 + '%'); retrato.style.setProperty('--y', lim((y - r.top) / r.height).toFixed(3) * 100 + '%'); void retrato.offsetWidth; retrato.inert = false; hab.classList.add('confoto'); if (foco) $('vuelve').focus({ preventScroll: true });
+  }
+  function aDibujo(foco) { var b = enFoto; if (!b) return; enFoto = null; hab.classList.remove('confoto'); retrato.inert = true; if (foco) b.focus({ preventScroll: true }); }
+  reales.forEach(function (b) { b.addEventListener('click', function () { var r = b.getBoundingClientRect(); if (con3d) aFoto(b, r.left + r.width / 2, r.top + r.height / 2, true); else amplia(b); }); });
+  $('cuarto').addEventListener('click', function (e) { var b = reales.filter(function (q) { return +q.dataset.n === cual; })[0]; if (b && con3d && !enFoto) aFoto(b, e.clientX, e.clientY); });
+  $('amplia').addEventListener('click', function () { if (enFoto) amplia(enFoto); }); $('vuelve').addEventListener('click', function () { aDibujo(true); });
+  visor.addEventListener('click', function (e) { if (e.target.tagName !== 'IMG') visor.close(); }); visor.addEventListener('close', function () { if (lenis) lenis.start(); });
   // el naranja del sol se abre en círculo y aparecen las habitaciones
   var escH = hab.querySelector('.escena'), lienzoH = $('cuarto'), abierto = -1;
   function revela(k) {
@@ -100,6 +116,7 @@
     var t; try { t = new Intl.DateTimeFormat('es-MX', { timeZone: 'America/Merida', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()); } catch (e) { return; }
     var h = +t.find(function (x) { return x.type === 'hour'; }).value, m = +t.find(function (x) { return x.type === 'minute'; }).value;
     $('ahora').innerHTML = tx ? tx['@ahora'].replace('{h}', '<b>' + conFecha(new Date(), { timeZone: 'America/Merida', hour: 'numeric', minute: '2-digit' }) + '</b>') : 'Ahora mismo en Mérida ' + ((h % 12 || 12) === 1 ? 'es la ' : 'son las ') + '<b>' + (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' am' : ' pm') + '</b> y está abierto.'; mano.dataset.g = (h + m / 60) * 15;
+    $('pedir').href = 'https://wa.me/' + Hotel.turno(h).tel + '?text=' + encodeURIComponent('Hola, soy huésped del Hotel Tierra del Sol y quiero hacer un pedido.' + (tx ? '\n\n' + tx['@hablo'] : ''));
   }
   hora(); setInterval(hora, 20000);
 
@@ -141,6 +158,7 @@
     // borde líquido
     olas.forEach(function (q) { var s = sec[q.s]; if (!seVe(s, y, 200)) return; var meta = quieto ? 0 : lim(vel * .042, -30, 120); q.v = sigue(q.v, meta, 7, dt); var a = 151 - Math.max(0, q.v), b = 151 - Math.max(0, q.v) * 0; q.p.setAttribute('d', 'M0 ' + b + 'C28 ' + a.toFixed(1) + ' 72 ' + a.toFixed(1) + ' 100 ' + b + 'V152H0Z'); });
     if (seVe(sec.restaurante, y)) { var r = lim((y + vh - sec.restaurante.y) / (vh * 1.1)); marcas.forEach(function (l, k) { l.style.opacity = r * 26 > k ? 1 : .18; }); mano.setAttribute('transform', 'rotate(' + ((+mano.dataset.g || 0) * suave(r * 1.1)).toFixed(2) + ' 400 400)'); var im = $('reloj').querySelector('img'); im.style.transform = 'scale(' + mez(1.5, 1.08, suave(r)).toFixed(3) + ')'; }
+    if (seVe(sec.restaurante, y)) { var rc = croquis.getBoundingClientRect(); if (rc.bottom > 0 && rc.top < vh) Camino.pon(quieto ? 1 : lim((vh * .8 - rc.top) / (vh * .58))); }
     if (seVe(sec.fotos, y)) { if (!jala && Math.abs(inercia) >= 1) { tira.scrollLeft += inercia; inercia *= Math.pow(.94, dt * 60); if (Math.abs(inercia) < 1) tira.classList.remove('jala'); } fotos(); }
     // barra: se esconde al bajar, vuelve al subir
     var alto = y < vh * .5; aviso.style.opacity = alto ? 1 : 0; barra.classList.toggle('arriba', alto); barra.classList.toggle('fondo', !alto); if (Math.abs(y - barY) > 12) { barra.classList.toggle('fuera', y > barY && y > vh * .3 && !$('menu').classList.contains('on')); barY = y; } if (y < 10) barra.classList.remove('fuera');
@@ -169,7 +187,7 @@
   new IntersectionObserver(function (es) { var e = es[es.length - 1]; if (e.intersectionRatio > .17) tarjeta.classList.add('vista'); tarjeta.classList.toggle('viva', e.isIntersecting && !quieto); }, { threshold: [0, .18] }).observe(tarjeta); // solo se mueve cuando se ve
 
   // ---------- reserva
-  var MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'], DIA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], TIPO = ['una habitación de 1 cama (1 persona)', 'una habitación King Size', 'una habitación de 2 camas (2 personas)', 'una suite'];
+  var MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'], DIA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], TIPO = Hotel.TIPOS.map(function (t) { return t.mensaje; });
   var hoy = new Date(); hoy.setHours(12, 0, 0, 0); var tope = new Date(hoy); tope.setFullYear(tope.getFullYear() + 1);
   var R = { ini: null, fin: null, gente: 2, tipo: -1 }, mesV = new Date(hoy.getFullYear(), hoy.getMonth(), 1, 12);
   var noches = function () { return R.ini && R.fin ? Math.round((R.fin - R.ini) / 864e5) : 0; };
@@ -194,9 +212,16 @@
   $('menos').addEventListener('click', function () { gente(-1); }); $('mas').addEventListener('click', function () { gente(1); });
   todos('[name=tipo]').forEach(function (r) { r.addEventListener('change', function () { R.tipo = +r.value; mensaje(); }); });
   function falta() { return t_(!R.ini ? 'Elige tu día de llegada en el calendario.' : !R.fin ? 'Elige tu día de salida en el calendario.' : R.tipo < 0 ? 'Elige qué habitación quieres.' : ''); }
+  // lo que cambia en el mensaje se escribe letra por letra, y el total cuenta hasta el nuevo valor
+  var dichos = [], totA = 0, totV = 0, vuelta = 0;
+  function pasoTotal(a, b, t) { t = Math.max(0, Math.min(1, t)); return Math.round(a + (b - a) * (1 - Math.pow(1 - t, 3))); }
+  function cuentaTotal(b) { var a = totV, t0 = performance.now(), v = ++vuelta; (function paso() { if (v !== vuelta) return; var t = (performance.now() - t0) / 650, c = $('cifra'); totV = pasoTotal(a, b, t); if (c) c.textContent = Hotel.dinero(totV); if (t < 1) requestAnimationFrame(paso); })(); }
+  function escribe(s) { return Array.from(String(s)).map(function (c, i) { return '<i style="--i:' + i + '">' + c + '</i>'; }).join(''); }
   function mensaje() {
-    var n = noches(), g = R.gente === 5 ? '5 o más' : R.gente, L = [['Llegada: ', R.ini && fechaES(R.ini), t_('elige el día')], ['Salida: ', R.fin && fechaES(R.fin), t_('elige el día')], ['Noches: ', n || null, '…'], ['Huéspedes: ', g], ['Me interesa: ', R.tipo >= 0 && TIPO[R.tipo], t_('elige tu habitación')]], cola = '\n\n¿Tienen disponibilidad? Gracias.' + (tx ? '\n\n' + tx['@hablo'] : '');
-    $('nube').innerHTML = 'Hola, quiero reservar en el Hotel Tierra del Sol.\n\n' + L.map(function (l) { return l[0] + (l[1] ? '<mark>' + l[1] + '</mark>' : '<span class="falta">' + l[2] + '</span>'); }).join('\n') + cola;
+    var n = noches(), tot = Hotel.total(n, R.tipo), cuenta = tot && n + (n === 1 ? ' noche' : ' noches') + ' × ' + Hotel.dinero(Hotel.TIPOS[R.tipo].precio), g = R.gente === 5 ? '5 o más' : R.gente, L = [['Llegada: ', R.ini && fechaES(R.ini), t_('elige el día')], ['Salida: ', R.fin && fechaES(R.fin), t_('elige el día')], ['Noches: ', n || null, '…'], ['Huéspedes: ', g], ['Me interesa: ', R.tipo >= 0 && TIPO[R.tipo], t_('elige tu habitación')]], cola = '\n\n¿Tienen disponibilidad? Gracias.' + (tx ? '\n\n' + tx['@hablo'] : ''); if (tot) L.push(['Total estimado: ', (Hotel.TIPOS[R.tipo].desde ? 'desde ' : '') + Hotel.dinero(tot) + ' MXN (' + cuenta + ')']);
+    $('total').hidden = !tot; $('total').innerHTML = tot ? '<span>' + t_('Total estimado' + (Hotel.TIPOS[R.tipo].desde ? ', desde' : '')) + '<small>' + cuantas(n) + ' × ' + Hotel.dinero(Hotel.TIPOS[R.tipo].precio) + '<br>' + t_('El hotel te confirma el precio final.') + '</small></span><b><span class="oculto">' + Hotel.dinero(tot) + '</span><span id="cifra" aria-hidden="true">' + Hotel.dinero(totA === tot ? totV : quieto ? tot : totV) + '</span></b>' : ''; if (tot !== totA) { totA = tot; if (tot && !quieto) cuentaTotal(tot); else { vuelta++; totV = tot; } } $('cabe').textContent = Hotel.aviso(R.tipo, R.gente, t_);
+
+    $('nube').innerHTML = 'Hola, quiero reservar en el Hotel Tierra del Sol.\n\n' + L.map(function (l, i) { var nuevo = !quieto && dichos.length && l[1] && dichos[i] !== l[1]; return l[0] + (l[1] ? '<mark>' + (nuevo ? escribe(l[1]) : l[1]) + '</mark>' : '<span class="falta">' + l[2] + '</span>'); }).join('\n') + cola; dichos = L.map(function (l) { return l[1]; }); if (!tot) dichos.push(null);
     var ok = !falta(); if (ok) $('error').textContent = '';
     $('enviar').href = 'https://wa.me/529999238554' + (ok ? '?text=' + encodeURIComponent('Hola, quiero reservar en el Hotel Tierra del Sol.\n\n' + L.map(function (l) { return l[0] + l[1]; }).join('\n') + cola) : '');
   }
@@ -215,7 +240,7 @@
   function traduce(l) {
     lg = l; tx = l === 'es' ? null : TEXTOS[l]; raiz.lang = { es: 'es-MX', pt: 'pt-BR', zh: 'zh-Hans' }[l] || l; document.title = t_(tituloES); letreros.forEach(function (q) { q[0].nodeValue = q[1].replace(q[2], function () { return t_(q[2]); }); }); atrs.forEach(function (q) { q[0].setAttribute(q[1], t_(q[2])); });
     todos('.t[data-p]').forEach(function (h) { parte(h, t_(h.dataset.es)); }); $('codigo').textContent = l.toUpperCase(); todos('button', lenguas).forEach(function (b) { if (b.dataset.l === l) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-    if (info) info.href = infoES + (tx ? encodeURIComponent('\n\n' + tx['@hablo']) : ''); $('porque').hidden = !tx; $('porque').textContent = tx ? tx['@porque'] : ''; $('error').textContent = ''; hora(); calendario(); mensaje(); mide();
+    if (info) info.href = infoES + (tx ? encodeURIComponent('\n\n' + tx['@hablo']) : ''); if (enFoto) retrato.querySelector('img').alt = enFoto.querySelector('img').alt; $('porque').hidden = !tx; $('porque').textContent = tx ? tx['@porque'] : ''; $('error').textContent = ''; hora(); calendario(); mensaje(); mide();
   }
   function idioma(l, recuerda) { // cada idioma se descarga solo cuando alguien lo elige
     if (!LOC[l]) return; function ya() { traduce(l); if (recuerda) try { localStorage.setItem('idioma', l); } catch (e) {} } if (l === 'es' || (window.TEXTOS && TEXTOS[l])) { ya(); return; } var s = document.createElement('script'); s.src = 'idiomas/' + l + '.js'; s.onload = ya; document.body.appendChild(s);

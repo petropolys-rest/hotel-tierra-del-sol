@@ -87,7 +87,7 @@ html:is(:lang(zh),:lang(ja),:lang(ko)) :is(h1,h2,h3,.t,.lema,.gr,.menu a){font-s
 .pestanas button{min-height:48px;padding:0 22px;border-radius:99px;font-weight:600;font-size:16.5px;color:var(--tinta);transition:background .4s,color .4s}.pestanas button[aria-current=true]{background:var(--hondo);color:#fff}
 .nota3d{position:absolute;right:var(--pad);bottom:clamp(30px,5.6vh,62px);font-size:14px;opacity:.8;display:none}.con3d .nota3d{display:block}
 .cuartos.noche{color:#fff}.cuartos.noche .ficha .boton{background:var(--sol);color:var(--hondo);--b:#fff}.cuartos.noche .pestanas{background:#ffffff24}.cuartos.noche .pestanas button{color:#fff}.cuartos.noche .pestanas button[aria-current=true]{background:var(--sol);color:var(--hondo)}
-@media(max-width:900px){.con3d .cuartos canvas{height:54%;top:7%}.js .cuartos .t{top:78px;left:var(--pad);right:var(--pad);text-align:center;font-size:18px}.con3d .fichas{top:auto;bottom:86px;transform:none;width:auto;right:var(--pad);height:36svh}.con3d .ficha{justify-content:flex-end}.ficha h3{font-size:clamp(50px,15vw,84px)}.ficha p{margin-top:8px;font-size:17px;line-height:1.3}.ficha .precio{margin-top:8px;font-size:36px}.ficha .boton{margin-top:14px;min-height:52px}.js .pestanas{left:12px;right:12px;bottom:18px;justify-content:space-between}.pestanas button{padding:0 clamp(8px,3vw,18px);font-size:15px}.nota3d{display:none!important}}
+@media(max-width:900px){.con3d .cuartos canvas{height:54%;top:7%}.js .cuartos .t{top:78px;left:var(--pad);right:var(--pad);text-align:center;font-size:18px}.con3d .fichas{top:auto;bottom:86px;transform:none;width:auto;right:var(--pad);height:36svh}.con3d .ficha{justify-content:flex-end}.ficha h3{font-size:clamp(50px,15vw,84px)}html:lang(ru) .ficha h3{font-size:clamp(34px,11.4vw,64px)}html:is(:lang(ja),:lang(ko),:lang(nl)) .ficha h3{font-size:clamp(38px,12.8vw,72px)}.ficha p{margin-top:8px;font-size:17px;line-height:1.3}.ficha .precio{margin-top:8px;font-size:36px}.ficha .boton{margin-top:14px;min-height:52px}.js .pestanas{left:12px;right:12px;bottom:18px;justify-content:space-between}.pestanas button{padding:0 clamp(8px,3vw,18px);font-size:15px}.nota3d{display:none!important}}
 
 /* Borde líquido entre secciones */
 .ola{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:150px;pointer-events:none;overflow:visible}.ola path{fill:var(--ola,#fff)}
@@ -198,3 +198,56 @@ html:not(.js) .tarjeta{height:auto}html:not(.js) .resp{height:auto;margin-bottom
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
+
+/* Foto real de cada habitación, junto al dibujo */
+.reales{display:flex;gap:14px;margin-top:40px}.real{display:block;width:clamp(210px,20vw,330px);padding:7px;border-radius:20px;background:#fff;color:var(--hondo);text-align:left;box-shadow:0 22px 44px -22px #00203d99}
+.real img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px}.real span{display:block;padding:9px 8px 5px;font-weight:650;font-size:15.5px;line-height:1.2}
+.js .reales{position:absolute;z-index:2;right:var(--pad);bottom:clamp(26px,5vh,54px);margin:0;display:grid}.js .real{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(40px) rotate(3deg);transition:opacity .35s,transform .5s var(--va),visibility 0s .5s}
+.js .real.on{opacity:1;visibility:visible;transform:rotate(-2deg);transition:opacity .6s .2s,transform .95s .2s var(--sale)}
+@media(hover:hover){.js .real.on:hover{transform:rotate(0) scale(1.03);transition:transform .5s var(--sale)}}
+.nota3d{right:calc(var(--pad) + clamp(210px,20vw,330px) + 30px);max-width:23em;text-align:right;line-height:1.4}
+@media(max-width:1180px) and (min-width:901px){.nota3d{display:none!important}}
+@media(max-width:900px){.js .reales{right:var(--pad);bottom:calc(86px + 52px + 26px)}.real{width:clamp(112px,32vw,200px);padding:5px;border-radius:15px}.real img{border-radius:11px}.real span{font-size:13.5px;padding:6px 4px 3px}.ficha p{max-width:calc(100% - clamp(112px,32vw,200px) - 12px)}}
+.visor{margin:auto;padding:0;border:0;background:none;max-width:94vw;max-height:94vh}.visor::backdrop{background:#001a33e0}.visor img{max-width:94vw;max-height:calc(94vh - 84px);border-radius:20px}.visor .boton{margin:16px auto 0;display:flex}.visor[open]{animation:entraR .5s var(--sale)}
+
+/* Reserva: precio, capacidad y total */
+.pornoche{margin-top:4px;font-size:15px;color:#3b5a75}.cabe{margin-top:12px;font-weight:600;line-height:1.4;color:#9a4a00}.cabe:empty{display:none}
+.total{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:18px;border-top:1px solid #ffffff33;font-weight:650;line-height:1.3}.total[hidden]{display:none}.total small{display:block;margin-top:3px;font-weight:450}.total b{flex:none;font-size:clamp(34px,3vw,46px);line-height:1;font-weight:700;letter-spacing:-.045em;color:var(--sol);font-variant-numeric:tabular-nums}
+
+/* Petropolys: tarifa de huésped y platillos */
+.mesa .huesped{margin-top:20px;font-size:clamp(18px,1.4vw,24px);max-width:27em}.mesa .huesped b{color:var(--sol)}
+.mesa .fila{display:flex;flex-wrap:wrap;gap:12px}.boton.linea{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff80;--b:var(--azul)}
+.platos{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.6vw,48px);margin-top:clamp(20px,3vw,60px)}.platos li{text-align:center;font-weight:600;line-height:1.25;font-size:clamp(16px,1.25vw,21px)}
+.platos img{width:min(100%,270px);height:auto;margin:0 auto 14px;aspect-ratio:1;object-fit:cover;border-radius:50%}
+@media(hover:hover){.platos img{transition:transform .8s var(--sale)}.platos li:hover img{transform:rotate(8deg) scale(1.04)}}
+@media(max-width:760px){.platos{grid-template-columns:1fr 1fr;gap:26px 16px}}
+
+/* Loseta de la alberca, con su foto */
+.loseta .confoto{background:linear-gradient(#00305c1a 25%,#00305ce6),url(assets/alberca-chica.webp) 50% 50%/cover}
+
+/* Precios "desde" y segundo teléfono */
+.ficha .precio i{display:block;margin-bottom:4px;font-style:normal;font-size:.32em;line-height:1.1;font-weight:600;letter-spacing:0}
+.pies .otrotel{margin:-14px 0 28px;font-weight:550}.pies .otrotel a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.ficha .precio i{font-size:15px;margin-bottom:2px}}
+
+/* Direcciones de Petropolys */
+.mesa .sedes{list-style:none;margin:34px 0 0;padding:22px 0 0;border-top:1px solid #ffffff40;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 28px;max-width:38em}.mesa .sedes b{display:block;margin-bottom:4px}.mesa .sedes a,.mesa .web a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffffff80}.mesa .web{margin-top:20px;font-weight:600}
+
+/* Del dibujo a la foto real */
+.retrato{display:none}.con3d .retrato{display:block;position:absolute;z-index:1;right:var(--pad);top:50%;width:min(50vw - var(--pad),(100vh - 250px)*1.333);aspect-ratio:4/3;transform:translateY(-50%);border-radius:28px;overflow:hidden;visibility:hidden;clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .6s var(--va),visibility 0s .6s}
+.confoto .retrato{visibility:visible;clip-path:circle(142% at var(--x,50%) var(--y,50%));transition:clip-path 1.15s cubic-bezier(.55,0,.2,1)}
+.amplia{display:block;width:100%;height:100%;cursor:zoom-in}.amplia img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 1.6s var(--sale)}.confoto .amplia img{transform:none}.retrato .vuelve{position:absolute;right:16px;bottom:16px;min-height:48px}
+.con3d .cuartos canvas{cursor:pointer;transition:opacity .5s .1s}.con3d .cuartos.sinfoto canvas{cursor:auto}.con3d .cuartos.confoto canvas{opacity:0;transition:opacity .5s .55s}.js .confoto .real.on{opacity:0;visibility:hidden;transform:translateY(20px) scale(.9);transition:opacity .3s,transform .4s var(--va),visibility 0s .4s}.confoto .nota3d{visibility:hidden}
+@media(max-width:900px){.con3d .retrato{left:0;right:0;margin:0 auto;top:134px;transform:none;width:min(100vw - 2*var(--pad),(56svh - 134px)*1.333);border-radius:22px}.retrato .vuelve{right:10px;bottom:10px;font-size:15px;padding:0 18px}}
+/* Camino a Petropolys: las posiciones van con las de camino.js */
+.camino{grid-column:1/-1;margin:clamp(20px,3vw,60px) 0 0}.camino figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 30px;margin-bottom:26px;font-size:clamp(24px,2.5vw,42px);font-weight:650;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}.camino figcaption span{flex:1 1 11em}.camino figcaption .boton{letter-spacing:0}
+.croquis{display:none}.js .croquis{display:block;position:relative;height:clamp(400px,33vw,520px);border-radius:30px;background:#0a4274;overflow:hidden}.croquis>svg{position:absolute;inset:0;width:100%;height:100%}
+.croquis path{fill:none}.croquis .calles{stroke:#ffffff1f;stroke-width:34}.croquis .guia{stroke:#ffffffa6;stroke-width:4;stroke-linecap:round;stroke-dasharray:.1 12}.croquis .ruta{stroke:var(--sol);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.croquis .paso circle{fill:#ffa72640}.croquis .paso circle+circle{fill:#fff}
+.croquis .calle{position:absolute;font-style:normal;font-weight:600;font-size:15px;line-height:34px;color:#d5e8f6}.croquis .c69{left:50%;top:calc(34% + 19px)}.croquis .c71{left:12%;top:calc(88% - 17px)}.croquis .c72{left:calc(37% + 24px);bottom:0}.croquis .c70{left:calc(68% + 24px);bottom:0}.croquis .c71{transform:none}
+.lug{position:absolute;line-height:1.15}.lug b{text-wrap:balance}.lug b{font-weight:650;font-size:clamp(17px,1.5vw,24px)}.lug.ho{left:20%;top:34%;width:0;height:0}.lug.ho svg{position:absolute;width:62px;left:-31px;top:-37px;fill:var(--sol)}.lug.ho b{position:absolute;bottom:46px;left:0;width:max-content;max-width:8.5em;transform:translateX(-50%);text-align:center}
+.lug.su{right:4%;bottom:calc(66% + 26px);text-align:right}.lug.su b{display:block;max-width:7em}.lug.su::after{content:"";position:absolute;right:33px;top:calc(100% + 17px);width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #0a4274}
+.lug.pe{left:68%;top:64%;width:0;height:0}.lug.pe img{--l:clamp(84px,10vw,150px);position:absolute;width:var(--l);height:var(--l);max-width:none;left:calc(var(--l)/-2);top:calc(var(--l)/-2);object-fit:cover;border-radius:50%;border:5px solid #fff;transform:scale(.72);transition:transform .7s var(--sale),border-color .4s}.lug.pe b{position:absolute;right:calc(clamp(84px,10vw,150px)/2 + 16px);top:0;transform:translateY(-50%);width:max-content;text-align:right}
+.lug.pe em{display:block;font-style:normal;font-size:clamp(38px,4.4vw,68px);line-height:1;font-weight:700;letter-spacing:-.045em;color:var(--sol);opacity:0;transform:translateY(14px);transition:opacity .4s,transform .6s var(--sale)}.llego .lug.pe em{opacity:1;transform:none}.llego .lug.pe img{transform:none;border-color:var(--sol)}
+@media(max-width:900px){.croquis .c69{left:44%}}
+/* Mensaje que se escribe y total que cuenta */
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.nube mark i{font-style:normal}@media(prefers-reduced-motion:no-preference){.nube mark i{opacity:0;animation:tecla .01s calc(var(--i)*20ms) forwards}}@keyframes tecla{to{opacity:1}}

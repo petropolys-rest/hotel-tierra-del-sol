@@ -19,9 +19,10 @@ window.Cuarto = (function () {
     var c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h);
     var t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx || 1, ry || 1); t.anisotropy = 8; return t;
   }
-  function onda(x, w, h) { // camino de cama: azul noche con líneas onduladas, como el de las fotos
-    x.fillStyle = '#141d44'; x.fillRect(0, 0, w, h); x.strokeStyle = '#eef3fb'; x.lineWidth = 7; x.lineCap = 'round';
-    for (var f = 0; f < 3; f++) { x.beginPath(); var y = h * (.2 + f * .3); for (var i = -1; i < 9; i++) { var a = i * 64 + (f % 2) * 32; x.moveTo(a, y - 22); x.bezierCurveTo(a + 34, y - 30, a - 6, y + 34, a + 32, y + 24); x.bezierCurveTo(a + 66, y + 14, a + 34, y - 14, a + 64, y - 22); } x.stroke(); }
+  function onda(x, w, h) { // camino de cama turquesa con flores, como las colchas del hotel
+    x.fillStyle = '#17839a'; x.fillRect(0, 0, w, h); x.fillStyle = '#0f5f78'; x.fillRect(0, 0, w, 26); x.fillRect(0, h - 26, w, 26);
+    function flor(a, b, r) { x.fillStyle = '#e6f6f4'; for (var i = 0; i < 6; i++) { x.save(); x.translate(a, b); x.rotate(i * Math.PI / 3); x.beginPath(); x.ellipse(0, -r * .62, r * .26, r * .42, 0, 0, 7); x.fill(); x.restore(); } x.fillStyle = '#ffa726'; x.beginPath(); x.arc(a, b, r * .2, 0, 7); x.fill(); }
+    for (var k = 0; k < 4; k++) { flor(64 + k * 128, 86, 44); flor(k * 128, 172, 34); } flor(w, 172, 34);
   }
   function piso(x) { // piso de pasta en azules
     x.fillStyle = '#eef2f2'; x.fillRect(0, 0, 256, 256); x.fillStyle = '#b4d8ec';
@@ -37,7 +38,7 @@ window.Cuarto = (function () {
     var te = lienzoTex(512, 256, onda), cm = new T.MeshStandardMaterial({ map: te, roughness: .9 });
     var ca = caja(1.03, .02, .62, cm, .008); pon(cuerpo, ca, 0, .575, .45);
     [-1, 1].forEach(function (l) { var f = caja(.02, .26, .62, cm, .008); pon(cuerpo, f, l * .515, .45, .45); });
-    g.alm = []; for (var i = 0; i < 2; i++) { var a = caja(.56, .17, .4, lin, .08); a.position.set(0, .63, -.74); a.rotation.x = .3; g.add(a); var n = caja(.36, .13, .34, mat('#10183a', .9), .06); n.position.set(0, .72, -.5); n.rotation.x = -1.0; g.add(n); g.alm.push([a, n]); }
+    g.alm = []; for (var i = 0; i < 2; i++) { var a = caja(.56, .17, .4, lin, .08); a.position.set(0, .63, -.74); a.rotation.x = .3; g.add(a); var n = caja(.36, .13, .34, mat('#0f5f78', .9), .06); n.position.set(0, .72, -.5); n.rotation.x = -1.0; g.add(n); g.alm.push([a, n]); }
     g.cuerpo = cuerpo; g.tex = te; return g;
   }
   function anchoCama(g, w) { // ensancha la cama y acomoda las almohadas
