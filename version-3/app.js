@@ -17,7 +17,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]'); if (!a) return; var d = $(a.getAttribute('href').slice(1)); if (!d) return; e.preventDefault(); menu(false);
     if (a.dataset.tipo != null) { $('tipo' + a.dataset.tipo).checked = true; R.tipo = +a.dataset.tipo; mensaje(); }
-    irA(d.id === 'inicio' ? 0 : d.getBoundingClientRect().top + scrollY + (d.id === 'reservar' ? 20 : 2));
+    irA(d.id === 'inicio' ? 0 : d.getBoundingClientRect().top + scrollY + (d.id === 'reservar' ? 20 : d.id === 'habitaciones' ? d.offsetHeight - innerHeight : 2));
   });
   function menu(on) { var m = $('menu'), b = $('abre'); if (m.classList.contains('on') === on) return; m.classList.toggle('on', on); $('barra').classList.toggle('abierta', on); b.setAttribute('aria-expanded', on); b.setAttribute('aria-label', on ? 'Cerrar menú' : 'Abrir menú'); if (lenis) on ? lenis.stop() : lenis.start(); }
   $('abre').addEventListener('click', function () { menu(!$('menu').classList.contains('on')); });
@@ -46,57 +46,10 @@
   var sec = {}, vh = innerHeight, vw = innerWidth;
   function mide() {
     vh = innerHeight; vw = innerWidth;
-    ['inicio', 'cerca', 'habitaciones', 'servicios', 'restaurante', 'fotos', 'preguntas', 'reservar', 'pies'].forEach(function (id) { var r = $(id).getBoundingClientRect(); sec[id] = { y: r.top + scrollY, h: r.height }; });
-    lienzoCalle();
+    ['inicio', 'habitaciones', 'servicios', 'restaurante', 'fotos', 'preguntas', 'reservar', 'pies'].forEach(function (id) { var r = $(id).getBoundingClientRect(); sec[id] = { y: r.top + scrollY, h: r.height }; });
   }
   var avance = function (s, y) { return lim((y - s.y) / Math.max(1, s.h - vh)); };
   var seVe = function (s, y, m) { m = m || 0; return y + vh + m > s.y && y - m < s.y + s.h; };
-
-  // ---------- distancias: la espiral del sol se desenrolla y se vuelve calle
-  var cv = $('calle'), cx = cv.getContext('2d'), CW = 0, CH = 0, N = 420, giroEsp = new Float32Array(N), paradas = todos('#paradas li'), M = paradas.map(function (l) { return +l.dataset.m; }), solP = new Path2D($('solecito').getAttribute('d'));
-  (function () { // rumbo de una espiral de Arquímedes, a pasos iguales de longitud
-    var V = 2.45, T0 = .9, T1 = V * 2 * Math.PI, largo = [], tot = 0, k = 4000, ant = null, pts = [];
-    for (var i = 0; i <= k; i++) { var t = mez(T0, T1, i / k), x = t * Math.cos(t), y = t * Math.sin(t); if (ant) tot += Math.hypot(x - ant[0], y - ant[1]); largo.push(tot); pts.push(t); ant = [x, y]; }
-    var j = 0; for (var n = 0; n < N; n++) { var s = tot * n / (N - 1); while (j < k && largo[j] < s) j++; var t2 = pts[j]; giroEsp[n] = t2 + Math.atan2(t2, 1) - (T0 + Math.atan2(T0, 1)); }
-  })();
-  function lienzoCalle() { var w = cv.clientWidth, h = cv.clientHeight; if (!w || (w === CW && h === CH)) return; CW = w; CH = h; var d = Math.min(devicePixelRatio || 1, 2); cv.width = w * d; cv.height = h * d; cx.setTransform(d, 0, 0, d, 0, 0); }
-  // al llegar, la espiral se abre y el sol recorre los puntos una sola vez; después cada nombre es un botón
-  var via = { ya: false, auto: false, fin: false, T: 0, p: 0, m: 0, de: 0, a: 0, k: 1, dur: 1, ent: 0, max: -1 }, ABRE = 1.5, TRAMO = .95;
-  function termina() { via.auto = false; via.fin = true; via.p = .4; via.max = 1100; $('ir').classList.add('on'); $('pista').classList.add('on'); }
-  function avanza(dt) {
-    if (via.auto) {
-      via.T += dt; via.p = .4 * suave(via.T / ABRE); var q = (via.T - ABRE) / TRAMO, i = Math.floor(q);
-      if (q >= M.length - 1) { via.m = 1100; termina(); } else if (q > 0) via.m = mez(M[i], M[i + 1], suave((q - i) / .8));
-    } else if (via.k < 1) { via.k = Math.min(1, via.k + dt / via.dur); via.m = mez(via.de, via.a, suave(via.k)); }
-    via.max = Math.max(via.max, via.p >= .4 ? via.m : -1);
-  }
-  paradas.forEach(function (l, k) { l.firstElementChild.addEventListener('click', function () { termina(); via.de = via.m; via.a = M[k]; via.k = 0; via.dur = quieto ? .01 : .8 + Math.abs(via.a - via.de) / 1100 * 1.2; }); });
-  var PX = new Float32Array(N), PY = new Float32Array(N), ultM = '', ultL = '';
-  function calle(p, m, entrada) {
-    var mov = CW < 760, pad = parseFloat(getComputedStyle(cv.parentNode.querySelector('h2')).left) || 20, des = suave(p / .36), ancho = mov ? 13 : lim(CW * .014, 16, 30);
-    var largo = mov ? CW * 2.5 : CW - pad * 2 - 20, yR = CH * (mov ? .5 : .555), g = 1 - des;
-    var paso = largo / (N - 1), x = 0, y = 0, sx = 0, sy = 0, base = 1; // en celular la espiral se dibuja más chica
-    var esc = mov ? mez(.44, 1, des) : mez(lim(CH * .62 / (largo * .29), .5, 1), 1, des), gir = (1 - des) * (1.1 + entrada * 1.6);
-    for (var i = 0; i < N; i++) { PX[i] = x; PY[i] = y; sx += x; sy += y; var a = giroEsp[i] * g - gir; x += Math.cos(a) * paso * esc * base; y += Math.sin(a) * paso * esc * base; }
-    sx /= N; sy /= N; var u = m / 1100, fx = mov ? mez(CW / 2, CW * .5 - (u - .5) * largo, des) : mez(CW * .68, CW / 2, suave(des * 1.15)), fy = mez(CH * (mov ? .5 : .52), yR, des);
-    for (i = 0; i < N; i++) { PX[i] += fx - sx; PY[i] += fy - sy; }
-    cx.clearRect(0, 0, CW, CH); cx.lineCap = cx.lineJoin = 'round';
-    // rayos del sol: se guardan mientras la espiral se abre
-    var ray = lim(1 - des * 2.6) * suave(entrada * 1.2);
-    if (ray > .01) { var rad = Math.hypot(PX[N - 1] - PX[0], PY[N - 1] - PY[0]) * 1.02, cxs = PX[0], cys = PY[0]; cx.fillStyle = '#fff'; for (i = 0; i < 9; i++) { var an = i * Math.PI * 2 / 9 - gir * .6 + .2, r0 = rad * 1.16, r1 = r0 + rad * (i % 2 ? .52 : .66) * ray, w = rad * .13 * ray; cx.beginPath(); cx.moveTo(cxs + Math.cos(an) * r0 - Math.sin(an) * w, cys + Math.sin(an) * r0 + Math.cos(an) * w); cx.quadraticCurveTo(cxs + Math.cos(an + .05) * (r0 + r1) / 2, cys + Math.sin(an + .05) * (r0 + r1) / 2, cxs + Math.cos(an + .09) * r1, cys + Math.sin(an + .09) * r1); cx.quadraticCurveTo(cxs + Math.cos(an - .02) * (r0 + r1) / 2, cys + Math.sin(an - .02) * (r0 + r1) / 2, cxs + Math.cos(an) * r0 + Math.sin(an) * w, cys + Math.sin(an) * r0 - Math.cos(an) * w); cx.fill(); } }
-    var hasta = Math.max(2, Math.floor(N * suave(entrada * 1.25)));
-    cx.strokeStyle = '#fff'; cx.lineWidth = ancho; cx.beginPath(); cx.moveTo(PX[0], PY[0]); for (i = 1; i < hasta; i++) cx.lineTo(PX[i], PY[i]); cx.stroke();
-    // tramo recorrido y paradas
-    var listo = suave((p - .33) / .07);
-    if (listo > 0) {
-      var hx = PX[0] + u * largo; cx.globalAlpha = listo; cx.strokeStyle = '#0079c1'; cx.beginPath(); cx.moveTo(PX[0], yR); cx.lineTo(Math.max(PX[0] + .1, hx), yR); cx.stroke();
-      paradas.forEach(function (l, k) { var px = PX[0] + M[k] / 1100 * largo, on = m >= M[k] - 2; cx.fillStyle = on ? '#00305c' : '#ffa726'; cx.beginPath(); cx.arc(px, yR, ancho * (on ? .74 : .24) * listo, 0, 7); cx.fill(); if (on) { cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(px, yR, ancho * .27, 0, 7); cx.fill(); } l.style.transform = 'translate(' + px.toFixed(1) + 'px,' + yR.toFixed(1) + 'px)'; l.classList.toggle('on', via.max >= M[k] - 2 && listo > .9); l.firstElementChild.setAttribute('aria-current', Math.abs(m - M[k]) < 3); });
-      // el sol del logo rueda por la calle
-      var e = (mov ? 60 : lim(CW * .05, 60, 104)) / 138; cx.save(); cx.translate(hx, yR); cx.rotate(u * largo / (48 * e)); cx.scale(e, e); cx.translate(-370, -210); cx.fillStyle = '#ffa726'; cx.beginPath(); cx.arc(370, 210, 42, 0, 7); cx.fill(); cx.fillStyle = '#00427a'; cx.fill(solP, 'evenodd'); cx.restore(); cx.globalAlpha = 1;
-    } else paradas.forEach(function (l) { l.classList.remove('on'); });
-    var r = Math.round(m / 5) * 5, tx = r >= 1000 ? (r / 1000).toFixed(1).replace('.0', '') + '<small>km</small>' : r + '<small>m</small>', k2 = 0; for (i = 0; i < M.length; i++) if (m >= M[i] - 2) k2 = i;
-    var lu = k2 ? paradas[k2].dataset.n : via.fin ? 'Hotel Tierra del Sol' : 'Sales del hotel'; if (tx !== ultM) { $('metros').innerHTML = tx; ultM = tx; } if (lu !== ultL) { $('lugar').textContent = lu; ultL = lu; }
-  }
 
   // ---------- habitaciones
   var FONDOS = [[191, 233, 247], [255, 199, 107], [127, 214, 205], [4, 38, 74]], hab = $('habitaciones'), fichas = todos('.ficha'), pest = todos('.pestanas button'), cual = 0, con3d = false, pidio = false, listo3d = false;
@@ -109,9 +62,15 @@
     fichas.forEach(function (x, k) { if (k === n) x.style.setProperty('--d', n > antesN ? 1 : -1); if (k === antesN) x.style.setProperty('--d', n > antesN ? -1 : 1); }); void hab.offsetWidth;
     fichas.forEach(function (x, k) { x.classList.toggle('on', k === n); }); pest.forEach(function (b, k) { b.setAttribute('aria-current', k === n); });
   }
+  // el naranja del sol se abre en círculo y aparecen las habitaciones
+  var escH = hab.querySelector('.escena'), lienzoH = $('cuarto'), abierto = -1;
+  function revela(k) {
+    if (k === abierto) return; abierto = k; var e = k * k * (1.6 - .6 * k), ox = vw < 901 ? .5 : .67, oy = vw < 901 ? .34 : .5; escH.style.visibility = k > 0 ? '' : 'hidden';
+    escH.style.clipPath = k >= 1 ? 'none' : 'circle(' + (Math.hypot(vw * ox, vh * Math.max(oy, 1 - oy)) * 1.02 * e).toFixed(1) + 'px at ' + ox * 100 + '% ' + oy * 100 + '%)'; lienzoH.style.transform = k >= 1 ? '' : 'scale(' + mez(.6, 1, suave(k)).toFixed(4) + ')'; escH.style.setProperty('--ab', suave((k - .68) / .3).toFixed(3));
+  }
   function habitaciones(dt) {
     avanceC = Math.min(1, avanceC + dt / 2); var k = .5 - Math.cos(Math.PI * avanceC) / 2, hacia = FONDOS[cual];
-    color = [0, 1, 2].map(function (i) { return mez(de[i], hacia[i], k); }); hab.style.backgroundColor = 'rgb(' + color.map(Math.round) + ')'; hab.classList.toggle('noche', color[0] + color[1] + color[2] < 440);
+    color = [0, 1, 2].map(function (i) { return mez(de[i], hacia[i], k); }); escH.style.backgroundColor = 'rgb(' + color.map(Math.round) + ')'; hab.classList.toggle('noche', color[0] + color[1] + color[2] < 440);
     if (con3d) Cuarto.dibuja(k, raton.mx, raton.my);
   }
   pest.forEach(function (b) { b.addEventListener('click', function () { elige(+b.dataset.ir); }); });
@@ -147,18 +106,15 @@
     if (veI) { var o = lim(1 - pz * 5); pie.style.opacity = entra < 1 || pz === 0 ? '' : o; pie.style.transform = 'translateY(' + (-pz * vh * .5).toFixed(1) + 'px)'; pie.style.visibility = o <= 0 ? 'hidden' : ''; }
     if (conAgua && (veI || veR)) { letras = lim((entra - .35) / .3) ; noche = veR && !veI ? 1 : 0; if (!quieto && (gotaEn -= dt) < 0) { gotaEn = 1.1 + Math.random() * 1.9; Agua.gota(Math.random() * vw, Math.random() * vh, 15 + Math.random() * 12, .10); } if (clav < .999 || !planoYa) Agua.dibuja(quieto ? .0001 : dt, { clavado: clav, noche: noche, letras: suave(letras) }); planoYa = clav >= .999;
       if (entra >= 1 && real < 400 && clav < .9) { lento += real; if (++cuenta === 50) { if (lento / 50 > 25) Agua.aligera(); lento = cuenta = 0; } } }
-    if (seVe(sec.cerca, y)) {
-      if (!via.ya && entra >= 1 && Math.abs(y - sec.cerca.y) < vh * .42) { via.ya = true; if (listo3d) prende3d(); if (quieto) { via.m = 1100; termina(); } else via.auto = true; real = 16; }
-      avanza(Math.min(.3, real / 1000 || .016)); via.ent = Math.max(via.ent, lim((y + vh - sec.cerca.y) / vh), via.ya ? Math.min(1, via.ent + dt) : 0); calle(via.p, via.m, via.ent);
-    }
-    if (y > 40) carga3d(); if (listo3d && (seVe(sec.habitaciones, y, vh * .4) || (!via.auto && Math.abs(vel) < 4 && y > sec.cerca.y - vh * .5))) prende3d(); if (seVe(sec.habitaciones, y)) habitaciones(Math.min(.3, real / 1000 || .016));
+    if (entra >= 1) carga3d(); if (listo3d && (y > sec.habitaciones.y - vh * .15 || Math.abs(vel) < 4)) prende3d();
+    if (seVe(sec.habitaciones, y)) revela(lim((y - sec.habitaciones.y) / Math.max(1, sec.habitaciones.h - vh) / .92)); if (seVe(sec.habitaciones, y) && abierto > 0) habitaciones(Math.min(.3, real / 1000 || .016));
     // borde líquido
     olas.forEach(function (q) { var s = sec[q.s]; if (!seVe(s, y, 200)) return; var meta = quieto ? 0 : lim(vel * .042, -30, 120); q.v = sigue(q.v, meta, 7, dt); var a = 151 - Math.max(0, q.v), b = 151 - Math.max(0, q.v) * 0; q.p.setAttribute('d', 'M0 ' + b + 'C28 ' + a.toFixed(1) + ' 72 ' + a.toFixed(1) + ' 100 ' + b + 'V152H0Z'); });
     if (seVe(sec.restaurante, y)) { var r = lim((y + vh - sec.restaurante.y) / (vh * 1.1)); marcas.forEach(function (l, k) { l.style.opacity = r * 26 > k ? 1 : .18; }); mano.setAttribute('transform', 'rotate(' + ((+mano.dataset.g || 0) * suave(r * 1.1)).toFixed(2) + ' 400 400)'); var im = $('reloj').querySelector('img'); im.style.transform = 'scale(' + mez(1.5, 1.08, suave(r)).toFixed(3) + ')'; }
     if (seVe(sec.fotos, y)) { if (!jala && Math.abs(inercia) >= 1) { tira.scrollLeft += inercia; inercia *= Math.pow(.94, dt * 60); if (Math.abs(inercia) < 1) tira.classList.remove('jala'); } fotos(); }
     // barra: se esconde al bajar, vuelve al subir
     var alto = y < vh * .5; aviso.style.opacity = alto ? 1 : 0; barra.classList.toggle('arriba', alto); barra.classList.toggle('fondo', !alto); if (Math.abs(y - barY) > 12) { barra.classList.toggle('fuera', y > barY && y > vh * .3 && !$('menu').classList.contains('on')); barY = y; } if (y < 10) barra.classList.remove('fuera');
-    var enR = y + vh * .6 > sec.reservar.y; flota.classList.toggle('on', y > (vw < 761 ? sec.habitaciones.y : sec.cerca.y - vh * .3) && !enR && !(y + vh * .5 > sec.habitaciones.y && y < sec.habitaciones.y + sec.habitaciones.h * .5));
+    var enR = y + vh * .6 > sec.reservar.y; flota.classList.toggle('on', y > sec.habitaciones.y + sec.habitaciones.h - vh * .6 && !enR);
     if (!quieto) { sup += dy * .16; soles.forEach(function (s) { s.style.transform = 'rotate(' + sup.toFixed(1) + 'deg)'; }); }
   }
   addEventListener('resize', mide); new ResizeObserver(mide).observe(document.body); mide(); requestAnimationFrame(cuadro);
