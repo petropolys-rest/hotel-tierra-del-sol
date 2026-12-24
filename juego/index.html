@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El Rey de Abajo</title>
+<meta name="claude:search" content="Juego 3D de pelea contra un jefe final para PC, con teclado y mouse. Cardinal, un mensajero de Nueva York con impermeable amarillo y una brújula, pelea contra El Rey de Abajo, un gigante de asfalto y rieles que sale del metro. Todo está modelado, animado y sonorizado por código.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ama:#fccc0a;--roj:#ee352e;--ver:#00a86b;--bla:#fff;--neg:#000;--gri:#b9bcc0;color-scheme:dark}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%;background:#000;color:var(--bla);font:600 16px/1.4 Overpass,"Helvetica Neue",Arial,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+#escena{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ama);outline-offset:3px}
+kbd{font:700 .86em/1 Overpass,Arial,sans-serif;display:inline-block;min-width:1.9em;padding:.42em .5em .3em;text-align:center;background:#fff;color:#000;border-radius:3px}
+/* letrero del metro: placa negra con filete blanco arriba */
+.placa{background:var(--neg);border-top:3px solid var(--bla);box-shadow:0 -9px 0 var(--neg)}
+#carga{position:fixed;inset:0;display:grid;place-items:center;background:#000;color:var(--gri);padding:2rem;text-align:center}
+#menu{position:fixed;inset:0;display:flex;align-items:center;padding:4vh 5vw;overflow:auto;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.28) 46%,transparent 66%)}
+#menu .placa{width:min(500px,100%);padding:1.5rem 1.7rem 1.6rem;margin:auto 0}
+h1{font-size:clamp(2.5rem,5.2vw,4.1rem);font-weight:900;line-height:.96;letter-spacing:-.035em}
+#menu p{font-weight:400;color:#e3e4e6;margin:.85rem 0 1.25rem;max-width:44ch}
+.bot{display:flex;flex-wrap:wrap;gap:.7rem}
+.bot button{padding:.78rem 1.25rem .62rem;font-weight:700;font-size:1.06rem;border-radius:3px;background:#2a2b2e}
+.bot button.uno{background:var(--ama);color:#000}.bot button:hover{filter:brightness(1.16)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.44rem .95rem;margin-top:1.45rem;font-size:.93rem;align-items:center}
+dt{white-space:nowrap}dd{margin:0;font-weight:400;color:#e3e4e6}
+#record{margin:1.1rem 0 0!important;font-weight:600!important;color:var(--ama)!important}#record:empty{display:none}
+.tactil{display:none;color:var(--ama)!important}@media(hover:none) and (pointer:coarse){.tactil{display:block}}
+/* marcador */
+#hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .5s}#hud.ver{opacity:1}
+#jefe{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:min(780px,60vw);padding:.3rem 1.4rem .5rem 1.1rem;display:grid;grid-template-columns:auto 1fr;column-gap:1.4rem;align-items:center}
+#jefe b{font-weight:700;font-size:1.02rem;grid-row:span 2;padding-top:.15em}
+#linea{position:relative;height:8px;margin:.62rem .3rem .5rem;background:#3b3d41;--v:1}
+#linea::before{content:"";position:absolute;inset:0;background:var(--roj);transform-origin:0 50%;transform:scaleX(var(--v));transition:background .6s}
+#linea i{position:absolute;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff;border:3px solid #000;transition:background .25s}
+#linea i.trans{width:22px;height:22px;margin:-11px;border-width:5px;box-shadow:0 0 0 2px #fff}
+#linea i.off{background:#5c5f64}
+#aguante{height:3px;margin:0 .3rem;background:#2a2b2e;--v:0}#aguante::before{content:"";display:block;height:100%;background:#fff;transform-origin:0 50%;transform:scaleX(var(--v))}
+#jefe.furia #linea::before{background:#ff6319}#jefe.caido #aguante::before{background:var(--ama)}
+#yo{position:absolute;left:28px;bottom:26px;width:330px;padding:.7rem 1rem .85rem}
+#yo label{display:grid;grid-template-columns:4.6rem 1fr;align-items:center;font-size:.86rem;line-height:1.75}
+.ba{height:7px;background:#34363a;--v:1}.ba::before{content:"";display:block;height:100%;background:#fff;transform-origin:0 50%;transform:scaleX(var(--v))}
+#vida{height:13px}#vida::before{background:var(--roj);transition:transform .12s}#aliento::before{background:var(--ver)}#energia::before{background:var(--ama)}
+#pod{position:absolute;right:28px;bottom:26px;display:flex;gap:4px;padding:.6rem .6rem .5rem}
+#pod div{position:relative;width:76px;padding:.35rem .2rem .3rem;text-align:center;font-size:.8rem;line-height:1.2;overflow:hidden;--v:0}
+#pod div>*{position:relative}#pod span{display:grid;place-items:center;width:38px;height:38px;margin:0 auto .32rem;border-radius:50%;background:var(--ama);color:#000;font-weight:900;font-size:1.2rem;padding-top:.16em;transition:background .2s}
+#pod div::after{content:"";position:absolute;left:50%;top:.35rem;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:conic-gradient(rgba(0,0,0,.74) calc(var(--v)*360deg),transparent 0)}
+#pod .no span{background:#6d7075}#pE span{background:#ff6319}#pF span{background:#00add0}#pR span{background:#fff}#pC span{background:#b98a5a}
+#pod .no span{background:#6d7075}#pR.lista span{background:var(--ama);box-shadow:0 0 0 4px #fff}
+#mensaje{position:absolute;left:0;right:0;top:24%;text-align:center;font-weight:900;font-size:clamp(1.5rem,2.8vw,2.3rem);letter-spacing:-.02em;text-shadow:0 2px 14px rgba(0,0,0,.85);opacity:0}
+#mensaje.ver{animation:men 1.5s ease-out}@keyframes men{0%{opacity:0;transform:scale(1.18)}9%{opacity:1;transform:none}72%{opacity:1}100%{opacity:0}}
+#titulo{position:fixed;left:5vw;bottom:11vh;padding:1rem 2rem .9rem 1.6rem;opacity:0;transform:translateX(-24px);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#titulo.ver{opacity:1;transform:none}#titulo strong{display:block;font-weight:900;font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:.95;letter-spacing:-.035em}
+#saltar{position:fixed;right:28px;bottom:26px;font-size:.92rem;text-shadow:0 1px 6px #000}
+.capa{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.55);padding:1rem}
+#fin{place-items:center end;padding-right:9vw;background:rgba(0,0,0,.22)}#fin .placa{width:min(440px,100%)}.capa .placa{width:min(480px,100%);padding:1.5rem 1.7rem 1.7rem}.capa h2{font-size:2.7rem;font-weight:900;line-height:1;letter-spacing:-.03em}.capa p{font-weight:400;color:#e3e4e6;margin:.8rem 0 1.3rem}
+@media(max-width:900px),(max-height:620px){#yo{width:240px;left:12px;bottom:12px}#pod{right:12px;bottom:12px}#pod div{width:54px;font-size:.7rem}#menu{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){#mensaje.ver{animation:men 1.5s steps(3)}#titulo{transition:opacity .3s;transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="escena" tabindex="-1" aria-label="Pelea en 3D"></canvas>
+<div id="hud">
+  <div id="jefe" class="placa"><b>El Rey de Abajo</b><div id="linea" aria-hidden="true"></div><div id="aguante" aria-hidden="true"></div></div>
+  <div id="yo" class="placa"><label>Vida<div id="vida" class="ba"></div></label><label>Aliento<div id="aliento" class="ba"></div></label><label>Energía<div id="energia" class="ba"></div></label></div>
+  <div id="pod" class="placa"><div id="pQ"><span>Q</span><em style="font-style:normal">Barrera</em></div><div id="pE"><span>E</span><em style="font-style:normal">Sur</em></div><div id="pF"><span>F</span><em style="font-style:normal">Norte</em></div><div id="pR"><span>R</span><em style="font-style:normal">Eje</em></div><div id="pC"><span>C</span><em style="font-style:normal">Café <b id="nC">4</b></em></div></div>
+  <div id="mensaje" role="status"></div>
+</div>
+<div id="titulo" class="placa"><strong>El Rey de Abajo</strong></div>
+<div id="saltar" hidden><kbd>Espacio</kbd> Saltar</div>
+<main id="menu" hidden><div class="placa">
+  <h1>El Rey de Abajo</h1>
+  <p>Algo salió del metro y se quedó con la avenida. Eres Cardinal, mensajero, y tu brújula jala, empuja y corta.</p>
+  <p class="tactil">Se juega con teclado y mouse. Ábrelo en tu computadora.</p>
+  <div class="bot"><button id="jugar" class="uno">Pelear</button><button id="facil">Pelear en modo relajado</button></div>
+  <dl>
+    <dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Moverte. Con <kbd>Shift</kbd> corres</dd>
+    <dt><kbd>Espacio</kbd></dt><dd>Teletransporte para esquivar</dd>
+    <dt>Clic izquierdo</dt><dd>Golpes con la aguja, combo de tres</dd>
+    <dt><kbd>Q</kbd> o clic derecho</dt><dd>Barrera: detiene los taxis. Al soltarla, se los regresas</dd>
+    <dt><kbd>E</kbd></dt><dd>Sur: junta taxis y escombros y se los estrella</dd>
+    <dt><kbd>F</kbd></dt><dd>Norte: empujón que avienta todo lejos</dd>
+    <dt><kbd>R</kbd></dt><dd>Eje: Norte y Sur a la vez. Se carga pegando</dd>
+    <dt><kbd>C</kbd></dt><dd>Café: recupera vida, tienes cuatro</dd>
+  </dl>
+  <p id="record"></p>
+</div></main>
+<div id="pausa" class="capa" hidden><div class="placa"><h2>Pausa</h2><p>El Rey te espera.</p><div class="bot"><button id="seguir" class="uno">Seguir</button><button id="mudo">Quitar sonido (M)</button><button id="salir">Salir al inicio</button></div></div></div>
+<div id="fin" class="capa" hidden><div class="placa"><h2 id="finT"></h2><p id="finP"></p><div class="bot"><button id="otra" class="uno">Pelear otra vez</button></div></div></div>
+<div id="carga">Armando la avenida…</div>
+<script>addEventListener('error',function(e){if(e.target&&e.target.tagName==='LINK')return;var c=document.getElementById('carga');if(c&&!c.hidden)c.textContent='No se pudo abrir el juego. Necesita un navegador con gráficos 3D activados: prueba en Chrome o Edge actualizado. ('+(e.message||'no cargó un archivo')+')';},true);</script>
+<script type="module" src="./js/juego.js"></script>
+</body>
+</html>
