@@ -92,7 +92,7 @@ const POR_CONFIRMAR = {
 
 // 4. RESEÑAS: copia aquí las reseñas reales de Google Maps, tal como las escribió cada huésped.
 const RESENAS = {
-  calificacion: '[Calificación, ej. 4.X]',
+  calificacion: '4.0',
   lista: [
     { nombre: '[Nombre del huésped]', texto: '[Pegar reseña real de Google Maps]' },
     { nombre: '[Nombre del huésped]', texto: '[Pegar reseña real de Google Maps]' },

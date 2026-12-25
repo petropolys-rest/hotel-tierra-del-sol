@@ -13,11 +13,11 @@
   if (!quieto && window.Lenis) lenis = new Lenis({ lerp: .095, wheelMultiplier: 1, smoothWheel: true });
   // cada giro de rueda avanza casi una quinta parte de la pantalla: en monitores altos, 100 px por giro se sentía eterno
   if (lenis) addEventListener('wheel', function (e) { var o = lenis.virtualScroll && lenis.virtualScroll.options; if (o) o.wheelMultiplier = Math.abs(e.deltaY) >= 50 || e.deltaMode ? Math.max(1, Math.min(2.6, innerHeight * .19 / 100)) : 1; }, { passive: true, capture: true });
-  function irA(y) { if (lenis) lenis.scrollTo(y, { duration: 1.5, easing: function (t) { return 1 - Math.pow(1 - t, 4); } }); else scrollTo({ top: y, behavior: 'auto' }); }
+  var viaje = 0; function irA(y) { viaje = performance.now() + 1700; if (lenis) lenis.scrollTo(y, { duration: 1.5, easing: function (t) { return 1 - Math.pow(1 - t, 4); } }); else scrollTo({ top: y, behavior: 'auto' }); }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]'); if (!a) return; var d = $(a.getAttribute('href').slice(1)); if (!d) return; e.preventDefault(); menu(false);
     if (a.dataset.tipo != null) { R.tipo = +a.dataset.tipo; $('tipo' + R.tipo).checked = true; $('elegida').hidden = false; mensaje(); }
-    irA(d.id === 'inicio' ? 0 : d.getBoundingClientRect().top + scrollY + (d.id === 'reservar' ? 20 : d.id === 'habitaciones' ? d.offsetHeight - innerHeight : d.id === 'tipos' ? -innerHeight * .4 : 2));
+    irA(d.id === 'inicio' ? 0 : d.getBoundingClientRect().top + scrollY + (d.id === 'reservar' ? (vw < 901 ? 1 : 20) : d.id === 'habitaciones' ? d.offsetHeight - innerHeight : d.id === 'tipos' ? -innerHeight * .4 : 2));
   });
   function menu(on) { var m = $('menu'), b = $('abre'); if (m.classList.contains('on') === on) return; m.classList.toggle('on', on); $('barra').classList.toggle('abierta', on); b.setAttribute('aria-expanded', on); b.setAttribute('aria-label', t_(on ? 'Cerrar menú' : 'Abrir menú')); if (lenis) on ? lenis.stop() : lenis.start(); }
   $('abre').addEventListener('click', function () { menu(!$('menu').classList.contains('on')); });
@@ -121,9 +121,11 @@
   // ---------- apertura: el logo se arma en 3D y se vuelve alberca (tocar, girar la rueda o una tecla la apura)
   var caja = $('apertura'), viva = false, tAp = 0, prisa = false, plazo;
   function sinApertura() { viva = false; clearTimeout(plazo); if (caja) { caja.remove(); caja = null; } raiz.classList.remove('abriendo'); }
-  if (!raiz.classList.contains('abriendo') || !conAgua || scrollY > 60) sinApertura();
+  // con poca señal, o con el ahorro de datos encendido, se salta la animación y la portada entra directo
+  var red = navigator.connection || {}, pocaSenal = red.saveData || /2g|3g/.test(red.effectiveType || '') || performance.now() > 2000;
+  if (!raiz.classList.contains('abriendo') || !conAgua || pocaSenal || scrollY > 60) sinApertura();
   else {
-    pidio = true; var s3 = document.createElement('script'); s3.src = 'lib/three.min.js'; plazo = setTimeout(sinApertura, 5000);
+    pidio = true; var s3 = document.createElement('script'); s3.src = 'lib/three.min.js'; plazo = setTimeout(sinApertura, 2500);
     s3.onload = function () { if (!caja) return; var ok = false; try { ok = Apertura.iniciar(caja.querySelector('canvas'), { letras: $('letras').getAttribute('d'), sol: $('solecito').getAttribute('d'), lugar: Agua.lugar }); if (ok) { Apertura.pon(1.5); Apertura.pon(.01); } } catch (e) { ok = false; } if (!ok) { sinApertura(); return; } clearTimeout(plazo); caja.classList.add('va'); viva = true; };
     s3.onerror = function () { pidio = false; sinApertura(); }; document.body.appendChild(s3); ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(function (n) { addEventListener(n, function () { prisa = true; }, { passive: true, once: true }); });
   }
@@ -156,7 +158,7 @@
     if (seVe(sec.restaurante, y)) { var rc = croquis.getBoundingClientRect(); if (rc.bottom > 0 && rc.top < vh) Camino.pon(quieto ? 1 : lim((vh * .8 - rc.top) / (vh * .58))); }
     if (seVe(sec.fotos, y)) { if (!jala && Math.abs(inercia) >= 1) { tira.scrollLeft += inercia; inercia *= Math.pow(.94, dt * 60); if (Math.abs(inercia) < 1) tira.classList.remove('jala'); } fotos(); }
     // barra: se esconde al bajar, vuelve al subir
-    var alto = y < vh * .5; aviso.style.opacity = alto ? 1 : 0; barra.classList.toggle('arriba', alto); barra.classList.toggle('fondo', !alto); if (Math.abs(y - barY) > 12) { barra.classList.toggle('fuera', y > barY && y > vh * .3 && !$('menu').classList.contains('on')); barY = y; } if (y < 10) barra.classList.remove('fuera');
+    var alto = y < vh * .5; aviso.style.opacity = alto ? 1 : 0; barra.classList.toggle('arriba', alto); barra.classList.toggle('fondo', !alto); var cot = ms > viaje && seVe(sec.reservar, y) && $('forma').getBoundingClientRect(), tapa = !!cot && cot.height < vh * 1.35 && cot.top < 96 && cot.bottom > vh * .5; if (Math.abs(y - barY) > 12) { barra.classList.toggle('fuera', (y > barY || tapa) && y > vh * .3 && !$('menu').classList.contains('on')); barY = y; } // en computadora no baja a tapar el cotizador if (y < 10) barra.classList.remove('fuera');
     var enR = y + vh * .6 > sec.reservar.y && y + vh * .3 < sec.reservar.y + sec.reservar.h; var toca = y > sec.habitaciones.y + sec.habitaciones.h - vh * .6 && !enR; flota.classList.toggle('on', toca); fija.classList.toggle('on', toca); // en portada, habitaciones y cotizador ya hay un botón de reservar a la vista
     if (!quieto) { sup += dy * .16; soles.forEach(function (s) { s.style.transform = 'rotate(' + sup.toFixed(1) + 'deg)'; }); }
   }
