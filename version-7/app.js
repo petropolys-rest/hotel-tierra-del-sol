@@ -32,6 +32,7 @@
   todos('.t[data-p]').forEach(function (h) {
     h.dataset.es = h.textContent;
   });
+  var ve2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ya'); ve2.disconnect(); } }); }, { rootMargin: '0px 0px -32% 0px' }); ve2.observe($('losetas'));
 
   // ---------- entradas: todo llega uno tras otro, de 97% a su tamaño, sin rebotes
   var CURVA = 'cubic-bezier(.22,1,.36,1)', DURA = 750, PASO = 80;
@@ -40,7 +41,7 @@
     var espera = new Map(), ve = new IntersectionObserver(function (es) {
       es.filter(function (e) { return e.isIntersecting; }).forEach(function (e, i) { var a = espera.get(e.target); a.effect.updateTiming({ delay: Math.min(i, 8) * PASO }); a.play(); ve.unobserve(e.target); });
     }, { rootMargin: '0px 0px -6% 0px' });
-    todos('.cab>*,.panel .lado,.loseta,.mesa>div:not(.reloj)>*,.reloj,.camino,.platos li,.tira figure,.opiniones li,.dudas .izq>h2,.lista li,.tarjeta,.llegas>*,.mapa,.cerca li').forEach(function (e) { var a = entraUno(e, 0); a.pause(); espera.set(e, a); ve.observe(e); });
+    todos('.cab>*,.panel .lado,.mesa>div:not(.reloj)>*,.reloj,.camino,.platos li,.tira figure,.opiniones li,.dudas .izq>h2,.lista li,.tarjeta,.llegas>*,.mapa,.cerca li').forEach(function (e) { var a = entraUno(e, 0); a.pause(); espera.set(e, a); ve.observe(e); });
   }
   // el título de la portada sube línea por línea; al terminar vuelve a ser texto normal (así se puede traducir)
   var entrado = false;
